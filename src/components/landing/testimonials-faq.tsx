@@ -104,7 +104,7 @@ export function Faq() {
               Notre équipe répond en général sous 24 h, du lundi au vendredi.
             </p>
             <a
-              href="mailto:contact@stagetrack.bj"
+              href="mailto:stagetrack.insti@gmail.com"
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
             >
               <IconCircleCheck size={16} />

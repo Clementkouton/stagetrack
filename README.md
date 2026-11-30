@@ -126,48 +126,62 @@ Chaque profil dispose désormais de son **dossier d'URL dédié** : `/etudiant`,
 
 ### Comptes de démonstration (mot de passe : `StageTrack@2026!`)
 
+**Un seul mot de passe pour TOUS les comptes de test : `StageTrack@2026!`** — l'onboarding de première connexion est désactivé, chaque compte ouvre directement son espace.
+
 | Espace | Identifiant | Rôle |
 |---|---|---|
-| Étudiant (matricule) | `INSTI-2026-001` … `INSTI-2026-015` | Étudiant INSTI |
-| Étudiant (matricule) | `IFRI-2026-042` | Étudiant démo (mot de passe `demo1234`) |
-| Entreprise | `marcelle.ahouansou@kkiapay.me` (ADMIN_RH), `serge.dossou@kkiapay.me` (TUTEUR) | KKiaPay (mot de passe `demo1234`) |
-| Université | `stages@insti-lokossa.bj` | **Admin Université** (Direction des Stages) |
-| Université | `chef.gei@insti-lokossa.bj` (Nadège Ahouansou), `chef.gc@…`, `chef.gmp@…`, `chef.gl@…` | **Chefs de Département** |
-| Université | `memoire.gei@insti-lokossa.bj` (Prof. Léonce Hounsou) | **Maître de Mémoire** (encadrement) |
+| Étudiant (matricule) | `INSTI-2026-001` … `INSTI-2026-015` | Étudiants INSTI (dont `INSTI-2026-015` Rachelle — scénario « candidature ACCEPTEE sans stage », réparation auto) |
+| Étudiant (matricule) | `IFRI-2026-042` | Étudiant vitrine Sènami Djogbenou (chaîne complète : offre → candidature → stage → convention → mémoire) |
+| Étudiant (matricule) | `INSTI-2026-101`… `UP-2026-112`, `PRO-2026-101`… `PRO-2026-160` | Masse académique (8 universités × 12) + stagiaires professionnels — via le seed v2 |
+| Entreprise | `marcelle.ahouansou@kkiapay.me` (ADMIN_RH) | KKiaPay — pipeline RH : acceptation → « Convertir en stagiaire » |
+| Tuteur | `serge.dossou@kkiapay.me`, `aicha.kponou@kkiapay.me` | KKiaPay — suivi stagiaires, journaux, présences |
+| Université | `stages@insti-lokossa.bj` | **Admin Université** (Direction des Stages — signature officielle) |
+| Chef de Département | `chef.gei@insti-lokossa.bj`, `chef.gc@…`, `chef.gmp@…`, `chef.gl@…`, `chef.gl@ifri.uac.bj`, `chef.ig@ifri.uac.bj` | Visa pédagogique, soutenances, requêtes |
+| Maître de Mémoire | `memoire.gei@insti-lokossa.bj` | Encadrement des mémoires, Rapporteur du jury |
 
 À la création d'un nouveau Chef via la modale « Créer un Département & son Chef », un **mot de passe temporaire aléatoire** est généré et affiché dans un encadré sécurisé avec bouton « Copier les identifiants » — sa première connexion force la confirmation du profil (onboarding).
 
-### Jeu de démonstration massif (`db:seed:demo-mass`)
+### Jeu de démonstration massif v2 — avatars & vrais logos (`db:seed:demo-v2`)
 
 ```bash
-npm run db:seed:demo-mass   # ou : npx tsx scripts/seed-demo-mass.ts
+npm run db:seed:demo-v2   # ou : npx tsx scripts/seed-demo-mass-v2.ts
 ```
 
-Alimente toute la base avec un jeu de test réaliste (**idempotent & non destructif** : les données existantes KKiaPay / INSTI ne sont jamais supprimées ; ré-exécuter la commande ne crée aucun doublon). **Tous les comptes créés partagent le mot de passe de démonstration du README : `StageTrack@2026!`**.
+C'est **LE seed complet à exécuter** (double et enrichi de l'ancien `db:seed:demo-mass`) : il alimente toute la base (**idempotent & non destructif** — ré-exécuter ne crée aucun doublon, les données réelles ne sont jamais supprimées) et **télécharge automatiquement les images** dans `public/logos/` et `public/avatars/` :
+
+- **Vrais logos** : unavatar.io → favicon Google 128px → DuckDuckGo pour les domaines réels (KKiaPay, Wave, IFRI, UAC, INSTI/UNSTIM…). Une entreprise sans logo public reçoit un monogramme SVG aux couleurs de marque — jamais d'image cassée. Les logos/favicon par défaut existants sont mis à niveau.
+- **Vrais avatars** : portraits photographiques (randomuser.me) pour étudiants, RH, tuteurs, chefs et maîtres de mémoire (assortis au genre des prénoms), cache local `public/avatars/`.
+- **Mot de passe unifié** `StageTrack@2026!` sur tous les comptes du jeu (canoniques + `*.demo.stagetrack.bj`), onboarding désactivé.
 
 | Volume | Contenu |
 |---|---|
-| **103 entreprises** | 45 marques réelles du Bénin avec **vrais logos** (service favicon Google : Orange Bénin, MTN, Wave, Ecobank, UBA, NSIA…) + 58 sociétés fictives (avatar SVG généré). Chaque entreprise = 1 Admin RH + 1 Tuteur |
-| **6 universités** | INSTI Lokossa, IFRI, ENEAM, EPAC, UAC, UNSTIM — 13 départements, Chefs de Département et Maîtres de Mémoire |
-| **78 étudiants** | 48 académiques (matricules `INSTI-2026-101`…, CV, documents) + **30 stagiaires professionnels** (`PRO-2026-101`…, conventions bipartites, hors université) |
-| **108 offres** | Publiées par les entreprises, sectorisées (IT, banque, énergie, télécom…) |
-| **110 candidatures** | ATS complet : NOUVELLE, PRESELECTIONNEE, ENTRETIEN_PLANIFIE, OFFRE_ENVOYEE, ACCEPTEE, REFUSEE — avec score de compatibilité IA et questions d'entretien |
-| **57 stagiaires en poste** | 221 tâches hebdomadaires, 196 feuilles de présence, 135 entrées de journal, 291 messages tripartites |
-| **57 conventions** | Tripartites ou bipartites, **toutes avec code QR** de vérification (`/verifier/[code]`) |
-| **12 évaluations + 12 attestations** | Avec cachet numérique et contenu officiel |
-| **60 partenariats** | Universités ↔ entreprises, 7 annonces départementales |
+| **~200 entreprises** | 34 marques réelles (domaines vérifiés, vrais logos quand disponibles) + 166 sociétés fictives nommées réaliste — chacune avec 1 Admin RH + 1 Tuteur (+ 1 tuteur adjoint 1 fois sur 4 pour les avenants) |
+| **8 universités** | INSTI Lokossa, IFRI, ENEAM, EPAC, UAC, UNSTIM, **Université de Parakou, IAI Bénin** — 17 départements, Chefs, 3 Maîtres de Mémoire chacune |
+| **156 étudiants** | 96 académiques (`INSTI-2026-101`… `UP-2026-112`) + **60 stagiaires professionnels** (`PRO-2026-101`…, conventions bipartites) |
+| **~280 offres** | Sectorisées (16 modèles métiers), 20 % en priorité exclusive université (`exclusiveUntil`) |
+| **220 candidatures** | Pipeline ATS complet (6 statuts) avec score IA, synthèse et 3 questions d'entretien |
+| **114 stagiaires en poste** | 97 ACTIF + 27 TERMINÉ : tâches, feuilles de présence, journaux commentés, messagerie tripartite + canal privé |
+| **114 conventions** | Tous les états du circuit (signature étudiant/entreprise, visa Chef, signature Direction), **code QR** inclus |
+| **Circuit de soutenance** | Dépôts finaux, `MISSING_DOCS` avec motif, dossiers validés jury, soutenances programmées (date/salle/jury), notes Rapporteur, PV (visa Direction), notes /20 + mentions |
+| **Encadrement mémoire** | 168 versions de mémoire (v1 → v2 → finale avec analyse IA), 169 séances d'encadrement (présentiel/visio, comptes-rendus) |
+| **Coordination** | 26 avenants (prolongation, changement de tuteur, missions), 8 incidents (dont médiations), 8 notes pédagogiques confidentielles Chef ↔ Maître de Mémoire |
+| **Administration** | 8 requêtes étudiant ↔ Chef (PENDING/APPROVED/REJECTED avec réponse écrite), 5 transferts inter-départements, 240 matricules pré-certifiés (CSV), 108 documents (coffre-fort), 76 notes de service, 80 partenariats |
+| **Notifications** | ~350 notifications in-app couvrant les 6 espaces (cloche) |
 
 **Identifiants générés** (domaine dédié `*.demo.stagetrack.bj` pour un nettoyage facile) :
 
 | Profil | Identifiant |
 |---|---|
 | Admin RH entreprise | `rh@{slug-entreprise}.demo.stagetrack.bj` (ex. `rh@orange-benin.demo.stagetrack.bj`) |
-| Tuteur entreprise | `tuteur@{slug-entreprise}.demo.stagetrack.bj` |
-| Étudiant académique | matricule `INSTI-2026-101`, `IFRI-2026-102`… (espace Étudiant) |
-| Stagiaire professionnel | matricule `PRO-2026-101`… (espace Étudiant) |
-| Université | `stages@insti-lokossa.demo.stagetrack.bj`, `stages@ifri.demo.stagetrack.bj`, etc. |
+| Tuteur entreprise | `tuteur@{slug-entreprise}.demo.stagetrack.bj` · tuteur adjoint : `tuteur2@{slug}.demo.stagetrack.bj` |
+| Étudiant académique | matricule `INSTI-2026-101` … `UP-2026-112` (espace Étudiant) |
+| Stagiaire professionnel | matricule `PRO-2026-101` … `PRO-2026-160` |
+| Université | `stages@{insti-lokossa|ifri|eneam|epac|uac|unstim|parakou|iai}.demo.stagetrack.bj` |
+| Chefs (universités v2) | `chef.ig@eneam…`, `chef.ges@eneam…`, `chef.mkt@eneam…`, `chef.ge@epac…`, `chef.gm@epac…`, `chef.stic@parakou…`, etc. |
 
-> Le script affiche au final un encadré « CONNEXION DÉMONSTRATION » récapitulant tous les identifiants prêts à l'emploi.
+> Le script affiche au final un encadré « COMPTES DE TEST » récapitulant tous les identifiants prêts à l'emploi, et vérifie la connexion sur 10 comptes représentatifs.
+>
+> Les anciens scripts restent disponibles : `npm run db:seed:demo-mass` (volumétrie d'origine) et `npm run db:seed:demo-enrich` (enrichissement du socle canonique). Le seed v2 les englobe tous les deux.
 
 ---
 
@@ -214,7 +228,8 @@ Alimente toute la base avec un jeu de test réaliste (**idempotent & non destruc
 | `npm run db:push` | Synchronise le schéma Prisma avec Neon |
 | `npm run db:generate` | Régénère le client Prisma |
 | `npm run db:seed` | Seed Entreprise (KKiaPay) |
-| `npm run db:seed:demo-mass` | **Seed massif de démonstration** : 103 entreprises (45 vrais logos), 6 universités, 78 étudiants, 30 stagiaires pro, 108 offres, 57 stagiaires en poste — mot de passe unique `StageTrack@2026!` (idempotent, non destructif) |
+| `npm run db:seed:demo-v2` | **Seed massif v2 (RECOMMANDÉ)** : le double enrichi — ~200 entreprises avec **vrais logos téléchargés**, 8 universités, 156 étudiants avec **photos de profil**, ~280 offres, 220 candidatures, 114 stagiaires complets, soutenance/avenants/incidents/requêtes/transferts/documents/notifications — mot de passe unique `StageTrack@2026!` (idempotent, non destructif) |
+| `npm run db:seed:demo-mass` | Ancien seed massif (103 entreprises, 6 universités, 78 étudiants, 108 offres, 57 stagiaires) — conservé, englobé par le v2 |
 | `npm run db:backfill-verification-codes` | Complète en une fois les `verificationCode` NULL des Conventions/Attestations historiques (les PDF réparent aussi à la volée) |
 | `npm run db:migrate` | Crée une migration (`prisma migrate dev`) |
 

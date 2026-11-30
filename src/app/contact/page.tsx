@@ -37,14 +37,14 @@ const COORDINATES = [
   {
     icon: IconMail,
     label: "E-mail support",
-    value: "contact@stagetrack.bj",
+    value: "stagetrack.insti@gmail.com",
     detail: "Réponse sous 48 h ouvrées, du lundi au vendredi.",
-    href: "mailto:contact@stagetrack.bj",
+    href: "mailto:stagetrack.insti@gmail.com",
   },
   {
     icon: IconPhone,
     label: "Téléphone / WhatsApp",
-    value: "+229 01 97 00 00 00",
+    value: "+229 01 69 40 51 98",
     detail: "Support en français, appel ou message écrit.",
     href: "tel:+2290197000000",
   },

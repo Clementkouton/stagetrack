@@ -379,7 +379,7 @@ function AddDirectInternDialog({
                 <Input
                   value={form.phone}
                   onChange={(e) => set("phone", e.target.value)}
-                  placeholder="Ex. +229 01 97 00 00 00"
+                    placeholder="Ex. +229 01 69 40 51 98"
                   className="h-10 rounded-xl text-sm"
                 />
               </div>

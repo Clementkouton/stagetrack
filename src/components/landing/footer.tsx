@@ -171,14 +171,14 @@ export function Footer() {
             <ul className="space-y-3.5 text-sm text-body">
               <li className="flex items-start gap-2.5">
                 <IconMail size={16} className="mt-0.5 shrink-0 text-brand" />
-                <a href="mailto:contact@stagetrack.bj" className="transition-colors hover:text-brand">
-                  contact@stagetrack.bj
+                <a href="mailto:stagetrack.insti@gmail.com" className="transition-colors hover:text-brand">
+                  stagetrack.insti@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <IconPhone size={16} className="mt-0.5 shrink-0 text-brand" />
                 <a href="tel:+2290197000000" className="transition-colors hover:text-brand">
-                  +229 01 97 00 00 00
+                  +229 01 69 40 51 98
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

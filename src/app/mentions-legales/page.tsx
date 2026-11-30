@@ -80,8 +80,8 @@ export default function MentionsLegalesPage() {
               </p>
               <p>
                 <strong>Contact :</strong>{" "}
-                <a href="mailto:contact@stagetrack.bj" className="font-semibold text-brand hover:underline">
-                  contact@stagetrack.bj
+                <a href="mailto:stagetrack.insti@gmail.com" className="font-semibold text-brand hover:underline">
+                  stagetrack.insti@gmail.com
                 </a>{" "}
                 — Cotonou, République du Bénin.
               </p>
@@ -107,7 +107,7 @@ export default function MentionsLegalesPage() {
               <p>
                 Chaque utilisateur peut demander la rectification ou la suppression de
                 son compte et de ses documents depuis son espace personnel ou par email
-                à contact@stagetrack.bj.
+                à stagetrack.insti@gmail.com.
               </p>
             </Section>
 

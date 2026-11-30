@@ -105,7 +105,7 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
       ok: false,
       emailed: false,
       message:
-        "Une erreur technique est survenue lors de l'envoi. Réessayez dans un instant ou écrivez directement à contact@stagetrack.bj.",
+        "Une erreur technique est survenue lors de l'envoi. Réessayez dans un instant ou écrivez directement à stagetrack.insti@gmail.com.",
     };
   }
 }
