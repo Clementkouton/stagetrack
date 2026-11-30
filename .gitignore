@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+*.log
+db/
+.DS_Store
+.env
+.env*.local
+.zscripts/
+tsconfig.tsbuildinfo
+next-env.d.ts
