@@ -144,9 +144,9 @@ export default async function CompanyPublicProfilePage({ params }: PageProps) {
 
           {/* En-tête entreprise */}
           <header className="mt-6 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
-            <div className="h-24 bg-gradient-to-r from-brand via-brand to-brand-dark" aria-hidden />
+            <div className="h-24 bg-gradient-to-r from-brand  bg-brand " aria-hidden  />
             <div className="px-6 pb-7 sm:px-8">
-              <div className="-mt-12 flex flex-col items-start gap-5 sm:flex-row sm:items-end">
+              <div className="-mt-12 flex flex-col items-start gap-5 sm:flex-row sm:items-end rounded-2xl bg-white p-3">
                 {company.logoUrl ? (
                   <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
