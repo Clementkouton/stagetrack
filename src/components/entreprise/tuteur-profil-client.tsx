@@ -146,7 +146,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">
           {isOnboarding ? "Bienvenue — finalisez votre profil" : "Mon Profil"}
         </h1>
-        <p className="mt-1 text-sm text-body">
+        <p className="mt-1 text-[13px] text-body">
           {isOnboarding
             ? "Complétez ces 3 étapes pour activer votre espace tuteur chez " + payload.companyName + "."
             : "Vos informations personnelles — la vitrine entreprise et l'équipe sont gérées par l'Administrateur RH."}
@@ -157,7 +157,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
         <div className="flex items-start gap-3 rounded-xl border border-gold/30 bg-gold/10 p-4">
           <IconInfoCircle size={18} className="mt-0.5 shrink-0 text-gold-dark" />
           <div>
-            <p className="text-sm font-bold text-ink">Première connexion — 3 étapes</p>
+            <p className="text-[13px] font-bold text-ink">Première connexion — 3 étapes</p>
             <p className="mt-0.5 text-xs leading-relaxed text-body">
               Votre compte a été créé par l&apos;Administrateur RH avec un mot de passe temporaire : photo de profil
               (ou avatar automatique), fonction &amp; contact, puis nouveau mot de passe.
@@ -192,7 +192,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
             <CardContent className="space-y-4 p-4 sm:p-6">
               {step === 0 ? (
                 <div className="space-y-4">
-                  <p className="text-sm font-bold text-ink">① Photo de profil</p>
+                  <p className="text-[13px] font-bold text-ink">① Photo de profil</p>
                   <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
                     <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gold/40 bg-brand-50 text-2xl font-bold text-brand">
                       {avatarUrl ? (
@@ -229,7 +229,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                           Valider l&apos;avatar automatique
                         </Button>
                       </div>
-                      <p className="text-[11px] leading-relaxed text-body">
+                      <p className="text-[13.5px] leading-relaxed text-body">
                         PNG / JPG / WebP, 300 Ko maximum. Sans photo, un avatar StageTrack est généré à partir de votre
                         nom et de votre fonction.
                       </p>
@@ -240,7 +240,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
 
               {step === 1 ? (
                 <div className="space-y-4">
-                  <p className="text-sm font-bold text-ink">② Fonction &amp; contact</p>
+                  <p className="text-[13px] font-bold text-ink">② Fonction &amp; contact</p>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <Label htmlFor="tuteur-position" className="text-xs font-semibold text-ink">
@@ -252,7 +252,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                         onChange={(e) => setPosition(e.target.value)}
                         placeholder="ex. Ingénieur DevOps — Tuteur technique"
                         maxLength={120}
-                        className="mt-1 h-10 rounded-xl text-sm"
+                        className="mt-1 h-10 rounded-xl text-[13px]"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -264,7 +264,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+229 …"
-                        className="mt-1 h-10 rounded-xl text-sm"
+                        className="mt-1 h-10 rounded-xl text-[13px]"
                       />
                     </div>
                   </div>
@@ -279,7 +279,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                         )}
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-bold text-ink">{payload.fullName}</span>
+                        <span className="block truncate text-[13px] font-bold text-ink">{payload.fullName}</span>
                         <span className="block truncate text-xs text-body">{position || "Fonction à préciser"}</span>
                       </span>
                     </p>
@@ -289,7 +289,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
 
               {step === 2 ? (
                 <div className="space-y-4">
-                  <p className="text-sm font-bold text-ink">③ Sécurité du compte</p>
+                  <p className="text-[13px] font-bold text-ink">③ Sécurité du compte</p>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <Label htmlFor="tuteur-current" className="text-xs font-semibold text-ink">
@@ -303,7 +303,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                           onChange={(e) => setCurrentPassword(e.target.value)}
                           placeholder="Votre mot de passe temporaire"
                           autoComplete="current-password"
-                          className="h-10 rounded-xl pr-10 text-sm"
+                          className="h-10 rounded-xl pr-10 text-[13px]"
                         />
                         <button
                           type="button"
@@ -328,7 +328,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                           onChange={(e) => setNewPassword(e.target.value)}
                           placeholder="8 caractères min., lettres + chiffres"
                           autoComplete="new-password"
-                          className="h-10 rounded-xl pr-10 text-sm"
+                          className="h-10 rounded-xl pr-10 text-[13px]"
                         />
                         <button
                           type="button"
@@ -353,7 +353,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                           onChange={(e) => setConfirmPassword(e.target.value)}
                           placeholder="Répétez le nouveau mot de passe"
                           autoComplete="new-password"
-                          className="h-10 rounded-xl pr-10 text-sm"
+                          className="h-10 rounded-xl pr-10 text-[13px]"
                         />
                         <button
                           type="button"
@@ -367,7 +367,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                     </div>
                   </div>
 
-                  <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                  <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
                     <IconLock size={13} />
                     Hachage scrypt natif — votre mot de passe n&apos;est jamais stocké en clair.
                   </p>
@@ -380,7 +380,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                   variant="ghost"
                   onClick={() => setStep((s) => Math.max(0, s - 1))}
                   disabled={step === 0 || saving}
-                  className="h-9 rounded-xl text-xs font-semibold text-slate-500"
+                  className="h-9 rounded-xl text-xs font-semibold text-slate-700"
                 >
                   Retour
                 </Button>
@@ -418,8 +418,8 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                   <IconUserCircle size={18} />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Identité</h2>
-                  <p className="text-[11px] text-body">Informations gérées par l&apos;Administrateur RH</p>
+                    <h2 className="text-[13px] font-bold text-ink">Identité</h2>
+                  <p className="text-[13.5px] text-body">Informations gérées par l&apos;Administrateur RH</p>
                 </div>
               </div>
               <div className="mt-4 flex items-center gap-4">
@@ -433,17 +433,17 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <p className="truncate text-sm font-bold text-ink">{payload.fullName}</p>
-                    <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[9px] font-bold text-gold-dark">
+                      <p className="truncate text-[13px] font-bold text-ink">{payload.fullName}</p>
+                      <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[11px] font-bold text-gold-dark">
                       <IconShieldCheck size={10} className="mr-0.5" />
                       Tuteur / Maître de Stage
                     </Badge>
                   </div>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-body">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[13.5px] text-body">
                     <IconMail size={11} />
                     {payload.email}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-body">{payload.companyName}</p>
+                  <p className="mt-0.5 text-[13.5px] text-body">{payload.companyName}</p>
                 </div>
               </div>
             </CardContent>
@@ -455,8 +455,8 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                   <IconPhone size={18} />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Fonction &amp; contact</h2>
-                  <p className="text-[11px] text-body">Visibles par vos stagiaires et l&apos;université</p>
+                    <h2 className="text-[13px] font-bold text-ink">Fonction &amp; contact</h2>
+                  <p className="text-[13.5px] text-body">Visibles par vos stagiaires et l&apos;université</p>
                 </div>
               </div>
               <div className="space-y-1.5">
@@ -466,7 +466,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                   value={position}
                   onChange={(e) => setPosition(e.target.value)}
                   maxLength={120}
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -475,7 +475,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                   id="p-phone"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
 
@@ -489,7 +489,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Mot de passe actuel"
                       autoComplete="current-password"
-                      className="h-9 rounded-xl pr-10 text-sm"
+                        className="h-9 rounded-xl pr-10 text-[13px]"
                     />
                     <button
                       type="button"
@@ -508,7 +508,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Nouveau mot de passe (8 car. min., lettres + chiffres)"
                       autoComplete="new-password"
-                      className="h-9 rounded-xl pr-10 text-sm"
+                        className="h-9 rounded-xl pr-10 text-[13px]"
                     />
                     <button
                       type="button"
@@ -527,7 +527,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Confirmer le nouveau mot de passe"
                       autoComplete="new-password"
-                      className="h-9 rounded-xl pr-10 text-sm"
+                        className="h-9 rounded-xl pr-10 text-[13px]"
                     />
                     <button
                       type="button"
@@ -542,7 +542,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
               </div>
 
               <div className="flex items-center justify-between gap-2">
-                <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
                   {saved ? (
                     <>
                       <IconCircleCheck size={13} className="text-emerald-600" />

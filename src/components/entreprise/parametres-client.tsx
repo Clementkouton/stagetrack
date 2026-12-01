@@ -138,10 +138,10 @@ export function ParametresClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">Paramètres &amp; Équipe</h1>
-        <p className="mt-1 text-sm text-body">
+        <p className="mt-1 text-[13px] text-body">
           Éditez la vitrine de votre entreprise visible par les étudiants et gérez vos tuteurs.
         </p>
       </div>
@@ -155,8 +155,8 @@ export function ParametresClient({
                 <IconBuildingSkyscraper size={18} />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-ink">Vitrine entreprise</h2>
-                <p className="text-[11px] text-body">Informations affichées sur vos offres de stage</p>
+                <h2 className="text-[13px] font-bold text-ink">Vitrine entreprise</h2>
+                <p className="text-[13.5px] text-body">Informations affichées sur vos offres de stage</p>
               </div>
             </div>
             <form onSubmit={submitProfile} className="mt-4 space-y-3.5">
@@ -185,10 +185,10 @@ export function ParametresClient({
                   <p className="text-xs font-bold text-ink">
                     Logo officiel <span className="text-gold-dark">— obligatoire</span>
                   </p>
-                  <p className="text-[11px] leading-snug text-body">
+                  <p className="text-[13.5px] leading-snug text-body">
                     Affiché en haut du menu latéral, sur vos offres et dans le catalogue des partenaires (PNG, JPG, WebP, SVG — 10 Mo max).
                   </p>
-                  <p className="text-[10px] font-semibold text-brand">
+                  <p className="text-[12px] font-semibold text-brand">
                     {uploadingLogo ? "Téléversement en cours…" : form.logoUrl ? "Logo enregistré — cliquez pour remplacer" : "Aucun logo — cliquez pour téléverser"}
                   </p>
                 </div>
@@ -227,7 +227,7 @@ export function ParametresClient({
                   rows={4}
                   required
                 />
-                <p className="text-[11px] text-slate-400">Minimum 30 caractères. Présentez votre mission, vos produits et votre culture d&apos;équipe.</p>
+                <p className="text-[13.5px] text-slate-400">Minimum 30 caractères. Présentez votre mission, vos produits et votre culture d&apos;équipe.</p>
               </div>
               <Button type="submit" disabled={pending} className="w-full gap-2 rounded-xl bg-brand hover:bg-brand-dark sm:w-auto">
                 {pending && <IconLoader2 size={15} className="animate-spin" />}
@@ -246,8 +246,8 @@ export function ParametresClient({
                   <IconUsersGroup size={18} />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Équipe &amp; tuteurs</h2>
-                  <p className="text-[11px] text-body">{team.length} membre(s) — RH et tuteurs de stage</p>
+                  <h2 className="text-[13px] font-bold text-ink">Équipe &amp; tuteurs</h2>
+                  <p className="text-[13.5px] text-body">{team.length} membre(s) — RH et tuteurs de stage</p>
                 </div>
               </div>
               <Button size="sm" onClick={() => setAddOpen(true)} className="h-8 gap-1.5 rounded-lg bg-brand text-xs hover:bg-brand-dark">
@@ -260,24 +260,24 @@ export function ParametresClient({
               {team.map((member) => (
                 <div key={member.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 px-3.5 py-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-gold">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[13.5px] font-bold text-gold">
                       {member.name.split(" ").map((p) => p[0]).slice(0, 2).join("")}
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <p className="truncate text-sm font-semibold text-ink">{member.name}</p>
+                        <p className="truncate text-[13px] font-semibold text-ink">{member.name}</p>
                         {member.role === "ADMIN_RH" ? (
-                          <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[9px] font-bold text-gold-dark">
+                          <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[11px] font-bold text-gold-dark">
                             <IconShieldCheck size={10} className="mr-0.5" />
                             Admin RH
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[9px] font-bold text-brand">
+                            <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[11px] font-bold text-brand">
                             Tuteur de stage
                           </Badge>
                         )}
                       </div>
-                      <p className="flex items-center gap-1.5 text-[11px] text-body">
+                      <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                         <IconMail size={11} />
                         {member.email}
                         {member.phone ? (
@@ -359,14 +359,14 @@ function AddMemberDialog({ open, onClose }: { open: boolean; onClose: () => void
           </DialogHeader>
           <div className="space-y-3 rounded-xl border border-brand/20 bg-brand-50/60 p-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Email de connexion</p>
+              <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Email de connexion</p>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <code className="truncate rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-ink">{credentials.email}</code>
                 <Button
                   type="button"
                   size="sm"
                   variant="outline"
-                  className="h-8 gap-1 rounded-lg text-[11px]"
+                  className="h-8 gap-1 rounded-lg text-[13.5px]"
                   onClick={() => void navigator.clipboard.writeText(credentials.email).then(() => toast({ title: "Email copié" }))}
                 >
                   <IconCopy size={13} /> Copier
@@ -374,14 +374,14 @@ function AddMemberDialog({ open, onClose }: { open: boolean; onClose: () => void
               </div>
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Mot de passe temporaire</p>
+              <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Mot de passe temporaire</p>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <code className="truncate rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold text-ink">{credentials.tempPassword}</code>
                 <Button
                   type="button"
                   size="sm"
                   variant="outline"
-                  className="h-8 gap-1 rounded-lg text-[11px]"
+                  className="h-8 gap-1 rounded-lg text-[13.5px]"
                   onClick={() =>
                     void navigator.clipboard
                       .writeText(`Email : ${credentials.email}\nMot de passe : ${credentials.tempPassword}\nPlateforme : ${window.location.origin}/auth`)
@@ -392,7 +392,7 @@ function AddMemberDialog({ open, onClose }: { open: boolean; onClose: () => void
                 </Button>
               </div>
             </div>
-            <p className="text-[11px] leading-relaxed text-body">
+            <p className="text-[13.5px] leading-relaxed text-body">
               Connexion sur <span className="font-semibold text-ink">/auth</span> — onglet « Entreprise ». Ce mot de passe
               n&apos;est plus affiché ensuite : conservez-le ou transmettez-le maintenant.
             </p>

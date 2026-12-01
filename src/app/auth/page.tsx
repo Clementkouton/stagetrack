@@ -101,7 +101,7 @@ export default function AuthPage() {
           {stats.map((stat) => (
             <div key={stat.label}>
               <p className="text-xl font-extrabold text-gold">{stat.value}</p>
-              <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wide text-white/55">
+              <p className="mt-0.5 text-[13.5px] font-medium uppercase tracking-wide text-white/55">
                 {stat.label}
               </p>
             </div>
@@ -115,7 +115,7 @@ export default function AuthPage() {
           <div className="mb-7 flex items-center justify-between gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-brand"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-700 transition-colors hover:text-brand"
             >
               <IconArrowLeft size={16} />
               Retour à l&apos;accueil
@@ -135,14 +135,14 @@ export default function AuthPage() {
             En continuant, vous acceptez les{" "}
             <Link
               href="#"
-              className="font-semibold text-slate-500 underline underline-offset-2 transition-colors hover:text-brand"
+              className="font-semibold text-slate-700 underline underline-offset-2 transition-colors hover:text-brand"
             >
               Conditions générales d&apos;utilisation
             </Link>{" "}
             et la{" "}
             <Link
               href="#"
-              className="font-semibold text-slate-500 underline underline-offset-2 transition-colors hover:text-brand"
+              className="font-semibold text-slate-700 underline underline-offset-2 transition-colors hover:text-brand"
             >
               Politique de confidentialité
             </Link>{" "}

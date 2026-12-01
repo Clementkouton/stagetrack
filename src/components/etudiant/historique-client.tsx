@@ -98,7 +98,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
   };
 
   return (
-    <div id="bilan-historique" className="mx-auto max-w-screen-2xl space-y-6">
+    <div id="bilan-historique" className="mx-auto max-w-[1600px] space-y-6">
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
 
       {/* --------------------------- En-tête & outils --------------------------- */}
@@ -108,14 +108,14 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
             <IconHistory size={24} className="text-brand" />
             Historique &amp; Archives
           </h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Votre parcours académique complet : stages, attestations, conventions et candidatures clôturées.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 print:hidden">
           <Select value={selectedYear} onValueChange={changeYear}>
             <SelectTrigger
-              className="h-9 w-[200px] rounded-xl bg-white text-sm"
+              className="h-9 w-[200px] rounded-xl bg-white text-[13px]"
               aria-label="Filtrer par année académique"
               disabled={pending}
             >
@@ -153,12 +153,12 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
       {/* En-tête dédié à l'impression (invisible à l'écran) */}
       <div className="hidden leading-relaxed print:block">
         <p className="text-lg font-bold text-black">StageTrack — Bilan de parcours académique</p>
-        <p className="text-sm">
+        <p className="text-[13px]">
           {data.student.fullName} · Matricule {data.student.matricule} · {data.student.schoolName}
           {data.student.level ? ` · ${data.student.level}` : ""}
           {data.student.fieldOfStudy ? ` — ${data.student.fieldOfStudy}` : ""}
         </p>
-        <p className="text-sm" suppressHydrationWarning>
+        <p className="text-[13px]" suppressHydrationWarning>
           {selectedYear === "ALL" ? "Toutes années académiques" : `Année académique ${selectedYear}`}
           {" — édité le "}
           {new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(new Date())}
@@ -175,7 +175,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
             <Badge
               variant="outline"
               className={cn(
-                "ml-1 inline-flex border text-[10px] font-bold",
+                "ml-1 inline-flex border text-[12px] font-bold",
                 data.transfer.status === "APPROVED"
                   ? "border-brand/25 bg-brand-50 text-brand"
                   : data.transfer.status === "REJECTED"
@@ -195,7 +195,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
         <CardContent className="p-4 sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink sm:text-base">
+              <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink sm:text-base">
                 <IconIdBadge size={18} className="text-brand" />
                 Mes stages
               </h2>
@@ -237,10 +237,10 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                       <Badge
                         variant="outline"
                         className={cn(
-                          "border text-[11px] font-bold",
+                          "border text-[13.5px] font-bold",
                           intern.status === "ACTIF"
                             ? "border-brand/25 bg-brand-50 text-brand"
-                            : "border-slate-300 bg-slate-100 text-slate-600",
+                            : "border-slate-300 bg-slate-100 text-slate-800",
                         )}
                       >
                         {intern.status === "ACTIF" ? "En cours" : "Terminé"}
@@ -252,14 +252,14 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                           <IconAward size={15} className="shrink-0 text-gold-dark" />
                           <span>
                             <span className="block text-xs font-bold text-ink">{intern.defenseGradeLabel}</span>
-                            <span className="block text-[11px] text-body">
+                            <span className="block text-[13.5px] text-body">
                               {intern.defenseMention ?? "—"}
                               {intern.defenseDateLabel ? ` · ${intern.defenseDateLabel}` : ""}
                             </span>
                           </span>
                         </div>
                       ) : intern.defenseLabel && intern.defenseLabel !== "Rapport non déposé" ? (
-                        <span className="text-[11px] text-body">
+                        <span className="text-[13.5px] text-body">
                           {intern.defenseLabel}
                           {intern.defenseDateLabel ? ` — ${intern.defenseDateLabel}` : ""}
                         </span>
@@ -278,14 +278,14 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
       {/* ------------------- (b) Attestations & documents ------------------- */}
       <Card className="border-slate-200/80 shadow-sm">
         <CardContent className="p-4 sm:p-6">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-ink sm:text-base">
+          <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink sm:text-base">
             <IconCertificate size={18} className="text-gold-dark" />
             Attestations &amp; documents
           </h2>
           <p className="text-xs text-body">Pièces officielles archivées liées à vos stages terminés.</p>
 
           {terminatedWithAttestation.length === 0 ? (
-            <p className="mt-4 text-sm text-body">Aucune attestation disponible : elle est générée à la clôture de chaque stage.</p>
+            <p className="mt-4 text-[13px] text-body">Aucune attestation disponible : elle est générée à la clôture de chaque stage.</p>
           ) : (
             <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2">
               {terminatedWithAttestation.map((intern) => (
@@ -298,7 +298,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                       <IconCertificate size={20} />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-ink">Attestation {intern.attestationReference}</p>
+                      <p className="truncate text-[13px] font-bold text-ink">Attestation {intern.attestationReference}</p>
                       <p className="truncate text-xs text-body">
                         {intern.position} · {intern.company} · {intern.academicYear}
                       </p>
@@ -320,7 +320,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
               <IconFileText size={14} /> Conventions archivées
             </h3>
             {data.conventions.length === 0 ? (
-              <p className="mt-3 text-sm text-body">Aucune convention archivée pour cette sélection.</p>
+              <p className="mt-3 text-[13px] text-body">Aucune convention archivée pour cette sélection.</p>
             ) : (
               <div className="mt-3 max-h-96 space-y-2 overflow-y-auto pr-1 [scrollbar-width:thin]">
                 {data.conventions.map((c) => (
@@ -329,12 +329,12 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                     className="flex flex-col gap-2 rounded-xl border border-slate-200/80 p-3 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink">
+                      <p className="truncate text-[13px] font-semibold text-ink">
                         {c.reference}
                         <span className="ml-2 text-xs font-normal text-body">{c.company} · {c.position}</span>
                       </p>
                       {c.periodLabel ? (
-                        <p className="mt-0.5 flex items-center gap-1 text-[11px] text-body">
+                        <p className="mt-0.5 flex items-center gap-1 text-[13.5px] text-body">
                           <IconCalendarEvent size={12} /> {c.periodLabel}
                         </p>
                       ) : null}
@@ -346,7 +346,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                       <Badge
                         variant="outline"
                         className={cn(
-                          "border text-[11px] font-bold",
+                          "border text-[13.5px] font-bold",
                           c.status === "SIGNEE"
                             ? "border-brand/25 bg-brand-50 text-brand"
                             : "border-gold/40 bg-gold-50 text-gold-dark",
@@ -368,7 +368,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
         <CardContent className="p-4 sm:p-6">
           <div className="mb-1 flex items-center justify-between gap-2">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink sm:text-base">
+              <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink sm:text-base">
                 <IconBuildingCommunity size={18} className="text-brand" />
                 Candidatures clôturées
               </h2>
@@ -385,7 +385,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                   className="flex flex-col gap-2 rounded-xl border border-slate-200/80 p-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">{c.offerTitle ?? "Candidature spontanée"}</p>
+                    <p className="truncate text-[13px] font-semibold text-ink">{c.offerTitle ?? "Candidature spontanée"}</p>
                     <p className="truncate text-xs text-body">
                       {c.company} · clôturée le {c.closedAtLabel}
                     </p>
@@ -393,7 +393,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                   <Badge
                     variant="outline"
                     className={cn(
-                      "shrink-0 gap-1 border text-[11px] font-bold",
+                      "shrink-0 gap-1 border text-[13.5px] font-bold",
                       c.status === "ACCEPTEE"
                         ? "border-brand/25 bg-brand-50 text-brand"
                         : "border-red-200 bg-red-50 text-red-600",
@@ -410,7 +410,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
       </Card>
 
       {/* Pied d'impression */}
-      <p className="hidden text-right text-[10px] text-slate-400 print:block">
+      <p className="hidden text-right text-[12px] text-slate-400 print:block">
         Document généré par StageTrack — Plateforme de gestion des stages
       </p>
     </div>
@@ -422,7 +422,7 @@ function SignatureBadge({ ok, label }: { ok: boolean; label: string }) {
     <Badge
       variant="outline"
       className={cn(
-        "gap-1 border text-[10px] font-semibold",
+        "gap-1 border text-[12px] font-semibold",
         ok ? "border-brand/25 bg-brand-50 text-brand" : "border-slate-200 bg-slate-50 text-slate-400",
       )}
     >
@@ -436,7 +436,7 @@ function EmptyState({ icon, message }: { icon: React.ReactNode; message: string 
   return (
     <div className="mt-4 flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-200 py-10 text-center">
       {icon}
-      <p className="text-sm text-body">{message}</p>
+      <p className="text-[13px] text-body">{message}</p>
     </div>
   );
 }

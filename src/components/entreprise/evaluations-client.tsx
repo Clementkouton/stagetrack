@@ -37,7 +37,7 @@ export interface EvaluableIntern {
 export const RECOMMANDATIONS = [
   { value: "FORTEMENT_RECOMMANDE", label: "Fortement recommandé", cls: "border-emerald-700/30 bg-emerald-700/10 text-emerald-800" },
   { value: "RECOMMANDE", label: "Recommandé", cls: "border-brand/25 bg-brand-50 text-brand" },
-  { value: "NEUTRE", label: "Neutre", cls: "border-slate-300 bg-slate-100 text-slate-600" },
+  { value: "NEUTRE", label: "Neutre", cls: "border-slate-300 bg-slate-100 text-slate-800" },
   { value: "NON_RECOMMANDE", label: "Non recommandé", cls: "border-red-300 bg-red-50 text-red-700" },
 ] as const;
 
@@ -78,7 +78,7 @@ function StarRating({
           )}
         </button>
       ))}
-      <span className="ml-2 text-sm font-bold text-ink">{value}/5</span>
+      <span className="ml-2 text-[13px] font-bold text-ink">{value}/5</span>
     </div>
   );
 }
@@ -169,26 +169,26 @@ function EvaluationCard({ intern }: { intern: EvaluableIntern }) {
             <p className="text-xs text-body">
               {intern.position} · {intern.university}
             </p>
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[13.5px] text-slate-400">
               {intern.matricule} · fin du stage : {formatDateFr(intern.endDate)}
             </p>
           </div>
           <div className="flex items-center gap-2">
             {intern.status === "TERMINE" ? (
-              <Badge variant="outline" className="border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-600">
+              <Badge variant="outline" className="border-slate-300 bg-slate-100 text-[12px] font-bold text-slate-800">
                 Stage terminé
               </Badge>
             ) : (
-              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                 En cours
               </Badge>
             )}
             {intern.finalized ? (
-              <Badge variant="outline" className="border-emerald-700/30 bg-emerald-700/10 text-[10px] font-bold text-emerald-800">
+              <Badge variant="outline" className="border-emerald-700/30 bg-emerald-700/10 text-[12px] font-bold text-emerald-800">
                 Évaluation finalisée
               </Badge>
             ) : (
-              <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+              <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                 Brouillon
               </Badge>
             )}
@@ -222,7 +222,7 @@ function EvaluationCard({ intern }: { intern: EvaluableIntern }) {
             onChange={(e) => setAppreciation(e.target.value)}
             rows={4}
             placeholder="Appréciation officielle figurant dans le dossier de stage…"
-            className="mt-1.5 text-sm"
+            className="mt-1.5 text-[13px]"
           />
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <Button
@@ -257,7 +257,7 @@ function EvaluationCard({ intern }: { intern: EvaluableIntern }) {
               Finaliser l&apos;évaluation
             </Button>
           </div>
-          {aiNote ? <p className="mt-2 text-[11px] text-gold-dark">{aiNote}</p> : null}
+          {aiNote ? <p className="mt-2 text-[13.5px] text-gold-dark">{aiNote}</p> : null}
         </div>
 
         {/* Recommandation d'embauche */}
@@ -265,11 +265,11 @@ function EvaluationCard({ intern }: { intern: EvaluableIntern }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Recommandation d&apos;embauche</p>
-              <p className="mt-0.5 text-[11px] text-body">
+              <p className="mt-0.5 text-[13.5px] text-body">
                 Avis final transmis à l&apos;établissement et à l&apos;étudiant (visible dans le dossier de stage).
               </p>
             </div>
-            <Badge variant="outline" className={cn("text-[10px] font-bold", RECOMMANDATIONS.find((r) => r.value === recommandation)?.cls)}>
+            <Badge variant="outline" className={cn("text-[12px] font-bold", RECOMMANDATIONS.find((r) => r.value === recommandation)?.cls)}>
               {RECOMMANDATIONS.find((r) => r.value === recommandation)?.label}
             </Badge>
           </div>
@@ -300,11 +300,11 @@ export function EvaluationsClient({ interns }: { interns: EvaluableIntern[] }) {
   const finalizedCount = interns.filter((i) => i.finalized).length;
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink">Évaluations de fin de stage</h1>
-          <p className="mt-1 text-sm text-body">
+          <p className="mt-1 text-[13px] text-body">
             {finalizedCount} évaluation(s) finalisée(s) sur {interns.length} stagiaire(s) — grille de notation sur 5 points.
           </p>
         </div>
@@ -332,7 +332,7 @@ export function EvaluationsClient({ interns }: { interns: EvaluableIntern[] }) {
       <div className="space-y-4">
         {filtered.length === 0 ? (
           <Card className="border-dashed border-slate-300 bg-white">
-            <CardContent className="py-12 text-center text-sm text-body">Aucun stagiaire dans cette catégorie.</CardContent>
+            <CardContent className="py-12 text-center text-[13px] text-body">Aucun stagiaire dans cette catégorie.</CardContent>
           </Card>
         ) : (
           filtered.map((intern) => <EvaluationCard key={intern.id} intern={intern} />)

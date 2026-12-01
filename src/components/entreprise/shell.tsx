@@ -130,20 +130,20 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
               )}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="mt-1 truncate text-[11px] font-medium text-white/60">Espace {companyName}</span>
+              <span className="mt-1 truncate text-[13.5px] font-medium text-white/60">Espace {companyName}</span>
             </span>
           </Link>
         </SidebarHeader>
 
         <SidebarContent className="gap-0 px-2 py-3">
           <SidebarGroup className="p-0">
-            <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
               Pilotage
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_MAIN)}</SidebarGroupContent>
           </SidebarGroup>
           <SidebarGroup className="mt-4 p-0">
-            <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
               Ressources humaines
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_SECONDARY)}</SidebarGroupContent>
@@ -160,18 +160,18 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
               <IconRobotFace size={17} className="text-gold" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-sm font-semibold text-gold">Copilote IA RH</span>
-              <span className="truncate text-[11px] text-white/60">Assistant Groq · toujours disponible</span>
+              <span className="truncate text-[13px] font-semibold text-gold">Copilote IA RH</span>
+              <span className="truncate text-[13.5px] text-white/60">Assistant Groq · toujours disponible</span>
             </span>
             <IconSparkles size={15} className="shrink-0 text-gold transition-transform group-hover:scale-110" />
           </button>
           <div className={cn("flex items-center gap-3 rounded-xl px-2 py-1.5")}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/20 text-[11px] font-bold text-gold">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/20 text-[13.5px] font-bold text-gold">
               {memberName.split(" ").map((p) => p[0]).slice(0, 2).join("")}
             </span>
             <span className="min-w-0 flex-col">
-              <span className="block truncate text-sm font-semibold text-white">{memberName}</span>
-              <span className="block truncate text-[11px] text-white/60">{memberPosition} · {companyName}</span>
+              <span className="block truncate text-[13px] font-semibold text-white">{memberName}</span>
+              <span className="block truncate text-[13.5px] text-white/60">{memberPosition} · {companyName}</span>
             </span>
           </div>
           <Link
@@ -192,7 +192,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 lg:hidden" />
             {isAdmin ? (
-              <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-[11px] font-bold text-brand sm:inline-flex">
+              <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-[13.5px] font-bold text-brand sm:inline-flex">
                 <IconShieldCheck size={12} className="mr-1" />
                 Administrateur RH — {companyName}
               </Badge>
@@ -214,7 +214,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
               })();
             }}
             variant="outline"
-            className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600"
+            className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
           >
             <IconLogout size={15} />
             <span className="hidden md:inline">Déconnexion</span>
@@ -239,7 +239,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
           className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark sm:h-14 sm:w-14"
         >
           <IconRobotFace size={24} className="text-gold" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-brand">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">
             IA
           </span>
         </button>

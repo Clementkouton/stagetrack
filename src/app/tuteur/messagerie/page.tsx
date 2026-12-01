@@ -25,13 +25,13 @@ export default async function TuteurMessageriePage() {
     <div className="mx-auto w-full max-w-3xl space-y-4">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Messagerie Tripartite</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           Échangez directement avec vos stagiaires (et leur Maître de Mémoire) autour du stage
           et du mémoire — un fil par stagiaire, visible par les trois parties.
         </p>
       </div>
       {stages.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-sm text-body">
+        <p className="rounded-2xl border border-dashed border-slate-200 p-8 text-center text-[13px] text-body">
           Aucun stagiaire ne vous est encore assigné — la messagerie s&apos;activera dès votre
           premier encadré.
         </p>

@@ -17,7 +17,7 @@ export function AnnouncementsBanner({ announcements }: { announcements: Announce
 
   return (
     <section aria-label="Notes de service du département" className="space-y-1.5">
-      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-gold-dark">
+      <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-gold-dark">
         <IconPin size={12} />
         Notes de service épinglées — Département
       </p>
@@ -37,9 +37,9 @@ export function AnnouncementsBanner({ announcements }: { announcements: Announce
                   <Badge
                     variant="outline"
                     className={cn(
-                      "shrink-0 rounded-md text-[9px] font-bold",
+                      "shrink-0 rounded-md text-[11px] font-bold",
                       a.isExpired
-                        ? "border-slate-300 bg-white text-slate-500"
+                        ? "border-slate-300 bg-white text-slate-700"
                         : "border-gold/50 bg-white text-gold-dark",
                     )}
                   >
@@ -49,13 +49,13 @@ export function AnnouncementsBanner({ announcements }: { announcements: Announce
                 ) : null}
                 <Badge
                   variant="outline"
-                  className="hidden shrink-0 rounded-md border-gold/30 bg-white/70 text-[9px] font-semibold text-gold-dark sm:inline-flex"
+                  className="hidden shrink-0 rounded-md border-gold/30 bg-white/70 text-[11px] font-semibold text-gold-dark sm:inline-flex"
                 >
                   {a.audienceLabel}
                 </Badge>
               </div>
               <p className="mt-1 whitespace-pre-line text-[12px] leading-relaxed text-body">{a.content}</p>
-              <p className="mt-1.5 text-[10px] font-medium text-slate-500">
+              <p className="mt-1.5 text-[12px] font-medium text-slate-700">
                 Publié par {a.authorName} · {formatDateFr(a.createdAtISO)}
                 {a.deadlineISO ? ` · échéance : ${formatDateFr(a.deadlineISO)}` : ""}
               </p>

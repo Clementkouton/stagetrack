@@ -61,7 +61,7 @@ function StepDot({ done, label }: { done: boolean; label: string }) {
       >
         {done ? <IconCircleCheck size={13} /> : <IconCircleDot size={11} />}
       </span>
-      <span className={cn("hidden truncate text-[10px] font-semibold lg:inline", done ? "text-ink" : "text-slate-400")}>
+      <span className={cn("hidden truncate text-[12px] font-semibold lg:inline", done ? "text-ink" : "text-slate-400")}>
         {label}
       </span>
     </div>
@@ -183,7 +183,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Conventions &amp; Visas</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           Circuit de validation : 1. Étudiant → 2. Entreprise → 3. Visa Chef de Département → 4. Signature Direction des
           Stages {payload.departmentCode ? `(département ${payload.departmentCode})` : `(${payload.universityAcronym})`}.
         </p>
@@ -195,16 +195,16 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
             <Table>
               <TableHeader className="sticky top-0 z-10 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="text-xs font-semibold text-slate-500">Convention</TableHead>
-                  <TableHead className="text-xs font-semibold text-slate-500">Circuit (4 étapes)</TableHead>
-                  <TableHead className="hidden text-xs font-semibold text-slate-500 xl:table-cell">Dates</TableHead>
-                  <TableHead className="text-right text-xs font-semibold text-slate-500">Actions</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Convention</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Circuit (4 étapes)</TableHead>
+                  <TableHead className="hidden text-xs font-semibold text-slate-700 xl:table-cell">Dates</TableHead>
+                  <TableHead className="text-right text-xs font-semibold text-slate-700">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {payload.conventions.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="py-8 text-center text-sm text-body">
+                    <TableCell colSpan={4} className="py-8 text-center text-[13px] text-body">
                       Aucune convention dans votre périmètre.
                     </TableCell>
                   </TableRow>
@@ -213,12 +213,12 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                     <TableRow key={c.id}>
                       <TableCell>
                         <p className="text-xs font-bold text-ink">{c.reference}</p>
-                        <p className="truncate text-sm font-semibold text-ink">{c.studentName}</p>
-                        <p className="truncate text-[11px] text-body">
+                        <p className="truncate text-[13px] font-semibold text-ink">{c.studentName}</p>
+                        <p className="truncate text-[13.5px] text-body">
                           {c.position} · {c.companyName} · Dépt. {c.departmentCode ?? "—"}
                         </p>
                         {c.studentSpecialty ? (
-                          <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                          <p className="mt-0.5 truncate text-[13.5px] text-slate-400">
                             {c.studentSpecialty} · {c.studentLevel ?? "—"}
                           </p>
                         ) : null}
@@ -226,17 +226,17 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                       <TableCell>
                         <CircuitSteps c={c} />
                         {c.status === "SIGNEE" ? (
-                          <Badge className="mt-2 gap-1 rounded-lg bg-emerald-700 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-emerald-700">
+                          <Badge className="mt-2 gap-1 rounded-lg bg-emerald-700 px-2 py-0.5 text-[12px] font-semibold text-white hover:bg-emerald-700">
                             <IconCircleCheck size={11} /> Signée — circuit terminé
                           </Badge>
                         ) : c.pedagogicalApproved && c.pedagogicalNote ? (
-                          <p className="mt-1.5 line-clamp-2 max-w-64 text-[10px] italic leading-snug text-slate-500">
+                            <p className="mt-1.5 line-clamp-2 max-w-64 text-[12px] italic leading-snug text-slate-700">
                             « {c.pedagogicalNote} »
                           </p>
                         ) : null}
                       </TableCell>
                       <TableCell className="hidden xl:table-cell">
-                        <p className="text-[11px] text-body">
+                        <p className="text-[13.5px] text-body">
                           {c.startDate && c.endDate
                             ? `${formatDateFr(c.startDate)} → ${formatDateFr(c.endDate)}`
                             : "—"}
@@ -249,7 +249,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Télécharger le PDF officiel avec QR Code"
-                            className="flex h-8 items-center gap-1 rounded-lg border border-brand/25 bg-brand-50 px-2 text-[11px] font-semibold text-brand hover:bg-brand-100"
+                            className="flex h-8 items-center gap-1 rounded-lg border border-brand/25 bg-brand-50 px-2 text-[13.5px] font-semibold text-brand hover:bg-brand-100"
                           >
                             <IconFileTypePdf size={12} /> PDF
                           </a>
@@ -257,7 +257,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                             size="sm"
                             variant="outline"
                             onClick={() => void runFitCheck(c)}
-                            className="h-8 gap-1 rounded-lg border-brand/30 px-2 text-[11px] font-semibold text-brand hover:bg-brand-50"
+                            className="h-8 gap-1 rounded-lg border-brand/30 px-2 text-[13.5px] font-semibold text-brand hover:bg-brand-50"
                           >
                             <IconSparkles size={12} className="text-gold" />
                             Vérifier l&apos;adéquation (IA)
@@ -270,7 +270,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                                 setVisaNote("");
                                 setVisaApproved(true);
                               }}
-                              className="h-8 gap-1 rounded-lg bg-gold px-2 text-[11px] font-bold text-white hover:bg-gold-dark"
+                              className="h-8 gap-1 rounded-lg bg-gold px-2 text-[13.5px] font-bold text-white hover:bg-gold-dark"
                             >
                               <IconCertificate size={12} />
                               Accorder le visa
@@ -281,14 +281,14 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                               size="sm"
                               disabled={signingId === c.id}
                               onClick={() => void submitSignature(c)}
-                              className="h-8 gap-1 rounded-lg bg-brand px-2 text-[11px] font-bold text-white hover:bg-brand-dark"
+                              className="h-8 gap-1 rounded-lg bg-brand px-2 text-[13.5px] font-bold text-white hover:bg-brand-dark"
                             >
                               {signingId === c.id ? <IconLoader2 size={12} className="animate-spin" /> : <IconPencilCheck size={12} />}
                               Signer officiellement
                             </Button>
                           ) : null}
                           {!visaEnabled(c) && !signEnabled(c) ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-300">
+                            <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-300">
                               <IconLock size={11} />
                               {c.signedUniversity
                                 ? "Terminée"
@@ -336,7 +336,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
           </DialogHeader>
 
           {fitLoading ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-body">
+            <div className="flex items-center justify-center gap-2 py-10 text-[13px] text-body">
               <IconLoader2 size={20} className="animate-spin text-brand" />
               Analyse du sujet en cours…
             </div>
@@ -350,10 +350,10 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                   )}
                 >
                   <span className="text-xl font-bold">{fitResult.score}</span>
-                  <span className="text-[9px] font-semibold uppercase">/ 100</span>
+                    <span className="text-[11px] font-semibold uppercase">/ 100</span>
                 </div>
                 <div className="min-w-0">
-                  <p className={cn("text-sm font-bold", fitResult.favorable ? "text-emerald-800" : "text-gold-dark")}>
+                    <p className={cn("text-[13px] font-bold", fitResult.favorable ? "text-emerald-800" : "text-gold-dark")}>
                     Avis {fitResult.favorable ? "favorable" : "réservé"}
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-body">{fitResult.avis.replace(/^FAVORABLE\s*—\s*|^RESERVE\s*—\s*/i, "")}</p>
@@ -371,7 +371,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                 </ul>
               </div>
               <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                <Badge variant="outline" className={cn("text-[10px]", fitResult.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
+                <Badge variant="outline" className={cn("text-[12px]", fitResult.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
                   {fitResult.fallback ? "Mode dégradé local" : fitResult.model}
                 </Badge>
                 <div className="flex gap-2">
@@ -426,7 +426,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                 onClick={() => setVisaApproved(true)}
                 className={cn(
                   "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition-colors",
-                  visaApproved ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50",
+                  visaApproved ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
                 )}
               >
                 <IconClipboardCheck size={14} /> Visa accordé
@@ -436,7 +436,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                 onClick={() => setVisaApproved(false)}
                 className={cn(
                   "flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition-colors",
-                  !visaApproved ? "border-red-500 bg-red-50 text-red-700" : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50",
+                  !visaApproved ? "border-red-500 bg-red-50 text-red-700" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
                 )}
               >
                 <IconX size={14} /> Visa réservé
@@ -452,7 +452,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                 onChange={(e) => setVisaNote(e.target.value)}
                 rows={3}
                 placeholder="Ex. Sujet cohérent avec la spécialité Réseaux (M1) ; missions conformes au référentiel ; tuteur identifié."
-                className="mt-1 resize-none text-sm"
+                className="mt-1 resize-none text-[13px]"
               />
             </div>
             <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
@@ -475,7 +475,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
         </DialogContent>
       </Dialog>
 
-      <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+      <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
         <IconSchool size={12} /> Visa actif uniquement pour le Chef de Département · Signature officielle réservée à la
         Direction des Stages, après visa. <IconBuildingSkyscraper size={12} /> Les signatures étudiant et entreprise
         proviennent des espaces correspondants.

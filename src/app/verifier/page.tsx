@@ -74,9 +74,9 @@ export default function VerifierHomePage() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
                   <IconQrcode size={19} />
                 </span>
-                <h2 className="mt-3 text-sm font-bold text-ink">Où trouver le code ?</h2>
+                <h2 className="mt-3 text-[13px] font-bold text-ink">Où trouver le code ?</h2>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-body">
-                  Le code (ex. <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11.5px] text-brand">cuvx9f2…</code>)
+                  Le code (ex. <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[13px] text-brand">cuvx9f2…</code>)
                   figure sous le QR Code présent sur chaque convention signée et chaque
                   attestation finale délivrée sur StageTrack.
                 </p>
@@ -85,7 +85,7 @@ export default function VerifierHomePage() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-gold-dark">
                   <IconShieldCheck size={19} />
                 </span>
-                <h2 className="mt-3 text-sm font-bold text-ink">Que contrôle la vérification ?</h2>
+                <h2 className="mt-3 text-[13px] font-bold text-ink">Que contrôle la vérification ?</h2>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-body">
                   L&apos;existence du document, l&apos;identité du stagiaire, l&apos;entreprise
                   d&apos;accueil, l&apos;établissement et le circuit complet des signatures
@@ -97,7 +97,7 @@ export default function VerifierHomePage() {
             <div className="mt-10">
               <Link
                 href="/"
-                className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-5 py-2.5 text-sm font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
+                className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-5 py-2.5 text-[13px] font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
               >
                 Retour à l&apos;accueil
                 <IconArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />

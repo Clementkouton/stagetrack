@@ -115,7 +115,7 @@ export default async function StudentDashboardPage() {
   const result = await loadDashboard();
   if (!result.ok) return <DbErrorInline message={result.error} />;
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-6">
+    <div className="mx-auto w-full max-w-[1600px] space-y-6">
       {/* Bandeau notes de service du département (aucun si non rattaché) */}
       <AnnouncementsBanner items={result.data.announcements} />
       <DashboardClient data={result.data} />

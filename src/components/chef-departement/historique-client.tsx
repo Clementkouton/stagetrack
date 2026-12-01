@@ -67,7 +67,7 @@ export interface HistoriquePayload {
 }
 
 const PV_VISA_LABELS: Record<string, { label: string; cls: string }> = {
-  NONE: { label: "Non transmis", cls: "border-slate-300 bg-slate-100 text-slate-500" },
+  NONE: { label: "Non transmis", cls: "border-slate-300 bg-slate-100 text-slate-700" },
   SUBMITTED: { label: "Attente visa Direction", cls: "border-gold/40 bg-gold-50 text-gold-dark" },
   VISA_OK: { label: "PV visé par la Direction", cls: "border-emerald-300 bg-emerald-100 text-emerald-800" },
 };
@@ -156,7 +156,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
       <div className="flex flex-wrap items-start justify-between gap-3 print:hidden">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Historique &amp; Archives</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             PV de soutenance et mémoires des promotions de votre filière{" "}
             {payload.departmentCode ? `(${payload.departmentCode})` : ""} — sélectionnez une année académique pour
             replonger dans une promotion.
@@ -213,7 +213,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
         <Card className="border-dashed border-slate-300 shadow-sm">
           <CardContent className="flex flex-col items-center py-12 text-center">
             <IconHistory size={28} className="text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">Aucune archive pour cette sélection</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucune archive pour cette sélection</p>
             <p className="mt-1 max-w-md text-xs leading-relaxed text-body">
               Les dossiers de stage de vos promotions apparaîtront ici dès la première affectation, année académique
               par année académique.
@@ -227,16 +227,16 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
               <Table>
                 <TableHeader className="sticky top-0 bg-slate-50">
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="text-xs font-semibold text-slate-500">Étudiant</TableHead>
-                    <TableHead className="text-xs font-semibold text-slate-500">Promotion</TableHead>
-                    <TableHead className="hidden text-xs font-semibold text-slate-500 md:table-cell">Entreprise</TableHead>
-                    <TableHead className="hidden text-xs font-semibold text-slate-500 lg:table-cell">Thème</TableHead>
-                    <TableHead className="text-center text-xs font-semibold text-slate-500">Entreprise /20</TableHead>
-                    <TableHead className="text-center text-xs font-semibold text-slate-500">Rapporteur /15</TableHead>
-                    <TableHead className="text-center text-xs font-semibold text-slate-500">Finale /20</TableHead>
-                    <TableHead className="hidden text-center text-xs font-semibold text-slate-500 sm:table-cell">Mention</TableHead>
-                    <TableHead className="hidden text-xs font-semibold text-slate-500 lg:table-cell">Date soutenance</TableHead>
-                    <TableHead className="text-right text-xs font-semibold text-slate-500">Statut PV</TableHead>
+                      <TableHead className="text-xs font-semibold text-slate-700">Étudiant</TableHead>
+                      <TableHead className="text-xs font-semibold text-slate-700">Promotion</TableHead>
+                      <TableHead className="hidden text-xs font-semibold text-slate-700 md:table-cell">Entreprise</TableHead>
+                      <TableHead className="hidden text-xs font-semibold text-slate-700 lg:table-cell">Thème</TableHead>
+                      <TableHead className="text-center text-xs font-semibold text-slate-700">Entreprise /20</TableHead>
+                      <TableHead className="text-center text-xs font-semibold text-slate-700">Rapporteur /15</TableHead>
+                      <TableHead className="text-center text-xs font-semibold text-slate-700">Finale /20</TableHead>
+                      <TableHead className="hidden text-center text-xs font-semibold text-slate-700 sm:table-cell">Mention</TableHead>
+                      <TableHead className="hidden text-xs font-semibold text-slate-700 lg:table-cell">Date soutenance</TableHead>
+                      <TableHead className="text-right text-xs font-semibold text-slate-700">Statut PV</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -245,50 +245,50 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                     return (
                       <TableRow key={a.internId}>
                         <TableCell>
-                          <p className="text-sm font-semibold text-ink">{a.studentName}</p>
-                          <p className="text-[11px] text-body">{a.matricule}</p>
+                          <p className="text-[13px] font-semibold text-ink">{a.studentName}</p>
+                          <p className="text-[13.5px] text-body">{a.matricule}</p>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline" className="rounded-lg border-brand/25 bg-brand-50 text-[11px] font-semibold text-brand">
+                          <Badge variant="outline" className="rounded-lg border-brand/25 bg-brand-50 text-[13.5px] font-semibold text-brand">
                             {a.academicYear}
                           </Badge>
-                          <p className="mt-1 text-[11px] text-body">{a.level ?? "—"}</p>
+                          <p className="mt-1 text-[13.5px] text-body">{a.level ?? "—"}</p>
                         </TableCell>
                         <TableCell className="hidden md:table-cell">
                           <p className="max-w-40 truncate text-xs text-ink">{a.companyName}</p>
-                          <p className="text-[11px] text-body">{a.specialty ?? "—"}</p>
+                          <p className="text-[13.5px] text-body">{a.specialty ?? "—"}</p>
                         </TableCell>
                         <TableCell className="hidden max-w-52 lg:table-cell">
                           <p className="truncate text-xs text-ink">{a.thesisTitle ?? "Mémoire"}</p>
                           {a.isConfidentialThesis ? (
-                            <p className="mt-0.5 flex items-center gap-1 text-[10px] font-bold text-red-500">
+                            <p className="mt-0.5 flex items-center gap-1 text-[12px] font-bold text-red-500">
                               <IconLock size={10} /> Huis clos
                             </p>
                           ) : null}
                         </TableCell>
                         <TableCell className="text-center">
-                          <span className={cn("text-sm font-bold", a.companyGrade20 !== null ? "text-ink" : "text-slate-300")}>
+                          <span className={cn("text-[13px] font-bold", a.companyGrade20 !== null ? "text-ink" : "text-slate-300")}>
                             {a.companyGrade20 !== null ? a.companyGrade20.toFixed(2) : "—"}
                           </span>
                           {a.companyCriteria ? (
-                            <p className="text-[10px] text-body">
+                            <p className="text-[12px] text-body">
                               {a.companyCriteria.technique}·{a.companyCriteria.ponctualite}·{a.companyCriteria.autonomie}·
                               {a.companyCriteria.espritEquipe} /5
                             </p>
                           ) : null}
                         </TableCell>
                         <TableCell className="text-center">
-                          <span className={cn("text-sm font-bold", a.rapporteurTotal15 !== null ? "text-ink" : "text-slate-300")}>
+                          <span className={cn("text-[13px] font-bold", a.rapporteurTotal15 !== null ? "text-ink" : "text-slate-300")}>
                             {a.rapporteurTotal15 !== null ? `${a.rapporteurTotal15}` : "—"}
                           </span>
                           {a.rapporteurTotal15 === null && (a.rapporteur.writing !== null || a.rapporteur.method !== null || a.rapporteur.results !== null) ? (
-                            <p className="text-[10px] text-body">grille incomplète</p>
+                            <p className="text-[12px] text-body">grille incomplète</p>
                           ) : null}
                         </TableCell>
                         <TableCell className="text-center">
                           <span
                             className={cn(
-                              "inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-bold",
+                              "inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[13px] font-bold",
                               a.finalDefenseGrade !== null ? "bg-brand-50 text-brand" : "text-slate-300",
                             )}
                           >
@@ -316,7 +316,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                           )}
                         </TableCell>
                         <TableCell className="text-right">
-                          <Badge variant="outline" className={cn("text-[10px] font-bold", visa.cls)}>
+                          <Badge variant="outline" className={cn("text-[12px] font-bold", visa.cls)}>
                             {visa.label}
                           </Badge>
                         </TableCell>
@@ -335,19 +335,19 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
         <CardContent className="space-y-3 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-bold text-ink">Bibliothèque des mémoires</h2>
+              <h2 className="text-[13px] font-bold text-ink">Bibliothèque des mémoires</h2>
               <p className="text-xs text-body">
                 Rapports finaux déposés par les promotions de votre filière — les projets à huis clos ne sont pas
                 diffusés.
               </p>
             </div>
-            <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+            <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
               {library.length} mémoire(s) référencé(s)
             </Badge>
           </div>
 
           {library.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 px-3 py-6 text-center text-[11px] italic text-body">
+            <p className="rounded-xl border border-dashed border-slate-200 px-3 py-6 text-center text-[13.5px] italic text-body">
               Aucun rapport final déposé pour cette sélection.
             </p>
           ) : (
@@ -360,9 +360,9 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                   >
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-red-700">{a.studentName} · {a.academicYear}</p>
-                      <p className="truncate text-[11px] text-red-500">{a.thesisTitle ?? "Mémoire"}</p>
+                      <p className="truncate text-[13.5px] text-red-500">{a.thesisTitle ?? "Mémoire"}</p>
                     </div>
-                    <span className="flex shrink-0 items-center gap-1 text-[10px] font-bold text-red-600">
+                    <span className="flex shrink-0 items-center gap-1 text-[12px] font-bold text-red-600">
                       <IconLock size={12} /> Confidentiel — rapport non diffusé (huis clos)
                     </span>
                   </div>
@@ -373,14 +373,14 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                   >
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-ink">{a.studentName} · {a.academicYear}</p>
-                      <p className="truncate text-[11px] text-body">{a.thesisTitle ?? "Mémoire"}</p>
+                      <p className="truncate text-[13.5px] text-body">{a.thesisTitle ?? "Mémoire"}</p>
                     </div>
                     {a.finalReportUrl ? (
                       <a
                         href={a.finalReportUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-brand/25 bg-white px-2 py-1 text-[10px] font-bold text-brand hover:bg-brand-50"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-brand/25 bg-white px-2 py-1 text-[12px] font-bold text-brand hover:bg-brand-50"
                       >
                         <IconExternalLink size={11} /> PDF
                       </a>
@@ -393,7 +393,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
         </CardContent>
       </Card>
 
-      <p className="text-[11px] text-slate-400 print:text-[10px]">
+      <p className="text-[13.5px] text-slate-400 print:text-[12px]">
         Note entreprise /20 = somme des 4 critères /5 (arrondie au quart de point) · Rapporteur /15 = Rédaction +
         Méthodologie + Résultats · Le PV devient définitif après le visa institutionnel de la Direction des Stages.
       </p>

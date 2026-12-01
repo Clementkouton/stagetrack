@@ -66,7 +66,7 @@ const KANBAN_COLUMNS: Array<{ status: CandidatureStatus; label: string; accent: 
 ];
 
 const STATUS_BADGES: Record<CandidatureStatus, string> = {
-  NOUVELLE: "border-slate-300 bg-slate-100 text-slate-600",
+  NOUVELLE: "border-slate-300 bg-slate-100 text-slate-800",
   PRESELECTIONNEE: "border-gold/40 bg-gold-50 text-gold-dark",
   ENTRETIEN_PLANIFIE: "border-brand/25 bg-brand-50 text-brand",
   OFFRE_ENVOYEE: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -154,11 +154,11 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
   };
 
   return (
-    <div className="mx-auto max-w-screen-2xl space-y-5">
+    <div className="mx-auto max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Mes candidatures</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             {stats.total} envoyée{stats.total > 1 ? "s" : ""} · {stats.enCours} en cours · {stats.entretiens} entretien{stats.entretiens > 1 ? "s" : ""} · {stats.acceptees} acceptée{stats.acceptees > 1 ? "s" : ""}
           </p>
         </div>
@@ -182,7 +182,7 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
         <Card className="border-slate-200/80 shadow-sm">
           <CardContent className="flex flex-col items-center py-12 text-center">
             <IconTarget size={30} className="text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">Aucune candidature pour le moment</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucune candidature pour le moment</p>
             <p className="mt-1 text-xs text-body">Explorez les offres et postulez — votre score de compatibilité IA vous guide.</p>
           </CardContent>
         </Card>
@@ -199,11 +199,11 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                       <span className={cn("h-2 w-2 shrink-0 rounded-full", column.accent)} />
                       <span className="truncate text-xs font-bold text-ink">{column.label}</span>
                     </span>
-                    <span className="rounded-md bg-slate-100 px-1.5 text-[11px] font-bold text-slate-500">{columnItems.length}</span>
+                    <span className="rounded-md bg-slate-100 px-1.5 text-[13.5px] font-bold text-slate-700">{columnItems.length}</span>
                   </div>
                   <div className="space-y-2">
                     {columnItems.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-slate-200 px-3 py-4 text-center text-[11px] text-slate-400">
+                      <div className="rounded-xl border border-dashed border-slate-200 px-3 py-4 text-center text-[13.5px] text-slate-400">
                         Vide
                       </div>
                     ) : (
@@ -215,16 +215,16 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                           className="w-full rounded-xl border border-slate-200/80 bg-white p-3 text-left shadow-sm transition-all hover:border-brand/40 hover:shadow-md"
                         >
                           <div className="flex items-center gap-2">
-                            <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold text-white", colorFor(item.company))}>
+                            <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[12px] font-bold text-white", colorFor(item.company))}>
                               {initialsOf(item.company)}
                             </span>
                             <p className="min-w-0 flex-1 truncate text-xs font-bold text-ink">{item.company}</p>
                             {item.aiScore !== null ? (
-                              <span className="shrink-0 rounded-md bg-brand-50 px-1.5 text-[10px] font-bold text-brand">{item.aiScore}</span>
+                              <span className="shrink-0 rounded-md bg-brand-50 px-1.5 text-[12px] font-bold text-brand">{item.aiScore}</span>
                             ) : null}
                           </div>
-                          <p className="mt-1.5 line-clamp-2 text-[11px] leading-snug text-body">{item.offerTitle}</p>
-                          <p className="mt-1 text-[10px] text-slate-400">{daysSince(item.sentISO)} j · {formatDateFr(item.sentISO)}</p>
+                          <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-snug text-body">{item.offerTitle}</p>
+                          <p className="mt-1 text-[12px] text-slate-400">{daysSince(item.sentISO)} j · {formatDateFr(item.sentISO)}</p>
                         </button>
                       ))
                     )}
@@ -250,17 +250,17 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                     {initialsOf(item.company)}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">{item.offerTitle}</p>
+                    <p className="truncate text-[13px] font-semibold text-ink">{item.offerTitle}</p>
                     <p className="truncate text-xs text-body">{item.company} · {item.offerCity} · envoyée le {formatDateFr(item.sentISO)}</p>
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {item.interviewAtISO ? (
-                    <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[10px] text-brand">
+                    <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[12px] text-brand">
                       <IconCalendarEvent size={11} /> {formatDateTimeFr(item.interviewAtISO)}
                     </Badge>
                   ) : null}
-                  <Badge variant="outline" className={cn("text-[10px]", STATUS_BADGES[item.status])}>
+                  <Badge variant="outline" className={cn("text-[12px]", STATUS_BADGES[item.status])}>
                     {KANBAN_COLUMNS.find((c) => c.status === item.status)?.label}
                   </Badge>
                   <IconArrowRight size={14} className="text-slate-300" />
@@ -280,11 +280,11 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                 <DialogTitle className="text-left">{selected.offerTitle}</DialogTitle>
                 <DialogDescription className="flex flex-wrap items-center gap-2 text-left">
                   <span className="font-semibold text-body">{selected.company}</span>
-                  <Badge variant="outline" className={cn("text-[10px]", STATUS_BADGES[selected.status])}>
+                  <Badge variant="outline" className={cn("text-[12px]", STATUS_BADGES[selected.status])}>
                     {KANBAN_COLUMNS.find((c) => c.status === selected.status)?.label}
                   </Badge>
                   {selected.aiScore !== null ? (
-                    <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] text-brand">
+                    <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] text-brand">
                       Analyse IA : {selected.aiScore}/100
                     </Badge>
                   ) : null}
@@ -292,20 +292,20 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
               </DialogHeader>
 
               <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-3">
                   <div className="rounded-xl border border-slate-200/80 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Envoyée le</p>
-                    <p className="mt-1 text-sm font-semibold text-ink">{formatDateFr(selected.sentISO)}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Envoyée le</p>
+                    <p className="mt-1 text-[13px] font-semibold text-ink">{formatDateFr(selected.sentISO)}</p>
                   </div>
                   <div className="rounded-xl border border-slate-200/80 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Entretien</p>
-                    <p className="mt-1 text-sm font-semibold text-ink">
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Entretien</p>
+                    <p className="mt-1 text-[13px] font-semibold text-ink">
                       {selected.interviewAtISO ? formatDateTimeFr(selected.interviewAtISO) : "—"}
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-200/80 p-3">
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Dernier mouvement</p>
-                    <p className="mt-1 text-sm font-semibold text-ink">{formatDateFr(selected.updatedISO)}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Dernier mouvement</p>
+                    <p className="mt-1 text-[13px] font-semibold text-ink">{formatDateFr(selected.updatedISO)}</p>
                   </div>
                 </div>
 
@@ -332,14 +332,14 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                 <div>
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Notes personnelles</p>
-                    <span className="text-[10px] text-slate-400">Enregistrées sur cet appareil</span>
+                    <span className="text-[12px] text-slate-400">Enregistrées sur cet appareil</span>
                   </div>
                   <Textarea
                     value={notes[selected.id] ?? ""}
                     onChange={(e) => saveNote(selected.id, e.target.value)}
                     placeholder="Ex. : relancé(e) le 12/11, contact RH très réactif, préparer la démo React…"
                     rows={3}
-                    className="mt-2 resize-none text-sm"
+                    className="mt-2 resize-none text-[13px]"
                     aria-label="Notes personnelles sur cette candidature"
                   />
                 </div>
@@ -355,7 +355,7 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                       size="sm"
                       onClick={() => void generateRelance(selected)}
                       disabled={relanceLoading}
-                      className="h-8 gap-1.5 rounded-lg bg-gold text-[11px] font-bold text-brand hover:bg-gold-dark"
+                      className="h-8 gap-1.5 rounded-lg bg-gold text-[13.5px] font-bold text-brand hover:bg-gold-dark"
                     >
                       {relanceLoading ? <IconLoader2 size={13} className="animate-spin" /> : <IconSparkles size={13} />}
                       Générer avec Groq IA
@@ -364,23 +364,23 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                   {relance ? (
                     <div className="mt-3 rounded-lg border border-gold/25 bg-white p-3">
                       {relance.fallback ? (
-                        <Badge variant="outline" className="mb-2 border-gold/40 bg-gold-50 text-[10px] text-gold-dark">
+                        <Badge variant="outline" className="mb-2 border-gold/40 bg-gold-50 text-[12px] text-gold-dark">
                           Mode dégradé local
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="mb-2 border-brand/20 bg-brand-50 text-[10px] text-brand">
+                        <Badge variant="outline" className="mb-2 border-brand/20 bg-brand-50 text-[12px] text-brand">
                           {relance.model}
                         </Badge>
                       )}
                       <p className="text-xs font-bold text-ink">{relance.subject}</p>
                       <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-body">{relance.body}</p>
                       <div className="mt-2 flex gap-2">
-                        <Button size="sm" variant="outline" onClick={() => void copyEmail()} className="h-7 gap-1 rounded-md text-[11px]">
+                        <Button size="sm" variant="outline" onClick={() => void copyEmail()} className="h-7 gap-1 rounded-md text-[13.5px]">
                           <IconCopy size={12} /> Copier
                         </Button>
                         <a
                           href={`mailto:?subject=${encodeURIComponent(relance.subject)}&body=${encodeURIComponent(relance.body)}`}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 px-2 text-[11px] font-medium text-ink transition-colors hover:bg-slate-50"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 px-2 text-[13.5px] font-medium text-ink transition-colors hover:bg-slate-50"
                         >
                           <IconMail size={12} /> Ouvrir dans ma messagerie
                         </a>

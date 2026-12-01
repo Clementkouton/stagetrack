@@ -116,6 +116,7 @@ export function TripartiteChat({
 
   // Chargement initial + polling léger (messagerie vivante).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     void refresh();
     const timer = setInterval(() => void refresh(), 15000);
@@ -178,10 +179,10 @@ export function TripartiteChat({
           {isPrivate ? <IconLock size={18} className="text-white" /> : <IconMessageCircle size={18} className="text-gold" />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold text-white">
+          <p className="truncate text-[13px] font-bold text-white">
             {isPrivate ? "🔒 Discussion Privée Mémoire — Confidentiel" : "Messagerie Tripartite"}
           </p>
-          <p className="truncate text-[11px] text-white/70">
+          <p className="truncate text-[13.5px] text-white/70">
             {stageLabel ||
               (isPrivate
                 ? "Étudiant · Maître de Mémoire — invisible pour l'entreprise"
@@ -193,7 +194,7 @@ export function TripartiteChat({
           size="sm"
           variant="outline"
           onClick={() => void refresh()}
-          className="h-8 shrink-0 gap-1.5 rounded-lg border-white/25 bg-white/10 px-2.5 text-[11px] font-semibold text-white hover:bg-white/20"
+          className="h-8 shrink-0 gap-1.5 rounded-lg border-white/25 bg-white/10 px-2.5 text-[13.5px] font-semibold text-white hover:bg-white/20"
         >
           <IconRefresh size={13} />
           Actualiser
@@ -237,7 +238,7 @@ export function TripartiteChat({
             <span className={cn("mx-auto flex h-12 w-12 items-center justify-center rounded-2xl", isPrivate ? "bg-gold/10" : "bg-brand-50")}>
               {isPrivate ? <IconLock size={22} className="text-gold-dark" /> : <IconMessageCircle size={22} className="text-brand" />}
             </span>
-            <p className="mt-3 text-sm font-bold text-ink">Aucun message pour l&apos;instant</p>
+                <p className="mt-3 text-[13px] font-bold text-ink">Aucun message pour l&apos;instant</p>
             <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-body">
               {isPrivate
                 ? "Espace strictement confidentiel : problématique, corrections de chapitres, préparation de la soutenance — l'entreprise n'y a jamais accès."
@@ -251,7 +252,7 @@ export function TripartiteChat({
               return (
                 <div key={m.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
                   <div className={cn("max-w-[85%] space-y-1", mine && "items-end")}>
-                    <div className={cn("flex items-center gap-2 text-[10px]", mine && "justify-end")}>
+                    <div className={cn("flex items-center gap-2 text-[12px]", mine && "justify-end")}>
                       <span
                         className={cn(
                           "rounded-full px-2 py-0.5 font-bold",
@@ -260,12 +261,12 @@ export function TripartiteChat({
                       >
                         {m.senderRoleLabel}
                       </span>
-                      <span className="font-semibold text-slate-500">{m.senderName}</span>
+                      <span className="font-semibold text-slate-700">{m.senderName}</span>
                       <span className="text-slate-400">{timeFr(m.createdAtISO)}</span>
                     </div>
                     <div
                       className={cn(
-                        "whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm",
+                        "whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm",
                         mine ? "rounded-br-sm bg-brand text-white" : "rounded-bl-sm border border-slate-200/80 bg-white text-ink",
                       )}
                     >
@@ -276,7 +277,7 @@ export function TripartiteChat({
                           target="_blank"
                           rel="noreferrer"
                           className={cn(
-                            "mt-2 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold",
+                            "mt-2 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13.5px] font-semibold",
                             mine ? "bg-white/15 text-gold" : "bg-brand-50 text-brand",
                           )}
                         >
@@ -299,7 +300,7 @@ export function TripartiteChat({
         {error && messages.length === 0 ? null : (
           <div className="space-y-2">
             {attachment ? (
-              <div className="flex items-center justify-between rounded-lg border border-brand/25 bg-brand-50 px-3 py-1.5 text-[11px] font-semibold text-brand">
+              <div className="flex items-center justify-between rounded-lg border border-brand/25 bg-brand-50 px-3 py-1.5 text-[13.5px] font-semibold text-brand">
                 <span className="flex items-center gap-1.5"><IconFileText size={13} /> Pièce jointe PDF prête</span>
                 <button type="button" onClick={() => setAttachment(null)} className="text-red-500 hover:underline">
                   Retirer
@@ -309,7 +310,7 @@ export function TripartiteChat({
             <div className="flex items-end gap-2">
               {isPrivate ? (
                 <label htmlFor={`chat-attach-${channel}`} className="cursor-pointer" title="Joindre un PDF">
-                  <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-colors hover:border-brand/40 hover:text-brand">
+                  <span className="flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-brand/40 hover:text-brand">
                     {uploading ? <IconLoader2 size={16} className="animate-spin" /> : <IconUpload size={16} />}
                   </span>
                   <input
@@ -340,13 +341,13 @@ export function TripartiteChat({
                     ? "Message confidentiel à votre encadreur… (Entrée pour envoyer)"
                     : "Écrivez votre message… (Entrée pour envoyer)"
                 }
-                className="min-h-[46px] flex-1 resize-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/50"
+                className="min-h-[46px] flex-1 resize-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[13px] text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/50"
               />
               <Button
                 type="button"
                 onClick={submit}
                 disabled={sending || (!draft.trim() && !attachment) || !activeId}
-                className="h-[46px] shrink-0 gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
+                className="h-[46px] shrink-0 gap-1.5 rounded-xl bg-brand px-4 text-[13px] font-semibold text-white hover:bg-brand-dark"
               >
                 {sending ? <IconLoader2 size={16} className="animate-spin" /> : <IconSend size={16} className="text-gold" />}
                 <span className="hidden sm:inline">Envoyer</span>

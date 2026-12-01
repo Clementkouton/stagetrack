@@ -105,7 +105,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Historique &amp; Archives</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {payload.memberTitle ?? "Maître de Mémoire"} — {payload.rows.length} mémorant(s) encadré(s), toutes
           promotions confondues, à {payload.universityAcronym}.
         </p>
@@ -115,7 +115,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
       <Card className="border-slate-200/80 shadow-sm">
         <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-wide text-slate-700">
               <IconFilter size={13} /> Promotion
             </span>
             <Select value={year} onValueChange={setYear}>
@@ -132,12 +132,12 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                 ))}
               </SelectContent>
             </Select>
-            <Badge variant="outline" className="border-gold/30 bg-gold-50 text-[11px] font-semibold text-gold-dark">
+            <Badge variant="outline" className="border-gold/30 bg-gold-50 text-[13.5px] font-semibold text-gold-dark">
               <IconHistory size={12} className="mr-1" />
               {filtered.length} archive(s)
             </Badge>
             {avgGrade !== null ? (
-              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[11px] font-semibold text-brand">
+              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[13.5px] font-semibold text-brand">
                 <IconStar size={12} className="mr-1" />
                 Moyenne soutenance : {avgGrade}/20
               </Badge>
@@ -171,7 +171,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/15">
               <IconHistory size={26} className="text-gold-dark" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-ink">Aucune archive pour cette promotion</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucune archive pour cette promotion</p>
             <p className="mt-1 max-w-sm text-xs text-body">
               Sélectionnez « Toutes les années » ou une autre promotion — vos anciens mémorants apparaîtront ici
               avec leur sujet soutenu, leur note finale et la version finale du mémoire.
@@ -185,7 +185,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
               <CardContent className="space-y-2.5 p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink">{r.studentName}</p>
+                    <p className="truncate text-[13px] font-bold text-ink">{r.studentName}</p>
                     <p className="truncate text-xs text-body">
                       {r.matricule} · {r.level ?? "Niveau —"}
                       {r.specialty ? ` · ${r.specialty}` : ""}
@@ -196,20 +196,20 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                     <Badge
                       variant="outline"
                       className={cn(
-                        "rounded-md text-[9px] font-bold",
+                        "rounded-md text-[11px] font-bold",
                         r.internStatusLabel === "En cours"
                           ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                          : "border-slate-300 bg-slate-50 text-slate-500",
+                          : "border-slate-300 bg-slate-50 text-slate-700",
                       )}
                     >
                       {r.internStatusLabel}
                     </Badge>
-                    <Badge variant="outline" className={cn("rounded-md text-[9px] font-bold", statusCls(r.thesisStatusLabel))}>
+                    <Badge variant="outline" className={cn("rounded-md text-[11px] font-bold", statusCls(r.thesisStatusLabel))}>
                       {r.thesisStatusLabel}
                     </Badge>
                     <Badge
                       variant="outline"
-                      className="rounded-md border-gold/40 bg-gold/10 text-[9px] font-bold text-gold-dark"
+                      className="rounded-md border-gold/40 bg-gold/10 text-[11px] font-bold text-gold-dark"
                     >
                       {r.academicYear}
                     </Badge>
@@ -218,14 +218,14 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
 
                 {/* Sujet soutenu */}
                 <div className="rounded-xl border border-gold/25 bg-gold/5 p-3">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
                     <IconBooks size={12} />
                     Sujet soutenu
                   </p>
                   <p className="mt-1 text-[13px] font-semibold leading-snug text-ink">
                     {r.thesisTitle ?? "Intitulé non renseigné"}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-body">
+                  <p className="mt-0.5 text-[13.5px] text-body">
                     {r.position} — {r.companyName}
                   </p>
                 </div>
@@ -233,32 +233,32 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {/* Note finale + mention */}
                   <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                    <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-700">
                       <IconStar size={12} /> Note finale du jury
                     </p>
                     {r.finalDefenseGrade !== null ? (
                       <p className="mt-1 text-[15px] font-bold text-ink">
                         {r.finalDefenseGrade}/20
                         {r.finalMention ? (
-                          <span className="ml-2 rounded-md bg-brand px-2 py-0.5 text-[10px] font-bold text-white">
+                          <span className="ml-2 rounded-md bg-brand px-2 py-0.5 text-[12px] font-bold text-white">
                             {r.finalMention}
                           </span>
                         ) : null}
                       </p>
                     ) : (
-                      <p className="mt-1 text-[11px] text-body">Soutenance non encore notée.</p>
+                      <p className="mt-1 text-[13.5px] text-body">Soutenance non encore notée.</p>
                     )}
                   </div>
 
                   {/* Date de soutenance */}
                   <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                    <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-700">
                       <IconCalendarEvent size={12} /> Date de soutenance
                     </p>
                     <p className="mt-1 text-[13px] font-semibold text-ink">
                       {r.defenseDateISO ? formatDateTimeFr(r.defenseDateISO) : "Non programmée"}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-body">
+                    <p className="mt-0.5 text-[13.5px] text-body">
                       Stage du {formatDateFr(r.startDateISO)} au {formatDateFr(r.endDateISO)}
                     </p>
                   </div>
@@ -266,7 +266,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
 
                 {/* Version finale du mémoire */}
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white p-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold text-ink">
+                  <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
                     <IconFileText size={13} className="text-gold-dark" />
                     Mémoire déposé
                     {r.finalVersionLabel ? (
@@ -276,7 +276,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                   {r.isConfidentialThesis ? (
                     <Badge
                       variant="outline"
-                      className="rounded-md border-red-300 bg-red-50 text-[10px] font-bold text-red-700"
+                      className="rounded-md border-red-300 bg-red-50 text-[12px] font-bold text-red-700"
                     >
                       <IconLock size={11} className="mr-1" />
                       Soutenance à Huis Clos — version confidentielle masquée
@@ -286,13 +286,13 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                       href={r.finalReportUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand hover:underline"
+                      className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-brand hover:underline"
                     >
                       <IconExternalLink size={12} />
                       Ouvrir la version finale
                     </a>
                   ) : (
-                    <span className="text-[10px] text-slate-400">Aucun fichier final déposé</span>
+                    <span className="text-[12px] text-slate-400">Aucun fichier final déposé</span>
                   )}
                 </div>
               </CardContent>
@@ -301,7 +301,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+      <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
         <IconLock size={12} />
         Les mémoires en huis clos restent consultables uniquement par le jury — le lien de la version finale est
         masqué dans vos archives.

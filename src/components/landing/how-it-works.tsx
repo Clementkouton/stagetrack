@@ -52,7 +52,7 @@ function StepCard({
         </span>
 
         <p
-          className={`mt-4 inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
+          className={`mt-4 inline-flex items-center rounded-full px-2.5 py-1 text-[13.5px] font-bold uppercase tracking-wider ${
             isStudent ? "bg-brand/8 text-brand" : "bg-gold/10 text-gold-dark"
           }`}
         >
@@ -91,7 +91,7 @@ export function HowItWorksStudent() {
 
   return (
     <section id="parcours-etudiant" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge icon={<IconSchool size={14} />}>Parcours Étudiant</SectionBadge>
@@ -127,7 +127,7 @@ export function HowItWorksStudent() {
         <Reveal delay={0.2} className="mt-10 flex justify-center">
           <a
             href="/auth?role=etudiant&mode=inscription"
-            className="group inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark"
+            className="group inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[13px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark"
           >
             Créer mon profil étudiant — Gratuit
             <IconArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -164,7 +164,7 @@ export function HowItWorksCompany() {
 
   return (
     <section id="parcours-entreprise" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge variant="gold" icon={<IconUsers size={14} />}>
@@ -201,7 +201,7 @@ export function HowItWorksCompany() {
         <Reveal delay={0.2} className="mt-10 flex justify-center">
           <a
             href="/auth?role=entreprise&mode=inscription"
-            className="group inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-gold/30 transition-all duration-200 hover:bg-gold-dark"
+            className="group inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-[13px] font-semibold text-white shadow-lg shadow-gold/30 transition-all duration-200 hover:bg-gold-dark"
           >
             Créer mon espace entreprise — Gratuit
             <IconArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />

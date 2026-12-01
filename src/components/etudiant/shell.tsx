@@ -123,7 +123,7 @@ function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
           {alerts.length > 0 ? (
             <span
               className={cn(
-                "absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white",
+                "absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[12px] font-bold text-white",
                 urgentCount > 0 ? "bg-red-500" : "bg-gold",
               )}
             >
@@ -137,7 +137,7 @@ function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
           Notifications ({alerts.length})
         </p>
         {alerts.length === 0 ? (
-          <p className="px-2 py-3 text-sm text-body">Aucune alerte : tout est à jour, bravo !</p>
+          <p className="px-2 py-3 text-[13px] text-body">Aucune alerte : tout est à jour, bravo !</p>
         ) : (
           <div className="max-h-80 space-y-1 overflow-y-auto">
             {alerts.map((alert) => (
@@ -153,7 +153,7 @@ function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
                   )}
                 />
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-ink">{alert.label}</span>
+                  <span className="block truncate text-[13px] font-semibold text-ink">{alert.label}</span>
                   <span className="block text-xs leading-snug text-body">{alert.description}</span>
                 </span>
               </Link>
@@ -181,7 +181,7 @@ function GlobalSearch() {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Rechercher une offre, une entreprise, une ville…"
         aria-label="Recherche globale d'offres"
-        className="h-9 w-full rounded-xl border border-slate-200/80 bg-slate-50 pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/40 focus:bg-white"
+        className="h-9 w-full rounded-xl border border-slate-200/80 bg-slate-50 pl-9 pr-3 text-[13px] text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/40 focus:bg-white"
       />
     </form>
   );
@@ -297,13 +297,13 @@ function EtudiantShellInner({
               <span className="flex min-w-0 flex-col">
                 {proMode ? (
                   <span
-                    className="mt-1 truncate text-[11px] font-semibold text-gold"
+                    className="mt-1 truncate text-[13.5px] font-semibold text-gold"
                     title={`Espace Stagiaire — ${professional.companyName}`}
                   >
                     Espace Stagiaire — {professional.companyName}
                   </span>
                 ) : (
-                  <span className="mt-1 text-[11px] font-medium text-white/60">Espace étudiant</span>
+                  <span className="mt-1 text-[13.5px] font-medium text-white/60">Espace étudiant</span>
                 )}
               </span>
             )}
@@ -313,7 +313,7 @@ function EtudiantShellInner({
         <SidebarContent className="gap-0 px-2 py-3">
           {proMode ? (
             <SidebarGroup className="p-0">
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+              <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
                 Mon espace
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_PROFESSIONAL)}</SidebarGroupContent>
@@ -321,25 +321,25 @@ function EtudiantShellInner({
           ) : (
             <>
             <SidebarGroup className="p-0">
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+              <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
                 Recherche
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_RECHERCHE)}</SidebarGroupContent>
             </SidebarGroup>
             <SidebarGroup className="mt-4 p-0">
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+              <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
                 Carrière
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_CARRIERE)}</SidebarGroupContent>
             </SidebarGroup>
             <SidebarGroup className="mt-4 p-0">
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+              <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
                 Mon stage
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_STAGE)}</SidebarGroupContent>
             </SidebarGroup>
             <SidebarGroup className="mt-4 p-0">
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+              <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
                 Compte
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_COMPTE)}</SidebarGroupContent>
@@ -360,9 +360,9 @@ function EtudiantShellInner({
             </span>
             {!collapsed ? (
               <span className="min-w-0 flex-col">
-                <span className="block truncate text-sm font-semibold text-white">{student.fullName}</span>
-                <span className="block truncate text-[11px] text-white/60">{student.matricule}</span>
-                <span className="block truncate text-[10px] text-white/45">
+                <span className="block truncate text-[13px] font-semibold text-white">{student.fullName}</span>
+                <span className="block truncate text-[13.5px] text-white/60">{student.matricule}</span>
+                <span className="block truncate text-[12px] text-white/45">
                   {proMode ? professional.companyName : student.schoolName}
                 </span>
               </span>
@@ -379,8 +379,8 @@ function EtudiantShellInner({
               </span>
               {!collapsed ? (
                 <span className="min-w-0 flex-1 flex-col">
-                  <span className="block truncate text-sm font-semibold text-gold">Coach Carrière IA</span>
-                  <span className="block truncate text-[11px] text-white/60">Groq · CV, lettre, entretien</span>
+                  <span className="block truncate text-[13px] font-semibold text-gold">Coach Carrière IA</span>
+                  <span className="block truncate text-[13.5px] text-white/60">Groq · CV, lettre, entretien</span>
                 </span>
               ) : null}
             </button>
@@ -404,7 +404,7 @@ function EtudiantShellInner({
           {/* Recherche d'offres : réservée au parcours académique */}
           {!proMode ? <GlobalSearch /> : <span className="hidden min-w-0 flex-1 md:block" aria-hidden />}
           <div className="flex min-w-0 flex-1 items-center justify-end gap-2 md:flex-none">
-            <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-[11px] text-brand lg:inline-flex">
+            <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-[13.5px] text-brand lg:inline-flex">
               {proMode ? "Stage Professionnel" : `${student.level} — ${student.fieldOfStudy}`}
             </Badge>
           {/* Notifications internes (cloche in-app) */}
@@ -423,7 +423,7 @@ function EtudiantShellInner({
               })();
             }}
             variant="outline"
-            className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600"
+              className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
           >
             <IconLogout size={15} />
             <span className="hidden md:inline">Déconnexion</span>
@@ -453,7 +453,7 @@ function EtudiantShellInner({
             className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark"
           >
             <IconSparkles size={24} className="text-gold" />
-            <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-brand">
+            <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">
               IA
             </span>
           </button>
@@ -468,7 +468,7 @@ export function DbErrorInline({ message }: { message: string }) {
   return (
     <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
       <IconUserCircle size={28} className="mx-auto text-red-500" />
-      <p className="mt-2 text-sm font-semibold text-red-700">Impossible de charger les données</p>
+      <p className="mt-2 text-[13px] font-semibold text-red-700">Impossible de charger les données</p>
       <p className="mt-1 text-xs text-red-600">{message}</p>
     </div>
   );

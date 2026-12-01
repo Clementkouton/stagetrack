@@ -45,11 +45,11 @@ export default async function ChefDashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Tableau de bord</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             {ctx.universityAcronym} — Département {ctx.departmentName} · {ctx.memberTitle ?? ctx.memberName}
           </p>
         </div>
-        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[11px] text-gold-dark">
+        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[13.5px] text-gold-dark">
           Vue Chef de Département — {ctx.departmentCode}
         </Badge>
       </div>
@@ -66,7 +66,7 @@ export default async function ChefDashboardPage() {
               </div>
               <p className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{values[kpi.key]}</p>
               <p className="mt-0.5 text-xs font-semibold text-ink">{kpi.label}</p>
-              <p className="text-[11px] text-body">{kpi.hint}</p>
+              <p className="text-[13.5px] text-body">{kpi.hint}</p>
             </CardContent>
           </Card>
         ))}
@@ -77,7 +77,7 @@ export default async function ChefDashboardPage() {
         <Card className="border-slate-200/80 shadow-sm xl:col-span-3">
           <CardContent className="p-4 sm:p-5">
             <div>
-              <h2 className="text-sm font-bold text-ink">Placement par niveau d&apos;études (L1 → M2)</h2>
+              <h2 className="text-[13px] font-bold text-ink">Placement par niveau d&apos;études (L1 → M2)</h2>
               <p className="text-xs text-body">Étudiants de ma filière placés en stage vs en recherche.</p>
             </div>
             <div className="mt-3">
@@ -89,7 +89,7 @@ export default async function ChefDashboardPage() {
         <Card className="border-slate-200/80 shadow-sm xl:col-span-2">
           <CardContent className="flex h-full flex-col p-4 sm:p-5">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
+              <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink">
                 <IconSparkles size={16} className="text-gold" />
                 File d&apos;actions prioritaires
               </h2>
@@ -114,7 +114,7 @@ export default async function ChefDashboardPage() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-xs font-semibold text-ink">{action.label}</span>
-                      <span className="block truncate text-[11px] text-body">
+                      <span className="block truncate text-[13.5px] text-body">
                         {action.reference} · {action.position} · {action.departmentCode ?? "—"}
                       </span>
                     </span>

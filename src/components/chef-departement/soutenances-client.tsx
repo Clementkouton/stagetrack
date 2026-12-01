@@ -106,7 +106,7 @@ function mentionOf(grade: number): string {
 }
 
 const DEFENSE_STATUS_META: Record<DefenseRow["defenseStatus"], { label: string; cls: string }> = {
-  NOT_DEPOSITED: { label: "Bon à Soutenir obtenu — dépôt attendu", cls: "border-slate-300 bg-slate-100 text-slate-600" },
+  NOT_DEPOSITED: { label: "Bon à Soutenir obtenu — dépôt attendu", cls: "border-slate-300 bg-slate-100 text-slate-800" },
   DEPOSITED: { label: "Rapport déposé — à vérifier", cls: "border-gold/40 bg-gold-50 text-gold-dark" },
   MISSING_DOCS: { label: "Pièce manquante signalée", cls: "border-orange-300 bg-orange-50 text-orange-700" },
   VALIDATED_FOR_JURY: { label: "Dossier validé pour le jury", cls: "border-brand/30 bg-brand-50 text-brand" },
@@ -239,7 +239,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Soutenances &amp; Requêtes</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Circuit officiel de votre filière {payload.departmentCode ? `(${payload.departmentCode})` : ""} : dépôts
             finaux, programmation des soutenances avec jury, notes finales, requêtes étudiantes et avenants de stage.
           </p>
@@ -252,13 +252,13 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
 
       <Tabs defaultValue="depots" className="w-full">
         <TabsList className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
-          <TabsTrigger value="depots" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="depots" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconFileText size={14} /> Dépôts Finaux &amp; Soutenances
           </TabsTrigger>
-          <TabsTrigger value="requetes" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="requetes" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconMessage size={14} /> Requêtes Étudiantes ({pendingRequests.length} en attente)
           </TabsTrigger>
-          <TabsTrigger value="avenants" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="avenants" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconFileCheck size={14} /> Avenants de Stage ({amendments.length} à viser)
           </TabsTrigger>
         </TabsList>
@@ -279,7 +279,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
             <Card className="border-slate-200/80 shadow-sm">
               <CardContent className="flex flex-col items-center py-12 text-center">
                 <IconFileText size={28} className="text-slate-300" />
-                <p className="mt-3 text-sm font-semibold text-ink">Aucun dépôt final pour le moment</p>
+                <p className="mt-3 text-[13px] font-semibold text-ink">Aucun dépôt final pour le moment</p>
                 <p className="mt-1 max-w-md text-xs leading-relaxed text-body">
                   Les dossiers apparaîtront ici dès qu&apos;un étudiant de votre filière dépose officiellement son
                   rapport final (après délivrance du « Bon à Soutenir » par son Maître de Mémoire).
@@ -302,25 +302,25 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                     <CardContent className="space-y-3 p-4 sm:p-5">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-ink">
+                          <p className="truncate text-[13px] font-bold text-ink">
                             {d.studentName}
                             {isConfidential ? <IconLock size={13} className="ml-1.5 inline text-red-500" aria-label="Huis clos" /> : null}
                           </p>
                           <p className="truncate text-xs text-body">
                             {d.matricule} · {d.level ?? "Niveau —"} {d.specialty ? `· ${d.specialty}` : ""}
                           </p>
-                          <p className="mt-1 text-[11px] text-body">
+                          <p className="mt-1 text-[13.5px] text-body">
                             {d.position} · <strong className="text-ink">{d.companyName}</strong> · Rapporteur :{" "}
                             {d.supervisorName ?? "à assigner"}
                           </p>
                         </div>
                         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                           {isConfidential ? (
-                            <Badge variant="outline" className="gap-1 border-red-300 bg-red-50 text-[10px] font-bold text-red-600">
+                            <Badge variant="outline" className="gap-1 border-red-300 bg-red-50 text-[12px] font-bold text-red-600">
                               <IconLock size={11} /> Huis clos
                             </Badge>
                           ) : null}
-                          <Badge variant="outline" className={cn("text-[10px] font-bold", meta.cls)}>
+                          <Badge variant="outline" className={cn("text-[12px] font-bold", meta.cls)}>
                             {meta.label}
                           </Badge>
                         </div>
@@ -328,7 +328,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
 
                       <div className="rounded-xl border border-gold/25 bg-gold/5 p-3">
                         <p className="text-[12px] font-semibold leading-snug text-ink">{d.thesisTitle ?? "Mémoire"}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[13.5px]">
                           {d.finalReportUrl ? (
                             <a
                               href={d.finalReportUrl}
@@ -343,7 +343,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                             <span className="text-slate-400">Déposé le {formatDateFr(d.depositedAtISO)}</span>
                           ) : null}
                         </div>
-                        <div className="mt-2 flex flex-wrap gap-2 text-[10px]">
+                        <div className="mt-2 flex flex-wrap gap-2 text-[12px]">
                           {/* Vérification de la note entreprise */}
                           <span className={cn("rounded-lg border px-2 py-1 font-bold", d.companyGrade !== null ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-white text-slate-400")}>
                             Note entreprise : {d.companyGrade !== null ? `${d.companyGrade.toFixed(1)}/5` : "à venir"}
@@ -366,13 +366,13 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                         </div>
                         {/* Grille Rapporteur (Maître de Mémoire) — coordination */}
                         {rapporteur ? (
-                          <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px]">
+                          <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
                             <span className="rounded-lg border border-brand/25 bg-brand-50 px-2 py-1 font-bold text-brand">
                               Grille Rapporteur : Rédaction {rapporteur.writing ?? "—"}/5 · Méthodologie {rapporteur.method ?? "—"}/5 · Résultats {rapporteur.results ?? "—"}/5
                               {rapporteurTotal !== null ? ` — total ${rapporteurTotal}/15` : ""}
                             </span>
                             {rapporteur.report ? (
-                              <span className="max-w-full truncate rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-500" title={rapporteur.report}>
+                              <span className="max-w-full truncate rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-700" title={rapporteur.report}>
                                 Rapport de lecture déposé
                               </span>
                             ) : null}
@@ -381,14 +381,14 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                       </div>
 
                       {d.departmentRemark ? (
-                        <p className="flex items-start gap-1.5 rounded-lg border border-orange-300 bg-orange-50 p-2 text-[11px] leading-relaxed text-orange-700">
+                        <p className="flex items-start gap-1.5 rounded-lg border border-orange-300 bg-orange-50 p-2 text-[13.5px] leading-relaxed text-orange-700">
                           <IconAlertTriangle size={12} className="mt-0.5 shrink-0" />
                           Motif signalé : {d.departmentRemark}
                         </p>
                       ) : null}
 
                       {d.defenseStatus === "SCHEDULED" && d.defenseDateISO ? (
-                        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-[11px] leading-relaxed text-emerald-900">
+                        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-[13.5px] leading-relaxed text-emerald-900">
                           <p className="font-bold">Soutenance programmée</p>
                           <p className="mt-0.5">
                             {formatDateTimeFr(d.defenseDateISO)} — Salle {d.defenseRoom ?? "—"} · Président :{" "}
@@ -406,7 +406,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                               size="sm"
                               onClick={() => act(() => validateDefenseDossier(d.internId), "Dossier validé", "Statut VALIDATED_FOR_JURY — programmation possible.")}
                               disabled={pending}
-                              className="h-8 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                              className="h-8 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                             >
                               <IconCheck size={13} /> Valider le dossier (VALIDATED_FOR_JURY)
                             </Button>
@@ -418,7 +418,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                                 setRemarkTarget(d);
                               }}
                               disabled={pending}
-                              className="h-8 gap-1 rounded-lg border-orange-300 bg-white px-3 text-[11px] font-semibold text-orange-700 hover:bg-orange-50"
+                              className="h-8 gap-1 rounded-lg border-orange-300 bg-white px-3 text-[13.5px] font-semibold text-orange-700 hover:bg-orange-50"
                             >
                               <IconAlertTriangle size={13} /> Signaler une pièce manquante (MISSING_DOCS)
                             </Button>
@@ -436,7 +436,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                                 setScheduleTarget(d);
                               }}
                               disabled={pending}
-                              className="h-8 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                              className="h-8 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                             >
                               <IconCalendarEvent size={13} /> {d.defenseStatus === "SCHEDULED" ? "Re-programmer la soutenance" : "Programmer la soutenance"}
                             </Button>
@@ -448,7 +448,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                                   setGradeTarget(d);
                                 }}
                                 disabled={pending}
-                                className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                                className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[13.5px] font-semibold text-white hover:bg-emerald-700"
                               >
                                 <IconCircleCheck size={13} /> Publier la note finale
                               </Button>
@@ -466,16 +466,16 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
           {awaitingDeposit.length > 0 ? (
             <Card className="border-slate-200/80 shadow-sm">
               <CardContent className="p-4 sm:p-5">
-                <p className="text-sm font-bold text-ink">Prêts à déposer ({awaitingDeposit.length})</p>
+                <p className="text-[13px] font-bold text-ink">Prêts à déposer ({awaitingDeposit.length})</p>
                 <p className="mt-0.5 text-xs text-body">« Bon à Soutenir » délivré — rapport final pas encore déposé.</p>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {awaitingDeposit.map((d) => (
                     <div key={d.internId} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5">
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-ink">{d.studentName}</p>
-                        <p className="truncate text-[11px] text-body">{d.thesisTitle ?? "Mémoire"}</p>
+                        <p className="truncate text-[13.5px] text-body">{d.thesisTitle ?? "Mémoire"}</p>
                       </div>
-                      <Badge variant="outline" className={cn("shrink-0 text-[9px] font-bold", d.thesisStatus === "READY_TO_DEFEND" ? "border-emerald-300 bg-emerald-100 text-emerald-800" : "border-slate-200 bg-white text-slate-400")}>
+                      <Badge variant="outline" className={cn("shrink-0 text-[11px] font-bold", d.thesisStatus === "READY_TO_DEFEND" ? "border-emerald-300 bg-emerald-100 text-emerald-800" : "border-slate-200 bg-white text-slate-400")}>
                         {d.thesisStatus === "READY_TO_DEFEND" ? "Bon à Soutenir ✓" : "En cours d'encadrement"}
                       </Badge>
                     </div>
@@ -492,7 +492,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
             <Card className="border-slate-200/80 shadow-sm">
               <CardContent className="flex flex-col items-center py-12 text-center">
                 <IconMessage size={28} className="text-slate-300" />
-                <p className="mt-3 text-sm font-semibold text-ink">Aucune requête étudiante</p>
+                <p className="mt-3 text-[13px] font-semibold text-ink">Aucune requête étudiante</p>
                 <p className="mt-1 max-w-md text-xs leading-relaxed text-body">
                   Les demandes officielles de vos étudiants (prolongation de stage, changement de thème, attestation…)
                   arriveront ici.
@@ -505,7 +505,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                 <CardContent className="space-y-2.5 p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-ink">{r.subject}</p>
+                      <p className="text-[13px] font-bold text-ink">{r.subject}</p>
                       <p className="text-xs text-body">
                         {r.studentName} · {r.matricule} — envoyée le {formatDateFr(r.createdAtISO)}
                       </p>
@@ -513,7 +513,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                     <Badge
                       variant="outline"
                       className={cn(
-                        "shrink-0 text-[10px] font-bold",
+                        "shrink-0 text-[12px] font-bold",
                         r.status === "APPROVED"
                           ? "border-emerald-300 bg-emerald-100 text-emerald-800"
                           : r.status === "REJECTED"
@@ -527,9 +527,9 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                   <p className="whitespace-pre-line rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-body">{r.message}</p>
                   {r.adminReply ? (
                     <div className="rounded-xl border border-brand/25 bg-brand-50 p-3">
-                      <p className="text-[10px] font-bold uppercase tracking-wide text-brand">Votre réponse officielle</p>
+                      <p className="text-[12px] font-bold uppercase tracking-wide text-brand">Votre réponse officielle</p>
                       <p className="mt-0.5 whitespace-pre-line text-xs leading-relaxed text-body">{r.adminReply}</p>
-                      {r.repliedAtISO ? <p className="mt-1 text-[10px] text-slate-400">Répondu le {formatDateFr(r.repliedAtISO)}</p> : null}
+                      {r.repliedAtISO ? <p className="mt-1 text-[12px] text-slate-400">Répondu le {formatDateFr(r.repliedAtISO)}</p> : null}
                     </div>
                   ) : r.status === "PENDING" ? (
                     <div className="space-y-2">
@@ -546,7 +546,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                           size="sm"
                           onClick={() => act(() => replyDepartmentRequest({ requestId: r.id, approved: true, adminReply: (replies[r.id] ?? "").trim() }), "Requête approuvée", "Réponse notifiée à l'étudiant par Gmail.")}
                           disabled={pending || (replies[r.id] ?? "").trim().length < 10}
-                          className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                          className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[13.5px] font-semibold text-white hover:bg-emerald-700"
                         >
                           <IconCheck size={13} /> Approuver
                         </Button>
@@ -554,7 +554,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                           size="sm"
                           onClick={() => act(() => replyDepartmentRequest({ requestId: r.id, approved: false, adminReply: (replies[r.id] ?? "").trim() }), "Requête rejetée", "Réponse notifiée à l'étudiant par Gmail.")}
                           disabled={pending || (replies[r.id] ?? "").trim().length < 10}
-                          className="h-8 gap-1 rounded-lg bg-red-500 px-3 text-[11px] font-semibold text-white hover:bg-red-600"
+                          className="h-8 gap-1 rounded-lg bg-red-500 px-3 text-[13.5px] font-semibold text-white hover:bg-red-600"
                         >
                           <IconX size={13} /> Rejeter
                         </Button>
@@ -583,7 +583,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
             <Card className="border-slate-200/80 shadow-sm">
               <CardContent className="flex flex-col items-center py-12 text-center">
                 <IconFileCheck size={28} className="text-slate-300" />
-                <p className="mt-3 text-sm font-semibold text-ink">Aucun avenant en attente de visa</p>
+                <p className="mt-3 text-[13px] font-semibold text-ink">Aucun avenant en attente de visa</p>
                 <p className="mt-1 max-w-md text-xs leading-relaxed text-body">
                   Les avenants de stage proposés par les entreprises de votre filière arriveront ici pour validation
                   pédagogique avant la signature administrative.
@@ -596,20 +596,20 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                 <CardContent className="space-y-2.5 p-4 sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-ink">{a.typeLabel}</p>
+                      <p className="text-[13px] font-bold text-ink">{a.typeLabel}</p>
                       <p className="text-xs text-body">
                         {a.studentName} · {a.matricule} — {a.position} chez <strong className="text-ink">{a.companyName}</strong>
                       </p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">Proposé le {formatDateFr(a.createdAtISO)}</p>
+                      <p className="mt-0.5 text-[13.5px] text-slate-400">Proposé le {formatDateFr(a.createdAtISO)}</p>
                     </div>
-                    <Badge variant="outline" className="shrink-0 border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                    <Badge variant="outline" className="shrink-0 border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                       Visa département requis
                     </Badge>
                   </div>
 
                   <p className="whitespace-pre-line rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-body">{a.details}</p>
 
-                  <div className="flex flex-wrap gap-2 text-[10px]">
+                  <div className="flex flex-wrap gap-2 text-[12px]">
                     {a.newEndDateISO ? (
                       <span className="rounded-lg border border-brand/25 bg-brand-50 px-2 py-1 font-bold text-brand">
                         Nouvelle date de fin : {formatDateFr(a.newEndDateISO)}
@@ -627,7 +627,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                       size="sm"
                       onClick={() => act(() => decideAmendment(a.id, true), "Avenant visé", "La Direction des Stages est notifiée par Gmail pour signature finale.")}
                       disabled={pending}
-                      className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                      className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[13.5px] font-semibold text-white hover:bg-emerald-700"
                     >
                       <IconCheck size={13} /> Viser l&apos;avenant
                     </Button>
@@ -635,7 +635,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                       size="sm"
                       onClick={() => act(() => decideAmendment(a.id, false), "Avenant rejeté", "L'avenant a été supprimé — l'entreprise est informée via la messagerie du stage.")}
                       disabled={pending}
-                      className="h-8 gap-1 rounded-lg bg-red-500 px-3 text-[11px] font-semibold text-white hover:bg-red-600"
+                      className="h-8 gap-1 rounded-lg bg-red-500 px-3 text-[13.5px] font-semibold text-white hover:bg-red-600"
                     >
                       <IconX size={13} /> Rejeter
                     </Button>
@@ -667,7 +667,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                 type="datetime-local"
                 value={defenseDate}
                 onChange={(e) => setDefenseDate(e.target.value)}
-                className="mt-1 h-10 rounded-xl text-sm"
+                className="mt-1 h-10 rounded-xl text-[13px]"
               />
             </div>
             <div>
@@ -676,7 +676,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                 value={defenseRoom}
                 onChange={(e) => setDefenseRoom(e.target.value)}
                 placeholder="Ex. : Amphi B, Institut — ou lien Google Meet"
-                className="mt-1 h-10 rounded-xl text-sm"
+                className="mt-1 h-10 rounded-xl text-[13px]"
                 maxLength={150}
               />
             </div>
@@ -686,7 +686,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                 value={juryPresident}
                 onChange={(e) => setJuryPresident(e.target.value)}
                 placeholder="Ex. : Pr. A. S. HOUNKPE"
-                className="mt-1 h-10 rounded-xl text-sm"
+                className="mt-1 h-10 rounded-xl text-[13px]"
                 maxLength={120}
               />
             </div>
@@ -696,7 +696,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
                 value={juryExaminer}
                 onChange={(e) => setJuryExaminer(e.target.value)}
                 placeholder="Ex. : Dr. M. DOSSOU"
-                className="mt-1 h-10 rounded-xl text-sm"
+                className="mt-1 h-10 rounded-xl text-[13px]"
                 maxLength={120}
               />
             </div>
@@ -765,7 +765,7 @@ export function SoutenancesClient({ payload }: { payload: SoutenancesPayload }) 
             onChange={(e) => setRemark(e.target.value)}
             rows={4}
             placeholder="Ex. : manque la fiche de signature de l'entreprise ; chapitre 3 incomplet ; bibliographie absente…"
-            className="resize-none text-sm"
+            className="resize-none text-[13px]"
             maxLength={1000}
           />
           <DialogFooter>

@@ -80,7 +80,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 const STATUS_CLASS: Record<string, string> = {
   PUBLIEE: "border-emerald-700/30 bg-emerald-700/10 text-emerald-800",
-  BROUILLON: "border-slate-300 bg-slate-100 text-slate-600",
+  BROUILLON: "border-slate-300 bg-slate-100 text-slate-800",
   POURVUE: "border-gold/40 bg-gold-50 text-gold-dark",
 };
 
@@ -143,6 +143,7 @@ function CreateOfferDialog({
 
   useEffect(() => {
     if (!open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGenNotice(null);
       setForm({
         title: "", sector: "", city: "", duration: "", workMode: "SUR_SITE",
@@ -418,7 +419,7 @@ function CreateOfferDialog({
                     Réserver en priorité aux étudiants de {partnerships[0]?.acronym}
                     {partnerships.length > 1 ? " (ou d'un autre partenaire)" : ""}
                   </Label>
-                  <p className="text-[11px] leading-snug text-body">
+                  <p className="text-[13.5px] leading-snug text-body">
                     L&apos;offre reste visible de tous mais est mise en avant pour les étudiants de l&apos;université
                     partenaire pendant la période choisie.
                   </p>
@@ -459,7 +460,7 @@ function CreateOfferDialog({
               ) : null}
             </div>
           ) : (
-            <p className="mt-3 border-t border-brand/15 pt-3 text-[11px] text-body">
+            <p className="mt-3 border-t border-brand/15 pt-3 text-[13.5px] text-body">
               Aucun accord-cadre actif avec une université : la réservation prioritaire n&apos;est pas disponible.
             </p>
           )}
@@ -521,17 +522,17 @@ export function OffersClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink">Offres de stage</h1>
-          <p className="mt-1 text-sm text-body">
+          <p className="mt-1 text-[13px] text-body">
             {counts.publiees} publiée(s) · {counts.candidatures} candidature(s) reçue(s) sur {counts.total} offre(s)
           </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="h-10 gap-2 rounded-xl bg-brand px-4 text-sm font-semibold hover:bg-brand-dark">
+            <Button className="h-10 gap-2 rounded-xl bg-brand px-4 text-[13px] font-semibold hover:bg-brand-dark">
               <IconPlus size={17} />
               Nouvelle offre
             </Button>
@@ -546,19 +547,19 @@ export function OffersClient({
             <Table>
               <TableHeader>
                 <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="min-w-[240px] text-xs font-bold uppercase tracking-wide text-slate-500">Offre</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Secteur</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Localisation</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Durée</TableHead>
-                  <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-500">Candidats</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Statut</TableHead>
+                  <TableHead className="min-w-[240px] text-xs font-bold uppercase tracking-wide text-slate-700">Offre</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Secteur</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Localisation</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Durée</TableHead>
+                  <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-700">Candidats</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Statut</TableHead>
                   <TableHead className="w-12" aria-label="Actions" />
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {offers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="py-10 text-center text-sm text-body">
+                    <TableCell colSpan={7} className="py-10 text-center text-[13px] text-body">
                       Aucune offre pour le moment. Cliquez sur « Nouvelle offre » pour publier votre premier stage.
                     </TableCell>
                   </TableRow>
@@ -569,7 +570,7 @@ export function OffersClient({
                         <div className="flex items-start gap-2">
                           <div>
                             <p className="font-semibold text-ink">{offer.title}</p>
-                            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] text-body">
+                            <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13.5px] text-body">
                               <span>{CONTRACT_LABEL[offer.contractType] ?? offer.contractType}</span>
                               <span>·</span>
                               <span>{WORK_MODE_LABEL[offer.workMode] ?? offer.workMode}</span>
@@ -581,11 +582,11 @@ export function OffersClient({
                               ) : null}
                             </p>
                             <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                              <Badge variant="outline" className="border-slate-200 bg-slate-50 text-[10px] font-semibold text-slate-500">
+                              <Badge variant="outline" className="border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-700">
                                 {offer.academicYear}
                               </Badge>
                               {offer.exclusiveAcronym ? (
-                                <Badge variant="outline" className="gap-1 border-gold/50 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                                <Badge variant="outline" className="gap-1 border-gold/50 bg-gold-50 text-[12px] font-bold text-gold-dark">
                                   <IconBuilding size={10} />
                                   Priorité {offer.exclusiveAcronym}
                                   {offer.exclusiveUntil ? ` jusqu'au ${formatDateFr(offer.exclusiveUntil)}` : ""}
@@ -594,29 +595,29 @@ export function OffersClient({
                             </div>
                           </div>
                           {offer.aiGenerated ? (
-                            <Badge variant="outline" className="shrink-0 border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                            <Badge variant="outline" className="shrink-0 border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                               IA
                             </Badge>
                           ) : null}
                         </div>
                       </TableCell>
-                      <TableCell className="text-sm text-body">{offer.sector}</TableCell>
+                      <TableCell className="text-[13px] text-body">{offer.sector}</TableCell>
                       <TableCell>
-                        <span className="inline-flex items-center gap-1 text-sm text-body">
+                        <span className="inline-flex items-center gap-1 text-[13px] text-body">
                           <IconMapPin size={13} className="text-brand" />
                           {offer.city}
                         </span>
                       </TableCell>
-                      <TableCell className="text-sm text-body">{offer.duration}</TableCell>
+                      <TableCell className="text-[13px] text-body">{offer.duration}</TableCell>
                       <TableCell className="text-center">
-                        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+                        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink">
                           <IconUsers size={14} className="text-brand" />
                           {offer.candidateCount}
                         </span>
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1.5">
-                          <Badge variant="outline" className={cn("text-[11px] font-bold", STATUS_CLASS[offer.status])}>
+                          <Badge variant="outline" className={cn("text-[13.5px] font-bold", STATUS_CLASS[offer.status])}>
                             {STATUS_LABEL[offer.status] ?? offer.status}
                           </Badge>
                         </div>

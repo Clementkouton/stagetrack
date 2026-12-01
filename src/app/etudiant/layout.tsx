@@ -80,14 +80,14 @@ export default async function EtudiantLayout({ children }: { children: React.Rea
             <IconDatabaseOff size={26} className="text-brand" />
           </span>
           <h1 className="mt-4 text-lg font-bold text-ink">Connexion à la base impossible</h1>
-          <p className="mt-2 text-sm leading-relaxed text-body">
+          <p className="mt-2 text-[13px] leading-relaxed text-body">
             L&apos;espace étudiant nécessite la base <strong>PostgreSQL / Neon</strong>. Vérifiez que les variables
             <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs">DATABASE_URL</code> et
             <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs">DIRECT_URL</code>
             sont définies dans votre fichier <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">.env</code>,
             puis exécutez <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">npx prisma db push</code>.
           </p>
-          <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-xs text-slate-500">{data.error}</p>
+          <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-xs text-slate-700">{data.error}</p>
         </div>
       </div>
     );

@@ -109,20 +109,20 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Partenariats &amp; Accords</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Relations institutionnelles {payload.universityAcronym} ↔ entreprises : accords-cadres d&apos;accueil de
             stagiaires et offres exclusives réservées à vos étudiants.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className="gap-1 rounded-lg bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100">
+          <Badge className="gap-1 rounded-lg bg-emerald-100 px-2.5 py-1 text-[13.5px] font-bold text-emerald-800 hover:bg-emerald-100">
             <IconCircleCheck size={13} />
             {payload.activeCount} actif(s)
           </Badge>
-          <Badge className="gap-1 rounded-lg bg-gold/15 px-2.5 py-1 text-[11px] font-bold text-gold-dark hover:bg-gold/15">
+          <Badge className="gap-1 rounded-lg bg-gold/15 px-2.5 py-1 text-[13.5px] font-bold text-gold-dark hover:bg-gold/15">
             {payload.pendingCount} en attente
           </Badge>
-          <Badge className="gap-1 rounded-lg bg-brand px-2.5 py-1 text-[11px] font-bold text-white hover:bg-brand-dark">
+          <Badge className="gap-1 rounded-lg bg-brand px-2.5 py-1 text-[13.5px] font-bold text-white hover:bg-brand-dark">
             <IconPackages size={13} />
             {payload.totalExclusiveOffers} offre(s) exclusive(s)
           </Badge>
@@ -147,7 +147,7 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
               Entreprise partenaire
             </Label>
             <Select value={companyId} onValueChange={setCompanyId}>
-              <SelectTrigger id="partner-company" className="h-10 rounded-xl text-sm">
+              <SelectTrigger id="partner-company" className="h-10 rounded-xl text-[13px]">
                 <SelectValue placeholder="Choisir une entreprise" />
               </SelectTrigger>
               <SelectContent className="max-h-72">
@@ -169,7 +169,7 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
               value={agreementTitle}
               onChange={(event) => setAgreementTitle(event.target.value)}
               placeholder="Ex. Accord-cadre accueil de stagiaires 2026-2027"
-              className="h-10 rounded-xl text-sm"
+              className="h-10 rounded-xl text-[13px]"
               maxLength={120}
             />
           </div>
@@ -177,7 +177,7 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
             type="button"
             onClick={submitLink}
             disabled={isPending}
-            className="h-10 gap-1.5 rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark"
+            className="h-10 gap-1.5 rounded-xl bg-brand px-5 text-[13px] font-semibold text-white hover:bg-brand-dark"
           >
             <IconCirclePlus size={16} />
             Lier
@@ -198,7 +198,7 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
           {payload.partnerships.length === 0 ? (
             <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 py-10 text-center">
               <IconBuildingStore size={28} className="text-slate-400" />
-              <p className="text-sm font-semibold text-ink">Aucun accord-cadre pour le moment</p>
+              <p className="text-[13px] font-semibold text-ink">Aucun accord-cadre pour le moment</p>
               <p className="max-w-md text-xs text-body">
                 Liez votre première entreprise partenaire ci-dessus pour formaliser l&apos;accueil de vos stagiaires et
                 l&apos;accès prioritaire à ses offres exclusives.
@@ -219,13 +219,13 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="truncate text-sm font-bold text-ink">{partnership.companyName}</span>
+                          <span className="truncate text-[13px] font-bold text-ink">{partnership.companyName}</span>
                           {isActive ? (
-                            <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-600">
+                            <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[12px] font-bold text-white hover:bg-emerald-600">
                               Actif
                             </Badge>
                           ) : (
-                            <Badge className="rounded-md bg-gold px-2 py-0.5 text-[10px] font-bold text-white hover:bg-gold">
+                            <Badge className="rounded-md bg-gold px-2 py-0.5 text-[12px] font-bold text-white hover:bg-gold">
                               En attente
                             </Badge>
                           )}
@@ -234,10 +234,10 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
                           {partnership.companySector} · {partnership.companyCity}
                         </p>
                         <p className="mt-2 text-xs font-semibold text-brand">{partnership.agreementTitle}</p>
-                        <p className="mt-1 text-[11px] text-slate-500">Lié le {partnership.createdAtLabel}</p>
+                        <p className="mt-1 text-[13.5px] text-slate-700">Lié le {partnership.createdAtLabel}</p>
                       </div>
                       <div className="flex flex-col items-end gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[13.5px] font-bold text-brand">
                           <IconPackages size={13} />
                           {partnership.exclusiveOffers} offre(s) exclusive(s) en cours
                         </span>
@@ -248,7 +248,7 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
                             onClick={() => toggleStatus(partnership)}
                             disabled={isPending}
                             className={cn(
-                              "h-8 gap-1 rounded-lg px-3 text-[11px] font-semibold text-white",
+                              "h-8 gap-1 rounded-lg px-3 text-[13.5px] font-semibold text-white",
                               isActive ? "bg-slate-500 hover:bg-slate-600" : "bg-emerald-600 hover:bg-emerald-700",
                             )}
                           >
@@ -261,7 +261,7 @@ export function PartenariatsClient({ payload }: { payload: PartenariatsPayload }
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-8 gap-1 rounded-lg border-red-200 px-3 text-[11px] font-semibold text-red-600 hover:bg-red-50"
+                                className="h-8 gap-1 rounded-lg border-red-200 px-3 text-[13.5px] font-semibold text-red-600 hover:bg-red-50"
                               >
                                 <IconTrash size={13} />
                                 Supprimer

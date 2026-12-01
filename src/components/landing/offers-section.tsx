@@ -31,7 +31,7 @@ export function OffersSection({
 }) {
   return (
     <section id="offres" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge icon={<IconBriefcase size={14} />}>
@@ -67,7 +67,7 @@ export function OffersSection({
             <h3 className="mt-4 text-lg font-bold text-ink">
               Aucune offre publiée pour l&apos;instant
             </h3>
-            <p className="mt-1.5 max-w-sm text-sm text-body">
+              <p className="mt-1.5 max-w-sm text-[13px] text-body">
               Les entreprises partenaires publient régulièrement de nouvelles offres de stage.
               Revenez très vite ou inscrivez-vous pour être informé.
             </p>
@@ -78,7 +78,7 @@ export function OffersSection({
         <Reveal delay={0.15} className="mt-10 flex justify-center">
           <Link
             href="/offres"
-            className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
+            className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-[13px] font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
           >
             Voir toutes les offres de stage
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">

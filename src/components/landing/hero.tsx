@@ -42,7 +42,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
         />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-screen-2xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8">
+      <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8">
         {/* Colonne texte */}
         <div className="text-center lg:text-left">
           <motion.div
@@ -105,7 +105,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
           >
             <a
               href="#offres"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:bg-brand-dark hover:shadow-xl hover:shadow-brand/35 sm:w-auto"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-[13px] font-semibold text-white shadow-lg shadow-brand/30 transition-all duration-200 hover:bg-brand-dark hover:shadow-xl hover:shadow-brand/35 sm:w-auto"
             >
               <IconSearch size={17} stroke={2.2} />
               Je cherche un stage
@@ -117,7 +117,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
             </a>
             <a
               href="#parcours-entreprise"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand/25 bg-white px-6 py-3.5 text-sm font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand/25 bg-white px-6 py-3.5 text-[13px] font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5 sm:w-auto"
             >
               <IconBriefcase size={17} stroke={2.2} />
               Je recrute / gère des stagiaires
@@ -134,12 +134,12 @@ export function Hero({ stats }: { stats?: LandingStats }) {
               {avatarStack.map((avatar) => (
                 <span
                   key={avatar.initials}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-white ${avatar.color} text-[11px] font-bold text-white`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-white ${avatar.color} text-[13.5px] font-bold text-white`}
                 >
                   {avatar.initials}
                 </span>
               ))}
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-[9.5px] font-bold text-slate-500 ring-2 ring-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-[9.5px] font-bold text-slate-700 ring-2 ring-white">
                 {studentsCount >= 1000 ? `+${Math.round(studentsCount / 1000)}K` : `+${studentsCount}`}
               </span>
             </div>
@@ -150,7 +150,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
                 ))}
                 <span className="ml-1.5 text-xs font-bold text-ink">4,9/5</span>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-slate-700">
                 Déjà <span className="font-semibold text-brand">{fmt(studentsCount)} étudiants</span> et{" "}
                 <span className="font-semibold text-brand">{fmt(companiesCount)} entreprises</span> sur la plateforme
               </p>

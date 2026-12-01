@@ -68,7 +68,7 @@ function ScoreLine({ label, value }: { label: string; value: number }) {
             <IconStar key={n} size={12} className="text-slate-300" />
           ),
         )}
-        <span className="ml-1 text-[11px] font-bold text-ink">{value}/5</span>
+        <span className="ml-1 text-[13.5px] font-bold text-ink">{value}/5</span>
       </span>
     </div>
   );
@@ -84,7 +84,7 @@ function InternArchiveCard({ intern }: { intern: ArchivedTutorInternRow }) {
             <p className="text-xs text-body">
               {intern.matricule} · {intern.position}
             </p>
-            <p className="mt-0.5 text-[11px] text-body">
+            <p className="mt-0.5 text-[13.5px] text-body">
               {intern.university}
               {intern.department ? ` — ${intern.department}` : ""}
             </p>
@@ -93,29 +93,29 @@ function InternArchiveCard({ intern }: { intern: ArchivedTutorInternRow }) {
             <Badge
               variant="outline"
               className={cn(
-                "text-[10px] font-bold",
+                "text-[12px] font-bold",
                 intern.status === "ACTIF"
                   ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800"
-                  : "border-slate-300 bg-slate-100 text-slate-600",
+                  : "border-slate-300 bg-slate-100 text-slate-800",
               )}
             >
               {intern.status === "ACTIF" ? "En poste" : "Terminé"}
             </Badge>
             {intern.isConfidentialThesis ? (
-              <Badge variant="outline" className="gap-1 border-slate-400 bg-slate-800 text-[10px] font-bold text-white">
+              <Badge variant="outline" className="gap-1 border-slate-400 bg-slate-800 text-[12px] font-bold text-white">
                 <IconLock size={10} />
                 Huis clos
               </Badge>
             ) : null}
             {intern.tutorInvitedToJury ? (
-              <Badge variant="outline" className="border-gold bg-gold text-[10px] font-bold text-white">
+              <Badge variant="outline" className="border-gold bg-gold text-[12px] font-bold text-white">
                 Invité au jury
               </Badge>
             ) : null}
           </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-1 gap-2 text-[11px] text-body sm:grid-cols-2">
+        <div className="mt-2 grid grid-cols-1 gap-2 text-[13.5px] text-body sm:grid-cols-2">
           <p>
             Stage : {formatDateFr(intern.startDate)} → {formatDateFr(intern.endDate)}
           </p>
@@ -139,11 +139,11 @@ function InternArchiveCard({ intern }: { intern: ArchivedTutorInternRow }) {
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Évaluation finale</p>
               {intern.evaluation.finalized ? (
-                <Badge variant="outline" className="border-emerald-700/30 bg-emerald-700/10 text-[10px] font-bold text-emerald-800">
+                <Badge variant="outline" className="border-emerald-700/30 bg-emerald-700/10 text-[12px] font-bold text-emerald-800">
                   Finalisée
                 </Badge>
               ) : (
-                <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                   Brouillon
                 </Badge>
               )}
@@ -155,19 +155,19 @@ function InternArchiveCard({ intern }: { intern: ArchivedTutorInternRow }) {
               <ScoreLine label="Esprit d'équipe" value={intern.evaluation.espritEquipe} />
             </div>
             {intern.evaluation.appreciation ? (
-              <p className="mt-2 rounded-lg bg-slate-50 p-2 text-[11px] leading-snug text-body">
+              <p className="mt-2 rounded-lg bg-slate-50 p-2 text-[13.5px] leading-snug text-body">
                 {intern.evaluation.appreciation}
               </p>
             ) : null}
           </div>
         ) : (
-          <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-center text-[11px] text-body">
+          <p className="mt-3 rounded-xl border border-dashed border-slate-300 p-3 text-center text-[13.5px] text-body">
             Aucune évaluation enregistrée pour ce stagiaire.
           </p>
         )}
 
         {intern.midtermReviewNote ? (
-          <p className="mt-2 rounded-lg border border-brand/20 bg-brand-50 p-2 text-[11px] leading-snug text-ink">
+          <p className="mt-2 rounded-lg border border-brand/20 bg-brand-50 p-2 text-[13.5px] leading-snug text-ink">
             <span className="font-bold text-brand">Bilan mi-parcours : </span>
             {intern.midtermReviewNote}
           </p>
@@ -185,7 +185,7 @@ function InternArchiveCard({ intern }: { intern: ArchivedTutorInternRow }) {
               Attestation PDF — {intern.attestation.reference}
             </a>
           ) : (
-            <span className="text-[11px] text-slate-400">Attestation non encore générée.</span>
+            <span className="text-[13.5px] text-slate-400">Attestation non encore générée.</span>
           )}
         </div>
       </CardContent>
@@ -249,7 +249,7 @@ export function TuteurHistoriqueClient({
             <IconHistory size={24} className="text-brand" />
             Historique &amp; Archives
           </h1>
-          <p className="mt-1 text-sm text-body">
+          <p className="mt-1 text-[13px] text-body">
             Stagiaires encadrés, promotions passées, évaluations finales et attestations officielles.
           </p>
         </div>
@@ -290,7 +290,7 @@ export function TuteurHistoriqueClient({
 
       {interns.length === 0 ? (
         <Card className="border-dashed border-slate-300 bg-white">
-          <CardContent className="flex flex-col items-center gap-2 py-12 text-center text-sm text-body">
+          <CardContent className="flex flex-col items-center gap-2 py-12 text-center text-[13px] text-body">
             <IconUsersGroup size={28} className="text-slate-300" />
             Aucun stagiaire encadré sur cette promotion.
           </CardContent>
@@ -299,8 +299,8 @@ export function TuteurHistoriqueClient({
         byYear.map(([year, group]) => (
           <section key={year} className="space-y-3">
             <div className="flex items-center gap-3">
-              <h2 className="text-sm font-extrabold uppercase tracking-wide text-brand">{year}</h2>
-              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+              <h2 className="text-[13px] font-extrabold uppercase tracking-wide text-brand">{year}</h2>
+              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                 {group.length} stagiaire(s)
               </Badge>
               <span className="h-px flex-1 bg-slate-200" aria-hidden />

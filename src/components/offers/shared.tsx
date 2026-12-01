@@ -59,7 +59,7 @@ export function CompanyAvatar({
   return (
     <span
       aria-hidden
-      className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-sm font-extrabold text-white shadow-sm ring-1 ring-gold/40"
+      className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-[13px] font-extrabold text-white shadow-sm ring-1 ring-gold/40"
       style={{ width: size, height: size }}
     >
       {initials}

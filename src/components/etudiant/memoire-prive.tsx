@@ -251,13 +251,13 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
             <IconLock size={20} className="text-white" />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-white">Espace Privé Encadrement Académique</p>
-            <p className="text-[11px] font-medium text-white/85">
+            <p className="text-[13px] font-bold text-white">Espace Privé Encadrement Académique</p>
+            <p className="text-[13.5px] font-medium text-white/85">
               Confidentiel — invisible pour l&apos;entreprise · Étudiant ↔ Maître de Mémoire uniquement
             </p>
           </div>
         </div>
-        <Badge className="shrink-0 gap-1 rounded-lg bg-white px-2.5 py-1 text-[10px] font-bold text-gold-dark hover:bg-white">
+        <Badge className="shrink-0 gap-1 rounded-lg bg-white px-2.5 py-1 text-[12px] font-bold text-gold-dark hover:bg-white">
           <IconLock size={11} /> Canal privé
         </Badge>
       </div>
@@ -278,8 +278,8 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-gold-dark">Encadreur académique</p>
-              <p className="truncate text-sm font-bold text-ink">
+              <p className="text-[12px] font-bold uppercase tracking-widest text-gold-dark">Encadreur académique</p>
+              <p className="truncate text-[13px] font-bold text-ink">
                 {data.supervisor.grade ? `${data.supervisor.grade} — ` : ""}
                 {data.supervisor.name}
               </p>
@@ -289,13 +289,13 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
                 </p>
               ) : null}
             </div>
-            <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+            <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
               <IconCheck size={11} /> Assigné
             </Badge>
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-gold/50 bg-white p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-gold-dark">
+            <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-gold-dark">
               <IconUserCircle size={13} /> Encadreur académique — en attente d&apos;attribution
             </p>
             {data.chefWaiting ? (
@@ -314,7 +314,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
         {/* 2. Barre des 5 jalons académiques */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
           <div className="flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+            <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
               <IconBook2 size={16} className="text-gold-dark" /> Jalons académiques
             </p>
             <span className="text-xs font-bold text-gold-dark">{validatedCount}/5 validés</span>
@@ -330,19 +330,19 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
               >
                 <span
                   className={cn(
-                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold",
                     data.milestones[i] ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-400",
                   )}
                 >
                   {data.milestones[i] ? <IconCheck size={12} /> : i + 1}
                 </span>
-                <span className={cn("text-[11px] font-semibold leading-tight", data.milestones[i] ? "text-emerald-800" : "text-slate-500")}>
+                <span className={cn("text-[13.5px] font-semibold leading-tight", data.milestones[i] ? "text-emerald-800" : "text-slate-700")}>
                   {label}
                 </span>
               </div>
             ))}
           </div>
-          <p className="mt-2.5 text-[11px] text-body">
+          <p className="mt-2.5 text-[13.5px] text-body">
             Avancement validé par votre Maître de Mémoire — les jalons « Thème validé » et « Bon à Soutenir » suivent
             automatiquement le circuit officiel.
           </p>
@@ -352,7 +352,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+              <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
                 <IconSparkles size={16} className="text-gold-dark" /> Pré-analyse IA — thème &amp; problématique
               </p>
               <p className="mt-0.5 text-xs text-body">
@@ -372,11 +372,11 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
           {analysis ? (
             <div className="mt-4 space-y-3 rounded-xl border border-gold/30 bg-gold-50/60 p-3.5">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-gold-dark">Évaluation de la clarté</p>
+                <p className="text-[12px] font-bold uppercase tracking-widest text-gold-dark">Évaluation de la clarté</p>
                 <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-body">{analysis.evaluation}</p>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-gold-dark">Questions de recherche suggérées</p>
+                <p className="text-[12px] font-bold uppercase tracking-widest text-gold-dark">Questions de recherche suggérées</p>
                 <ul className="mt-1 space-y-1">
                   {analysis.questions.map((q) => (
                     <li key={q} className="flex items-start gap-1.5 text-xs leading-relaxed text-body">
@@ -386,11 +386,11 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
                 </ul>
               </div>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-gold-dark">Plan structuré proposé</p>
+                <p className="text-[12px] font-bold uppercase tracking-widest text-gold-dark">Plan structuré proposé</p>
                 <pre className="mt-1 whitespace-pre-wrap font-sans text-xs leading-relaxed text-body">{analysis.plan}</pre>
               </div>
               {analysis.fallback ? (
-                <p className="text-[10px] italic text-slate-400">Généré en mode dégradé local (clé Groq absente).</p>
+                <p className="text-[12px] italic text-slate-400">Généré en mode dégradé local (clé Groq absente).</p>
               ) : null}
             </div>
           ) : null}
@@ -399,7 +399,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
         {/* 4. Historique des versions + dépôt + séances */}
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
-            <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+            <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
               <IconFileText size={16} className="text-brand" /> Historique des versions
             </p>
             <p className="mt-0.5 text-xs text-body">Déposez vos versions successives (v1, v2… Version Finale) en privé.</p>
@@ -422,7 +422,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
               />
               <div className="flex items-center gap-2">
                 <label className="cursor-pointer">
-                  <span className="flex h-9 items-center gap-1.5 rounded-lg border border-brand/30 bg-white px-3 text-[11px] font-semibold text-brand">
+                  <span className="flex h-9 items-center gap-1.5 rounded-lg border border-brand/30 bg-white px-3 text-[13.5px] font-semibold text-brand">
                     {versionUploading ? <IconLoader2 size={13} className="animate-spin" /> : <IconUpload size={13} />}
                     {versionFileUrl ? "PDF joint ✓" : "Joindre un PDF (10 Mo max)"}
                   </span>
@@ -441,7 +441,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
                   type="button"
                   onClick={() => void submitVersion()}
                   disabled={versionBusy}
-                  className="ml-auto h-9 gap-1.5 rounded-lg bg-brand px-3.5 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                  className="ml-auto h-9 gap-1.5 rounded-lg bg-brand px-3.5 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                 >
                   {versionBusy ? <IconLoader2 size={13} className="animate-spin" /> : <IconUpload size={13} />}
                   Déposer la version
@@ -457,29 +457,29 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
                   <div key={r.id} className="rounded-xl border border-slate-200/80 p-3">
                     <div className="flex items-center justify-between gap-2">
                       <p className="truncate text-xs font-bold text-ink">{r.versionLabel}</p>
-                      <span className="shrink-0 text-[10px] text-slate-400">{formatDateFr(r.createdAtISO)}</span>
+                      <span className="shrink-0 text-[12px] text-slate-400">{formatDateFr(r.createdAtISO)}</span>
                     </div>
-                    {r.studentNote ? <p className="mt-1 text-[11px] leading-relaxed text-body">📝 {r.studentNote}</p> : null}
+                    {r.studentNote ? <p className="mt-1 text-[13.5px] leading-relaxed text-body">📝 {r.studentNote}</p> : null}
                     {r.fileUrl ? (
                       <a
                         href={r.fileUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-brand hover:underline"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-brand hover:underline"
                       >
                         <IconExternalLink size={11} /> Ouvrir le PDF
                       </a>
                     ) : null}
                     {r.supervisorNote ? (
                       <div className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 p-2">
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">Corrections de l&apos;encadreur</p>
-                        <p className="mt-0.5 whitespace-pre-line text-[11px] leading-relaxed text-body">{r.supervisorNote}</p>
+                        <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-700">Corrections de l&apos;encadreur</p>
+                        <p className="mt-0.5 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{r.supervisorNote}</p>
                       </div>
                     ) : null}
                     {r.aiAnalysis ? (
                       <details className="mt-1.5">
-                        <summary className="cursor-pointer text-[11px] font-semibold text-gold-dark">Analyse IA de cette version</summary>
-                        <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-body">{r.aiAnalysis}</p>
+                        <summary className="cursor-pointer text-[13.5px] font-semibold text-gold-dark">Analyse IA de cette version</summary>
+                        <p className="mt-1 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{r.aiAnalysis}</p>
                       </details>
                     ) : null}
                   </div>
@@ -489,7 +489,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
-            <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+            <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
               <IconCalendarEvent size={16} className="text-brand" /> Séances d&apos;encadrement
             </p>
             <p className="mt-0.5 text-xs text-body">Rendez-vous planifiés par votre Maître de Mémoire (présentiel ou visio).</p>
@@ -506,21 +506,21 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
                       <Badge
                         variant="outline"
                         className={cn(
-                          "shrink-0 text-[9px] font-bold",
+                          "shrink-0 text-[11px] font-bold",
                           s.mode === "VISIO" ? "border-brand/30 bg-brand-50 text-brand" : "border-gold/40 bg-white text-gold-dark",
                         )}
                       >
                         {s.mode === "VISIO" ? "Visioconférence" : "Présentiel"}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-[11px] text-body">
+                    <p className="mt-1 text-[13.5px] text-body">
                       {s.mode === "VISIO" ? "Lien" : "Salle"} : <strong className="break-all text-ink">{s.locationOrUrl}</strong>
                     </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-body">Ordre du jour : {s.agenda}</p>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-body">Ordre du jour : {s.agenda}</p>
                     {s.minutes ? (
                       <div className="mt-2 rounded-lg bg-white p-2">
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Compte-rendu</p>
-                        <p className="mt-0.5 whitespace-pre-line text-[11px] leading-relaxed text-body">{s.minutes}</p>
+                        <p className="text-[12px] font-bold uppercase tracking-wide text-slate-400">Compte-rendu</p>
+                        <p className="mt-0.5 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{s.minutes}</p>
                       </div>
                     ) : null}
                   </div>
@@ -539,7 +539,7 @@ export function MemoirePrive({ data }: { data: MemoirePriveData }) {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+              <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
                 <IconSparkles size={16} className="text-gold-dark" /> Trame de soutenance (15 min)
               </p>
               <p className="mt-0.5 text-xs text-body">

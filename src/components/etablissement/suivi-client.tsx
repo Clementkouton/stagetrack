@@ -40,7 +40,7 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Suivi des Stages</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {payload.stages.length} stage(s) actif(s) {payload.isChef ? `dans le département ${payload.departmentCode}` : `à ${payload.universityAcronym}`} —
           progression, présences et journaux de bord.
         </p>
@@ -52,7 +52,7 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50">
               <IconActivity size={26} className="text-brand" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-ink">Aucun stage actif dans votre périmètre</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucun stage actif dans votre périmètre</p>
             <p className="mt-1 max-w-sm text-xs text-body">
               Les stages démarreront dès que les conventions seront signées et les étudiants accueillis par les
               entreprises partenaires.
@@ -66,12 +66,12 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
               <CardContent className="space-y-3 p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink">{s.studentName}</p>
+                    <p className="truncate text-[13px] font-bold text-ink">{s.studentName}</p>
                     <p className="truncate text-xs text-body">
                       {s.matricule} · {s.position} · {s.companyName}
                     </p>
                   </div>
-                  <Badge variant="outline" className="shrink-0 rounded-lg border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                  <Badge variant="outline" className="shrink-0 rounded-lg border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                     {s.departmentCode ?? "—"}
                   </Badge>
                 </div>
@@ -91,24 +91,24 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
 
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl bg-slate-50 p-2">
-                    <p className={`text-sm font-bold ${presenceTone(s.presenceRate)}`}>{s.presenceRate} %</p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
+                    <p className={`text-[13px] font-bold ${presenceTone(s.presenceRate)}`}>{s.presenceRate} %</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-2">
-                    <p className="text-sm font-bold text-ink">
+                    <p className="text-[13px] font-bold text-ink">
                       {s.tasksDone}/{s.tasksTotal || "—"}
                     </p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Tâches validées</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Tâches validées</p>
                   </div>
                   <div className="rounded-xl bg-slate-50 p-2">
-                    <p className="text-sm font-bold text-ink">{s.journals.length}</p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Journaux</p>
+                    <p className="text-[13px] font-bold text-ink">{s.journals.length}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Journaux</p>
                   </div>
                 </div>
 
                 <Separator />
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="flex items-center gap-1.5 text-[11px] text-body">
+                  <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                     <IconUsersGroup size={13} className="text-slate-400" />
                     Tuteur : <strong className="text-ink">{s.tutorName ?? "à assigner"}</strong>
                   </p>
@@ -116,7 +116,7 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
                     size="sm"
                     variant="outline"
                     onClick={() => setJournalTarget(s)}
-                    className="h-8 gap-1 rounded-lg border-brand/30 px-2.5 text-[11px] font-semibold text-brand hover:bg-brand-50"
+                    className="h-8 gap-1 rounded-lg border-brand/30 px-2.5 text-[13.5px] font-semibold text-brand hover:bg-brand-50"
                   >
                     <IconBook2 size={12} />
                     Journaux hebdo ({s.journals.length})
@@ -156,18 +156,18 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
                       <IconCalendarMonth size={13} className="text-gold" />
                       Semaine {j.week}
                     </p>
-                    <p className="text-[10px] text-slate-400">{formatDateTimeFr(j.createdAt)}</p>
+                    <p className="text-[12px] text-slate-400">{formatDateTimeFr(j.createdAt)}</p>
                   </div>
                   <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-body">{j.content}</p>
                 </div>
               ))
             ) : (
-              <p className="py-6 text-center text-sm italic text-body">
+                <p className="py-6 text-center text-[13px] italic text-body">
                 Aucun journal de bord soumis pour le moment.
               </p>
             )}
             {journalTarget ? (
-              <p className="flex items-center gap-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-400">
+              <p className="flex items-center gap-1.5 border-t border-slate-100 pt-3 text-[13.5px] text-slate-400">
                 <IconChecklist size={12} /> Tâches validées par le tuteur : {journalTarget.tasksDone}/{journalTarget.tasksTotal}
                 <IconBrandAsana size={12} className="ml-2" /> Présence moyenne : {journalTarget.presenceRate} %
               </p>

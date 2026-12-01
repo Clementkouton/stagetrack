@@ -296,8 +296,8 @@ function AddDirectInternDialog({
             </DialogHeader>
             <div className="space-y-3">
               <div className="rounded-xl border border-gold/40 bg-gold-50/70 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-gold-dark">Récapitulatif du compte</p>
-                <div className="mt-2.5 space-y-1.5 text-sm">
+                <p className="text-[12px] font-bold uppercase tracking-wide text-gold-dark">Récapitulatif du compte</p>
+                <div className="mt-2.5 space-y-1.5 text-[13px]">
                   <p className="flex items-center gap-2 text-ink">
                     <IconUserCircle size={15} className="text-brand" /> {credentials.fullName}
                   </p>
@@ -361,7 +361,7 @@ function AddDirectInternDialog({
                   value={form.fullName}
                   onChange={(e) => set("fullName", e.target.value)}
                   placeholder="Ex. Sènami Djogbenou"
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -371,7 +371,7 @@ function AddDirectInternDialog({
                   value={form.email}
                   onChange={(e) => set("email", e.target.value)}
                   placeholder="prenom.nom@email.com"
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -380,7 +380,7 @@ function AddDirectInternDialog({
                   value={form.phone}
                   onChange={(e) => set("phone", e.target.value)}
                     placeholder="Ex. +229 01 69 40 51 98"
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -389,7 +389,7 @@ function AddDirectInternDialog({
                   value={form.matricule}
                   onChange={(e) => set("matricule", e.target.value.toUpperCase())}
                   placeholder="PRO-2026-XXXX"
-                  className="h-10 rounded-xl font-mono text-sm"
+                    className="h-10 rounded-xl font-mono text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -398,7 +398,7 @@ function AddDirectInternDialog({
                   value={form.title}
                   onChange={(e) => set("title", e.target.value)}
                   placeholder="Ex. Développeur Front-end"
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -407,13 +407,13 @@ function AddDirectInternDialog({
                   value={form.department}
                   onChange={(e) => set("department", e.target.value)}
                   placeholder="Ex. Direction Technique"
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5 sm:col-span-2">
                 <FieldLabel icon={<IconUsersGroup size={13} />}>Tuteur / Maître de Stage assigné *</FieldLabel>
                 <Select value={form.tutorId} onValueChange={(value) => set("tutorId", value)}>
-                  <SelectTrigger className="h-10 rounded-xl text-sm">
+                    <SelectTrigger className="h-10 rounded-xl text-[13px]">
                     <SelectValue placeholder="Sélectionner un membre de l'équipe" />
                   </SelectTrigger>
                   <SelectContent>
@@ -432,7 +432,7 @@ function AddDirectInternDialog({
                   type="date"
                   value={form.startDate}
                   onChange={(e) => set("startDate", e.target.value)}
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -441,12 +441,12 @@ function AddDirectInternDialog({
                   type="date"
                   value={form.endDate}
                   onChange={(e) => set("endDate", e.target.value)}
-                  className="h-10 rounded-xl text-sm"
+                    className="h-10 rounded-xl text-[13px]"
                 />
               </div>
             </div>
 
-            <p className="rounded-lg bg-brand-50 p-3 text-[11px] leading-relaxed text-brand">
+            <p className="rounded-lg bg-brand-50 p-3 text-[13.5px] leading-relaxed text-brand">
               À la validation : compte stagiaire (mot de passe temporaire), stage actif et convention bipartite pré-signée par
               l&apos;entreprise sont créés, et l&apos;e-mail de bienvenue est envoyé automatiquement.
             </p>
@@ -492,16 +492,16 @@ function AmendmentCircuit({ amendment }: { amendment: AmendmentRow }) {
           <Badge
             variant="outline"
             className={cn(
-              "gap-1 text-[10px] font-bold",
+              "gap-1 text-[12px] font-bold",
               step.done
                 ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800"
-                : "border-slate-300 bg-slate-100 text-slate-500",
+                : "border-slate-300 bg-slate-100 text-slate-700",
             )}
           >
             {step.done ? <IconCircleCheck size={11} /> : <IconCircleX size={11} />}
             {step.label}
           </Badge>
-          {i < steps.length - 1 ? <span className="text-[10px] text-slate-300" aria-hidden>→</span> : null}
+          {i < steps.length - 1 ? <span className="text-[12px] text-slate-300" aria-hidden>→</span> : null}
         </span>
       ))}
     </div>
@@ -616,7 +616,7 @@ function AmendmentDialog({
                   )}
                 </SelectContent>
               </Select>
-              <p className="text-[11px] text-body">Actuellement : {intern.tutorName}</p>
+              <p className="text-[13.5px] text-body">Actuellement : {intern.tutorName}</p>
             </div>
           ) : null}
 
@@ -632,9 +632,9 @@ function AmendmentDialog({
                   ? "Nouvelles missions, justification du changement…"
                   : "Motif de l'avenant, accord des parties, modalités…"
               }
-              className="text-sm"
+              className="text-[13px]"
             />
-            <p className="text-[11px] text-body">10 caractères minimum. Ces détails seront transmis au département.</p>
+            <p className="text-[13.5px] text-body">10 caractères minimum. Ces détails seront transmis au département.</p>
           </div>
         </div>
 
@@ -682,23 +682,23 @@ function AmendmentsSection({ intern, tutors }: { intern: InternCard; tutors: Ent
       </div>
 
       {intern.amendments.length === 0 ? (
-        <p className="mt-2 text-[11px] text-body">Aucun avenant — prolongation, changement de tuteur ou mise à jour des missions.</p>
+        <p className="mt-2 text-[13.5px] text-body">Aucun avenant — prolongation, changement de tuteur ou mise à jour des missions.</p>
       ) : (
         <ul className="mt-2.5 max-h-56 space-y-2.5 overflow-y-auto pr-1">
           {intern.amendments.map((amendment) => (
             <li key={amendment.id} className="rounded-lg border border-slate-200/80 bg-white p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                   {AMENDMENT_TYPE_LABELS[amendment.type] ?? amendment.type}
                 </Badge>
-                <span className="text-[10px] text-slate-400">Proposé le {formatDateFr(amendment.createdAt)}</span>
+                <span className="text-[12px] text-slate-400">Proposé le {formatDateFr(amendment.createdAt)}</span>
               </div>
               <p className="mt-1.5 text-xs leading-snug text-body">{amendment.details}</p>
               {amendment.newEndDate ? (
-                <p className="mt-1 text-[11px] font-semibold text-ink">Nouvelle fin : {formatDateFr(amendment.newEndDate)}</p>
+                <p className="mt-1 text-[13.5px] font-semibold text-ink">Nouvelle fin : {formatDateFr(amendment.newEndDate)}</p>
               ) : null}
               {amendment.newTutorName ? (
-                <p className="mt-1 text-[11px] font-semibold text-ink">Nouveau tuteur : {amendment.newTutorName}</p>
+                <p className="mt-1 text-[13.5px] font-semibold text-ink">Nouveau tuteur : {amendment.newTutorName}</p>
               ) : null}
               <div className="mt-2">
                 <AmendmentCircuit amendment={amendment} />
@@ -788,9 +788,9 @@ function IncidentDialog({
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
               placeholder="Absences répétées, comportement inapproprié, non-respect du règlement…"
-              className="text-sm"
+              className="text-[13px]"
             />
-            <p className="text-[11px] text-body">10 caractères minimum. Le signalement est nominatif et horodaté.</p>
+            <p className="text-[13.5px] text-body">10 caractères minimum. Le signalement est nominatif et horodaté.</p>
           </div>
         </div>
 
@@ -802,7 +802,7 @@ function IncidentDialog({
             type="button"
             onClick={submit}
             disabled={isPending || description.trim().length < 10}
-            className="gap-2 rounded-xl bg-gold text-brand hover:bg-gold-dark hover:text-white"
+            className="gap-2 rounded-xl bg-gold text-white hover:bg-gold-dark hover:text-white"
           >
             {isPending ? <IconLoader2 size={15} className="animate-spin" /> : <IconAlertTriangle size={15} />}
             Envoyer le signalement
@@ -839,7 +839,7 @@ function IncidentsSection({ intern }: { intern: InternCard }) {
       </div>
 
       {intern.incidents.length === 0 ? (
-        <p className="mt-2 text-[11px] text-body">Aucun incident signalé à l&apos;établissement pour ce stage.</p>
+        <p className="mt-2 text-[13.5px] text-body">Aucun incident signalé à l&apos;établissement pour ce stage.</p>
       ) : (
         <ul className="mt-2.5 max-h-56 space-y-2.5 overflow-y-auto pr-1">
           {intern.incidents.map((incident) => (
@@ -849,7 +849,7 @@ function IncidentsSection({ intern }: { intern: InternCard }) {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "text-[10px] font-bold",
+                      "text-[12px] font-bold",
                       incident.severity === "HIGH"
                         ? "border-red-300 bg-red-50 text-red-700"
                         : "border-gold/40 bg-gold-50 text-gold-dark",
@@ -858,22 +858,22 @@ function IncidentsSection({ intern }: { intern: InternCard }) {
                     {INCIDENT_SEVERITY_LABELS[incident.severity] ?? incident.severity}
                   </Badge>
                   {incident.resolved ? (
-                    <Badge variant="outline" className="gap-1 border-emerald-700/30 bg-emerald-700/10 text-[10px] font-bold text-emerald-800">
+                    <Badge variant="outline" className="gap-1 border-emerald-700/30 bg-emerald-700/10 text-[12px] font-bold text-emerald-800">
                       <IconCircleCheck size={11} />
                       Résolu
                     </Badge>
                   ) : (
-                    <Badge variant="outline" className="border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-600">
+                      <Badge variant="outline" className="border-slate-300 bg-slate-100 text-[12px] font-bold text-slate-800">
                       Médiation en cours
                     </Badge>
                   )}
                 </div>
-                <span className="text-[10px] text-slate-400">{formatDateTimeFr(incident.createdAt)}</span>
+                <span className="text-[12px] text-slate-400">{formatDateTimeFr(incident.createdAt)}</span>
               </div>
               <p className="mt-1.5 text-xs leading-snug text-body">{incident.description}</p>
-              <p className="mt-1 text-[10px] text-slate-400">Signalé par {incident.reportedByName}</p>
+              <p className="mt-1 text-[12px] text-slate-400">Signalé par {incident.reportedByName}</p>
               {incident.universityResolution ? (
-                <p className="mt-1.5 rounded-lg border border-brand/20 bg-brand-50 p-2 text-[11px] leading-snug text-ink">
+                <p className="mt-1.5 rounded-lg border border-brand/20 bg-brand-50 p-2 text-[13.5px] leading-snug text-ink">
                   <span className="font-bold text-brand">Médiation de l&apos;établissement : </span>
                   {incident.universityResolution}
                 </p>
@@ -949,7 +949,7 @@ function CoordinationAcademiqueSection({ intern }: { intern: InternCard }) {
           <Label htmlFor={`conf-${intern.id}`} className="text-xs font-semibold leading-snug">
             Projet confidentiel / soutenance à huis clos
           </Label>
-          <p className="text-[11px] leading-snug text-body">
+          <p className="text-[13.5px] leading-snug text-body">
             Clause partagée avec l&apos;université : jury restreint et documents non diffusés.
           </p>
         </div>
@@ -970,10 +970,10 @@ function CoordinationAcademiqueSection({ intern }: { intern: InternCard }) {
             <Badge
               variant="outline"
               className={cn(
-                "text-[10px] font-bold",
+                "text-[12px] font-bold",
                 intern.scopingApprovedByTutor
                   ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800"
-                  : "border-slate-300 bg-slate-100 text-slate-500",
+                  : "border-slate-300 bg-slate-100 text-slate-700",
               )}
             >
               Entreprise {intern.scopingApprovedByTutor ? "✓" : "—"}
@@ -981,17 +981,17 @@ function CoordinationAcademiqueSection({ intern }: { intern: InternCard }) {
             <Badge
               variant="outline"
               className={cn(
-                "text-[10px] font-bold",
+                "text-[12px] font-bold",
                 intern.scopingApprovedBySupervisor
                   ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800"
-                  : "border-slate-300 bg-slate-100 text-slate-500",
+                  : "border-slate-300 bg-slate-100 text-slate-700",
               )}
             >
               Maître de Mémoire {intern.scopingApprovedBySupervisor ? "✓" : "—"}
             </Badge>
           </div>
         </div>
-        <p className="mt-1 text-[11px] leading-snug text-body">
+        <p className="mt-1 text-[13.5px] leading-snug text-body">
           {intern.scopingApprovedByTutor && intern.scopingApprovedBySupervisor
             ? "Double validation complète (Entreprise + Maître de Mémoire) — le cahier des charges est acté."
             : intern.scopingApprovedByTutor
@@ -1026,7 +1026,7 @@ function CoordinationAcademiqueSection({ intern }: { intern: InternCard }) {
           onChange={(e) => setNote(e.target.value)}
           rows={3}
           placeholder="Avancement des missions, points forts, axes d'amélioration…"
-          className="mt-1.5 text-sm"
+          className="mt-1.5 text-[13px]"
         />
         <Button
           size="sm"
@@ -1043,12 +1043,12 @@ function CoordinationAcademiqueSection({ intern }: { intern: InternCard }) {
       {/* (d) Invitation au jury */}
       {intern.tutorInvitedToJury ? (
         <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gold/40 bg-gold-50 p-3">
-          <Badge variant="outline" className="gap-1 border-gold bg-gold text-[10px] font-bold text-white">
+          <Badge variant="outline" className="gap-1 border-gold bg-gold text-[12px] font-bold text-white">
             <IconGavel size={11} />
             Invité au jury{intern.defenseDate ? ` — ${formatDateFr(intern.defenseDate)}` : ""}
           </Badge>
           {intern.defenseRoom ? (
-            <span className="text-[11px] font-semibold text-gold-dark">Salle : {intern.defenseRoom}</span>
+            <span className="text-[13.5px] font-semibold text-gold-dark">Salle : {intern.defenseRoom}</span>
           ) : null}
         </div>
       ) : null}
@@ -1082,11 +1082,11 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink">Mes stagiaires</h1>
-          <p className="mt-1 text-sm text-body">
+          <p className="mt-1 text-[13px] text-body">
             {actifs} stagiaire(s) en poste · {termines} au vivier de talents
           </p>
         </div>
@@ -1127,7 +1127,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {filtered.length === 0 ? (
           <Card className="col-span-full border-dashed border-slate-300 bg-white">
-            <CardContent className="py-12 text-center text-sm text-body">
+            <CardContent className="py-12 text-center text-[13px] text-body">
               Aucun stagiaire dans cette catégorie pour le moment.
             </CardContent>
           </Card>
@@ -1147,7 +1147,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
                 <CardContent className="p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className={cn("flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold text-white", colorFor(intern.name))}>
+                      <span className={cn("flex h-11 w-11 items-center justify-center rounded-full text-[13px] font-bold text-white", colorFor(intern.name))}>
                         {initialsOf(intern.name)}
                       </span>
                       <div>
@@ -1156,17 +1156,17 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
                       </div>
                     </div>
                     {intern.status === "ACTIF" ? (
-                      <Badge variant="outline" className="shrink-0 border-emerald-700/30 bg-emerald-700/10 text-[10px] font-bold text-emerald-800">
+                      <Badge variant="outline" className="shrink-0 border-emerald-700/30 bg-emerald-700/10 text-[12px] font-bold text-emerald-800">
                         En poste
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="shrink-0 border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-600">
+                        <Badge variant="outline" className="shrink-0 border-slate-300 bg-slate-100 text-[12px] font-bold text-slate-800">
                         Terminé
                       </Badge>
                     )}
                   </div>
 
-                  <p className="mt-3 flex items-start gap-1.5 text-sm font-medium text-ink">
+                  <p className="mt-3 flex items-start gap-1.5 text-[13px] font-medium text-ink">
                     <IconBook size={15} className="mt-0.5 shrink-0 text-brand" />
                     {intern.position}
                   </p>
@@ -1180,47 +1180,47 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
                     </div>
                     <Progress value={progressPct} className="mt-1.5 h-2 bg-brand-50" />
                     {intern.status === "ACTIF" ? (
-                      <p className={cn("mt-1.5 text-[11px]", daysLeft <= 14 ? "font-semibold text-gold-dark" : "text-body")}>
+                      <p className={cn("mt-1.5 text-[13.5px]", daysLeft <= 14 ? "font-semibold text-gold-dark" : "text-body")}>
                         {daysLeft > 0
                           ? `Fin du stage dans ${daysLeft} jour(s) — ${formatDateFr(intern.endDate)}`
                           : "Stage à clôturer"}
                       </p>
                     ) : (
-                      <p className="mt-1.5 text-[11px] text-body">
+                      <p className="mt-1.5 text-[13.5px] text-body">
                         Stage terminé le {formatDateFr(intern.endDate)}
                       </p>
                     )}
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                    <Badge variant="outline" className="border-brand/20 bg-brand-50 text-[10px] font-medium text-brand">
+                    <Badge variant="outline" className="border-brand/20 bg-brand-50 text-[12px] font-medium text-brand">
                       <IconUserCircle size={11} className="mr-1" />
                       Tuteur : {intern.tutorName}
                     </Badge>
                     {intern.isDirectHire ? (
-                      <Badge variant="outline" className="gap-1 border-gold bg-gold/15 text-[10px] font-bold text-gold-dark">
+                      <Badge variant="outline" className="gap-1 border-gold bg-gold/15 text-[12px] font-bold text-gold-dark">
                         <IconBuilding size={10} />
                         Stage professionnel
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="border-slate-200 bg-slate-50 text-[10px] font-medium text-slate-500">
+                        <Badge variant="outline" className="border-slate-200 bg-slate-50 text-[12px] font-medium text-slate-700">
                         {intern.academicYear}
                       </Badge>
                     )}
                     {intern.isConfidentialThesis ? (
-                      <Badge variant="outline" className="gap-1 border-slate-400 bg-slate-800 text-[10px] font-bold text-white">
+                      <Badge variant="outline" className="gap-1 border-slate-400 bg-slate-800 text-[12px] font-bold text-white">
                         <IconLock size={10} />
                         Huis clos
                       </Badge>
                     ) : null}
                     {intern.tutorInvitedToJury ? (
-                      <Badge variant="outline" className="gap-1 border-gold bg-gold text-[10px] font-bold text-white">
+                      <Badge variant="outline" className="gap-1 border-gold bg-gold text-[12px] font-bold text-white">
                         <IconGavel size={10} />
                         Invité au jury
                       </Badge>
                     ) : null}
                     {intern.vivierTag ? (
-                      <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                      <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                         <IconSparkles size={11} className="mr-1" />
                         Vivier de talents
                       </Badge>
@@ -1228,7 +1228,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
                   </div>
 
                   <div className="mt-4 flex items-center justify-between gap-2">
-                    <p className="text-[11px] text-body">
+                    <p className="text-[13.5px] text-body">
                       Onboarding : {doneCount}/{intern.onboarding.length}
                     </p>
                     <Button
@@ -1253,7 +1253,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
           <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2.5 text-ink">
-                <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white", colorFor(selected.name))}>
+                <span className={cn("flex h-10 w-10 items-center justify-center rounded-full text-[13px] font-bold text-white", colorFor(selected.name))}>
                   {initialsOf(selected.name)}
                 </span>
                 <span>
@@ -1267,71 +1267,71 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
             </DialogHeader>
 
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-2.5 text-sm">
+              <div className="grid grid-cols-2 gap-2.5 text-[13px]">
                 <div className="rounded-xl border border-slate-200/80 p-3">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                     <IconCalendarStats size={12} className="text-brand" />
                     Début du stage
                   </p>
                   <p className="mt-1 font-semibold text-ink">{formatDateFr(selected.startDate)}</p>
                 </div>
                 <div className="rounded-xl border border-slate-200/80 p-3">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                     <IconFlag size={12} className="text-brand" />
                     Fin prévue
                   </p>
                   <p className="mt-1 font-semibold text-ink">{formatDateFr(selected.endDate)}</p>
                 </div>
                 <div className="rounded-xl border border-slate-200/80 p-3">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                     <IconUserCircle size={12} className="text-brand" />
                     Tuteur
                   </p>
                   <p className="mt-1 font-semibold text-ink">{selected.tutorName}</p>
                 </div>
                 <div className="rounded-xl border border-slate-200/80 p-3">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                     <IconSchool size={12} className="text-brand" />
                     École / Département
                   </p>
                   <p className="mt-1 font-semibold text-ink">{selected.university}</p>
-                  {selected.department ? <p className="text-[11px] text-body">{selected.department}</p> : null}
+                  {selected.department ? <p className="text-[13.5px] text-body">{selected.department}</p> : null}
                 </div>
               </div>
 
               {/* Encadrement académique (masqué pour un stage hors université) */}
               {selected.isDirectHire ? (
                 <div className="rounded-xl border border-gold/25 bg-gold/5 p-3">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+                  <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
                     <IconBuilding size={12} />
                     Stage professionnel — hors cursus universitaire
                   </p>
-                  <p className="mt-1 text-sm text-body">
+                  <p className="mt-1 text-[13px] text-body">
                     Convention bipartite (Entreprise ↔ Stagiaire) : aucune validation académique (Chef de Département,
                     Maître de Mémoire ou soutenance) n&apos;est requise pour ce stage.
                   </p>
                 </div>
               ) : (
               <div className="rounded-xl border border-gold/25 bg-gold/5 p-3">
-                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+                <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
                   <IconBooks size={12} />
                   Encadrement académique
                 </p>
                 {selected.thesisSupervisor ? (
-                  <p className="mt-1 text-sm font-semibold text-ink">
+                      <p className="mt-1 text-[13px] font-semibold text-ink">
                     {selected.thesisSupervisor.title?.split("—")[0]?.trim() || "Maître de Mémoire"}{" "}
                     {selected.thesisSupervisor.fullName}
-                    <span className="block text-[11px] font-normal text-body">{selected.thesisSupervisor.email}</span>
+                    <span className="block text-[13.5px] font-normal text-body">{selected.thesisSupervisor.email}</span>
                   </p>
                 ) : (
-                  <p className="mt-1 text-sm text-body">Maître de Mémoire non encore affecté par l&apos;université.</p>
+                        <p className="mt-1 text-[13px] text-body">Maître de Mémoire non encore affecté par l&apos;université.</p>
                 )}
                 {selected.thesisTitle ? (
-                  <p className="mt-1.5 text-[11px] leading-snug text-body">
+                  <p className="mt-1.5 text-[13.5px] leading-snug text-body">
                     Mémoire : <span className="font-semibold text-ink">{selected.thesisTitle}</span>
                   </p>
                 ) : null}
-                <Badge variant="outline" className="mt-1.5 text-[9px] font-bold border-brand/25 bg-brand-50 text-brand">
+                    <Badge variant="outline" className="mt-1.5 text-[11px] font-bold border-brand/25 bg-brand-50 text-brand">
                   {THESIS_STATUS_LABELS[selected.thesisStatus] ?? selected.thesisStatus}
                 </Badge>
               </div>
@@ -1349,7 +1349,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
               <div className="rounded-xl border border-slate-200/80 p-3.5">
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Checklist d&apos;onboarding</p>
-                  <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                  <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                     {selected.onboarding.filter((i) => i.done).length}/{selected.onboarding.length}
                   </Badge>
                 </div>
@@ -1359,7 +1359,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
                       <button
                         type="button"
                         onClick={() => toggleItem(selected, i, !item.done)}
-                        className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-sm transition-colors hover:bg-slate-50"
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[13px] transition-colors hover:bg-slate-50"
                       >
                         {item.done ? (
                           <IconCircleCheck size={17} className="shrink-0 text-emerald-700" />

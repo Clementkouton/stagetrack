@@ -99,7 +99,7 @@ function KpiCard({
   const tones = {
     brand: "bg-brand-50 text-brand",
     gold: "bg-gold-50 text-gold-dark",
-    slate: "bg-slate-100 text-slate-600",
+    slate: "bg-slate-100 text-slate-800",
   } as const;
   return (
     <Card className="border-slate-200/80 shadow-sm">
@@ -108,7 +108,7 @@ function KpiCard({
           <Icon size={20} />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
+          <p className="truncate text-xs font-medium uppercase tracking-wide text-slate-700">{label}</p>
           <p className="mt-0.5 text-2xl font-bold leading-tight text-ink">{value}</p>
           <p className="mt-0.5 truncate text-xs text-body">{sub}</p>
         </div>
@@ -124,11 +124,11 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const progression = kpis.hasIntern && kpis.totalWeeks > 0 ? Math.round((kpis.currentWeek / kpis.totalWeeks) * 100) : 0;
 
   return (
-    <div className="mx-auto max-w-screen-2xl space-y-6">
+    <div className="mx-auto max-w-[1600px] space-y-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Tableau de bord</h1>
-          <p className="text-sm text-body">Vue d&apos;ensemble de votre recherche et de votre stage.</p>
+          <p className="text-[13px] text-body">Vue d&apos;ensemble de votre recherche et de votre stage.</p>
         </div>
         <Button asChild className="h-9 gap-1.5 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark">
           <Link href="/etudiant/offres">
@@ -164,7 +164,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               <IconTarget size={20} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium uppercase tracking-wide text-slate-500">
+              <p className="truncate text-xs font-medium uppercase tracking-wide text-slate-700">
                 Avancement du stage actif
               </p>
               <p className="mt-0.5 text-2xl font-bold leading-tight text-ink">
@@ -198,10 +198,10 @@ export function DashboardClient({ data }: { data: DashboardData }) {
           <CardContent className="p-4 sm:p-6">
             <div className="mb-4 flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-sm font-bold text-ink sm:text-base">Évolution de vos candidatures</h2>
+                <h2 className="text-[13px] font-bold text-ink sm:text-base">Évolution de vos candidatures</h2>
                 <p className="text-xs text-body">Envois et réponses sur les 8 dernières semaines</p>
               </div>
-              <Badge variant="outline" className="shrink-0 border-brand/20 bg-brand-50 text-[11px] text-brand">
+              <Badge variant="outline" className="shrink-0 border-brand/20 bg-brand-50 text-[13.5px] text-brand">
                 Temps réel
               </Badge>
             </div>
@@ -244,11 +244,11 @@ export function DashboardClient({ data }: { data: DashboardData }) {
         {/* ------------------------ Alertes & rappels ------------------------ */}
         <Card className="border-slate-200/80 shadow-sm lg:col-span-2">
           <CardContent className="p-4 sm:p-6">
-            <h2 className="text-sm font-bold text-ink sm:text-base">Alertes &amp; rappels</h2>
+            <h2 className="text-[13px] font-bold text-ink sm:text-base">Alertes &amp; rappels</h2>
             <p className="text-xs text-body">Actions requises pour rester dans les temps</p>
             <div className="mt-4 space-y-2.5">
               {alerts.length === 0 ? (
-                <p className="rounded-xl border border-brand/15 bg-brand-50 p-3 text-sm text-brand">
+                <p className="rounded-xl border border-brand/15 bg-brand-50 p-3 text-[13px] text-brand">
                   Tout est à jour — continuez à explorer les offres !
                 </p>
               ) : (
@@ -268,7 +268,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                       className={cn("mt-0.5 shrink-0", alert.severity === "urgent" ? "text-red-500" : "text-gold-dark")}
                     />
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-ink">{alert.label}</span>
+                      <span className="block text-[13px] font-semibold text-ink">{alert.label}</span>
                       <span className="block text-xs leading-snug text-body">{alert.description}</span>
                     </span>
                   </Link>
@@ -284,14 +284,14 @@ export function DashboardClient({ data }: { data: DashboardData }) {
         <Card className="border-slate-200/80 shadow-sm lg:col-span-2">
           <CardContent className="p-4 sm:p-6">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-ink sm:text-base">Offres récentes pour vous</h2>
+              <h2 className="text-[13px] font-bold text-ink sm:text-base">Offres récentes pour vous</h2>
               <Link href="/etudiant/offres" className="flex items-center gap-1 text-xs font-semibold text-brand hover:underline">
                 Tout voir <IconExternalLink size={13} />
               </Link>
             </div>
             <div className="space-y-2.5">
               {recentOffers.length === 0 ? (
-                <p className="text-sm text-body">Aucune offre publiée pour le moment.</p>
+                <p className="text-[13px] text-body">Aucune offre publiée pour le moment.</p>
               ) : (
                 recentOffers.map((offer) => (
                   <div
@@ -299,7 +299,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                     className="flex flex-col gap-2 rounded-xl border border-slate-200/80 p-3 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink">{offer.title}</p>
+                      <p className="truncate text-[13px] font-semibold text-ink">{offer.title}</p>
                       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-body">
                         <span className="flex items-center gap-1">
                           <IconBriefcase size={13} /> {offer.company}
@@ -335,7 +335,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <IconSparkles size={20} className="text-gold" />
               </span>
               <h2 className="mt-3 text-base font-bold text-white">Studio Carrière IA</h2>
-              <p className="mt-1 text-sm leading-relaxed text-white/75">
+              <p className="mt-1 text-[13px] leading-relaxed text-white/75">
                 Optimisez votre CV, générez votre lettre de motivation et simulez votre entretien avec le Coach Groq.
               </p>
             </div>

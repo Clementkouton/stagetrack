@@ -32,7 +32,7 @@ function WindowChrome({ url, children }: { url: string; children: React.ReactNod
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
         </div>
         <div className="flex flex-1 items-center justify-center">
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[10px] font-medium text-slate-400 ring-1 ring-slate-200/70">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[12px] font-medium text-slate-400 ring-1 ring-slate-200/70">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             {url}
           </span>
@@ -128,17 +128,17 @@ function StudentKanbanMockup() {
     <WindowChrome url="app.stagetrack.bj/etudiant/candidatures">
       <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
         <div>
-          <p className="text-[13px] font-bold text-ink sm:text-sm">Mes candidatures</p>
-          <p className="text-[10px] text-slate-400 sm:text-[11px]">6 offres suivies en temps réel</p>
+          <p className="text-[13px] font-bold text-ink sm:text-[13px]">Mes candidatures</p>
+          <p className="text-[12px] text-slate-400 sm:text-[13.5px]">6 offres suivies en temps réel</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-lg border border-slate-200/80 px-2.5 py-1.5 text-[10px] font-medium text-slate-500 sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-lg border border-slate-200/80 px-2.5 py-1.5 text-[12px] font-medium text-slate-700 sm:inline-flex">
             <IconSearch size={11} /> Rechercher
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 px-2.5 py-1.5 text-[10px] font-medium text-slate-500">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 px-2.5 py-1.5 text-[12px] font-medium text-slate-700">
             <IconFilter size={11} /> Filtres
           </span>
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[9px] font-bold text-white">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">
             NA
           </span>
         </div>
@@ -148,13 +148,13 @@ function StudentKanbanMockup() {
         {kanbanColumns.map((col) => (
           <div key={col.name} className="space-y-2 rounded-xl bg-slate-50 p-2.5">
             <div className="flex items-center justify-between">
-              <p className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-600 sm:text-[11px]">
+              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-800 sm:text-[13.5px]">
                 <span className={cn("h-1.5 w-1.5 rounded-full", col.dot)} />
                 {col.name}
               </p>
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[9px] font-bold",
+                  "rounded-full px-1.5 py-0.5 text-[11px] font-bold",
                   col.badge
                 )}
               >
@@ -179,14 +179,14 @@ function StudentKanbanMockup() {
                     {card.initials}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[10px] font-bold text-ink sm:text-[11px]">
+                    <p className="truncate text-[12px] font-bold text-ink sm:text-[13.5px]">
                       {card.title}
                     </p>
-                    <p className="truncate text-[9px] text-slate-400">{card.company}</p>
+                    <p className="truncate text-[11px] text-slate-400">{card.company}</p>
                   </div>
                 </div>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[8.5px] font-medium text-slate-500">
+                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[8.5px] font-medium text-slate-700">
                     {card.chip}
                   </span>
                   <span className="text-[8.5px] text-slate-400">{card.meta}</span>
@@ -199,7 +199,7 @@ function StudentKanbanMockup() {
 
       <div className="flex items-center gap-2 border-t border-slate-100 bg-brand-50/60 px-2 py-1 sm:px-5">
         <IconSparkles size={13} className="shrink-0 text-gold" />
-        <p className="text-[10px] font-medium text-brand sm:text-[11px]">
+        <p className="text-[12px] font-medium text-brand sm:text-[13.5px]">
           IA — Lettre de motivation adaptée à l&apos;offre KKiaPay, prête à relire.
         </p>
       </div>
@@ -247,10 +247,10 @@ function CompanyDashboardMockup() {
     <WindowChrome url="app.stagetrack.bj/entreprise/stagiaires">
       <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
         <div>
-          <p className="text-[13px] font-bold text-ink sm:text-sm">Suivi des stagiaires</p>
-          <p className="text-[10px] text-slate-400 sm:text-[11px]">KKiaPay — Espace tuteur</p>
+          <p className="text-[13px] font-bold text-ink sm:text-[13px]">Suivi des stagiaires</p>
+          <p className="text-[12px] text-slate-400 sm:text-[13.5px]">KKiaPay — Espace tuteur</p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-2.5 py-1.5 text-[10px] font-semibold text-white shadow-sm">
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-2.5 py-1.5 text-[12px] font-semibold text-white shadow-sm">
           <IconCirclePlus size={12} /> Nouveau stagiaire
         </span>
       </div>
@@ -262,12 +262,12 @@ function CompanyDashboardMockup() {
               <span className={cn("flex h-5 w-5 items-center justify-center rounded-md", stat.tone)}>
                 <stat.icon size={11} />
               </span>
-              <p className="hidden truncate text-[9px] font-medium text-slate-400 sm:block">
+              <p className="hidden truncate text-[11px] font-medium text-slate-400 sm:block">
                 {stat.label}
               </p>
             </div>
             <p className="mt-1.5 text-base font-bold text-ink sm:text-lg">{stat.value}</p>
-            <p className="truncate text-[9px] text-slate-400">{stat.trend}</p>
+            <p className="truncate text-[11px] text-slate-400">{stat.trend}</p>
           </div>
         ))}
       </div>
@@ -279,12 +279,12 @@ function CompanyDashboardMockup() {
             className="flex flex-col gap-2 rounded-xl border border-slate-200/70 bg-white p-2.5 shadow-sm sm:flex-row sm:items-center"
           >
             <div className="flex flex-1 items-center gap-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[9px] font-bold text-brand">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[11px] font-bold text-brand">
                 {intern.name.split(" ").map((p) => p[0]).join("")}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[11px] font-bold text-ink">{intern.name}</p>
-                <p className="truncate text-[9px] text-slate-400">{intern.role}</p>
+                <p className="truncate text-[13.5px] font-bold text-ink">{intern.name}</p>
+                <p className="truncate text-[11px] text-slate-400">{intern.role}</p>
               </div>
             </div>
             <div className="w-full sm:w-40">
@@ -301,7 +301,7 @@ function CompanyDashboardMockup() {
             </div>
             <span
               className={cn(
-                "inline-flex shrink-0 items-center justify-center rounded-full px-2 py-1 text-[9px] font-bold",
+                "inline-flex shrink-0 items-center justify-center rounded-full px-2 py-1 text-[11px] font-bold",
                 intern.statusTone
               )}
             >
@@ -313,7 +313,7 @@ function CompanyDashboardMockup() {
 
       <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50/80 px-2 py-1 sm:px-5">
         <IconFileText size={13} className="shrink-0 text-brand" />
-        <p className="text-[10px] font-medium text-slate-500 sm:text-[11px]">
+        <p className="text-[12px] font-medium text-slate-700 sm:text-[13.5px]">
           Bilan d&apos;évaluation de <span className="font-bold text-brand">Yacine K.</span> prêt à être signé.
         </p>
       </div>
@@ -352,7 +352,7 @@ export function HeroMockup() {
                 aria-pressed={active}
                 className={cn(
                   "relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-200 sm:px-5 sm:text-[13px]",
-                  active ? "text-white" : "text-slate-500 hover:text-brand"
+                  active ? "text-white" : "text-slate-700 hover:text-brand"
                 )}
               >
                 {active && (
@@ -383,7 +383,7 @@ export function HeroMockup() {
             <IconCheck size={14} />
           </span>
           <div>
-            <p className="text-[11px] font-bold text-ink">Conventions signées</p>
+            <p className="text-[13.5px] font-bold text-ink">Conventions signées</p>
             <p className="text-[9.5px] text-slate-400">électroniquement, en 1 clic</p>
           </div>
         </motion.div>
@@ -397,7 +397,7 @@ export function HeroMockup() {
             <IconUsers size={14} />
           </span>
           <div>
-            <p className="text-[11px] font-bold text-ink">+15 000 étudiants</p>
+            <p className="text-[13.5px] font-bold text-ink">+15 000 étudiants</p>
             <p className="text-[9.5px] text-slate-400">accompagnés chaque année</p>
           </div>
         </motion.div>

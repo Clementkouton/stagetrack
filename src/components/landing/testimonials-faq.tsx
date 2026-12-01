@@ -21,7 +21,7 @@ import { Reveal, SectionBadge, SectionHeading } from "./shared";
 export function Testimonials() {
   return (
     <section id="temoignages" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={<SectionBadge icon={<IconQuote size={14} />}>Ils utilisent StageTrack</SectionBadge>}
           title={
@@ -63,8 +63,8 @@ export function Testimonials() {
                     {testimonial.initials}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink">{testimonial.name}</p>
-                    <p className="mt-0.5 text-xs leading-snug text-slate-500">{testimonial.role}</p>
+                    <p className="truncate text-[13px] font-bold text-ink">{testimonial.name}</p>
+                    <p className="mt-0.5 text-xs leading-snug text-slate-700">{testimonial.role}</p>
                   </div>
                 </figcaption>
               </figure>
@@ -81,7 +81,7 @@ export function Testimonials() {
 export function Faq() {
   return (
     <section id="faq" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto grid w-full max-w-screen-2xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+      <div className="mx-auto grid w-full max-w-[1600px] gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
         {/* Colonne gauche */}
         <Reveal className="flex flex-col gap-5">
           <div>
@@ -100,12 +100,12 @@ export function Faq() {
             <p className="text-[15px] font-bold text-ink">
               Une autre question ?
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-body">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-body">
               Notre équipe répond en général sous 24 h, du lundi au vendredi.
             </p>
             <a
               href="mailto:stagetrack.insti@gmail.com"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
             >
               <IconCircleCheck size={16} />
               Contacter le support

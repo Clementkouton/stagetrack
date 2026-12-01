@@ -73,10 +73,10 @@ function CredentialsBox({ credentials, onClose }: { credentials: HeadCredentials
   };
   return (
     <div className="mt-4 rounded-xl border border-gold/40 bg-gold-50 p-4">
-      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gold-dark">
+      <p className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-wide text-gold-dark">
         <IconKey size={14} /> Identifiants d&apos;accès générés
       </p>
-      <div className="mt-3 space-y-1.5 text-sm">
+      <div className="mt-3 space-y-1.5 text-[13px]">
         <p className="flex items-center gap-2 text-ink">
           <IconMail size={14} className="shrink-0 text-brand" />
           <span className="font-semibold">{credentials.email}</span>
@@ -86,7 +86,7 @@ function CredentialsBox({ credentials, onClose }: { credentials: HeadCredentials
           <span className="font-mono font-bold tracking-wide">{credentials.tempPassword}</span>
         </p>
       </div>
-      <p className="mt-2 text-[11px] leading-snug text-body">
+      <p className="mt-2 text-[13.5px] leading-snug text-body">
         Compte créé pour <strong>{credentials.fullName}</strong> — Chef du Département {credentials.departmentCode}.
         Transmettez ces identifiants via un canal sécurisé.
       </p>
@@ -124,7 +124,7 @@ function TagInput({ value, onChange, placeholder }: { value: string[]; onChange:
             }
           }}
           placeholder={placeholder}
-          className="h-10 flex-1 rounded-xl text-sm"
+          className="h-10 flex-1 rounded-xl text-[13px]"
         />
         <Button type="button" onClick={add} className="h-10 w-10 shrink-0 rounded-xl bg-brand p-0 text-white hover:bg-brand-dark" aria-label="Ajouter la spécialité">
           <IconCirclePlus size={16} />
@@ -221,7 +221,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Départements &amp; Chefs</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             {payload.departments.length} départements · {totals.heads}/{payload.departments.length} chefs nommés ·{" "}
             {totals.students} étudiants rattachés
           </p>
@@ -244,23 +244,23 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
           <Card key={d.id} className="border-slate-200/80 shadow-sm">
             <CardContent className="p-4">
               <div className="flex items-start justify-between gap-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-[13px] font-bold text-white">
                   {d.code.slice(0, 3)}
                 </span>
-                <Badge variant="outline" className="border-gold/30 bg-gold-50 text-[10px] text-gold-dark">
+                <Badge variant="outline" className="border-gold/30 bg-gold-50 text-[12px] text-gold-dark">
                   {d.placed}/{d.students} placés
                 </Badge>
               </div>
-              <p className="mt-3 text-sm font-bold leading-snug text-ink">{d.name}</p>
-              <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">Spécialités</p>
+              <p className="mt-3 text-[13px] font-bold leading-snug text-ink">{d.name}</p>
+              <p className="mt-2 text-[13.5px] font-semibold uppercase tracking-wide text-slate-400">Spécialités</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 {d.specialties.slice(0, 3).map((s) => (
-                  <Badge key={s} variant="outline" className="rounded-md border-slate-200 bg-slate-50 text-[10px] text-slate-600">
+                  <Badge key={s} variant="outline" className="rounded-md border-slate-200 bg-slate-50 text-[12px] text-slate-800">
                     {s}
                   </Badge>
                 ))}
                 {d.specialties.length > 3 ? (
-                  <Badge variant="outline" className="rounded-md border-slate-200 bg-slate-50 text-[10px] text-slate-600">
+                  <Badge variant="outline" className="rounded-md border-slate-200 bg-slate-50 text-[12px] text-slate-800">
                     +{d.specialties.length - 3}
                   </Badge>
                 ) : null}
@@ -271,7 +271,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                   <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                     <IconSchool size={13} className="text-brand" /> {d.headName}
                   </p>
-                  <p className="ml-5 truncate text-[11px] text-body">{d.headEmail}</p>
+                  <p className="ml-5 truncate text-[13.5px] text-body">{d.headEmail}</p>
                 </div>
               ) : (
                 <p className="text-xs italic text-body">Aucun chef nommé — créez-en un ou remplacez-le.</p>
@@ -288,17 +288,17 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
             <Table>
               <TableHeader className="sticky top-0 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="text-xs font-semibold text-slate-500">Département</TableHead>
-                  <TableHead className="text-xs font-semibold text-slate-500">Chef de Département</TableHead>
-                  <TableHead className="text-right text-xs font-semibold text-slate-500">Étudiants</TableHead>
-                  <TableHead className="text-right text-xs font-semibold text-slate-500">Actions</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Département</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Chef de Département</TableHead>
+                  <TableHead className="text-right text-xs font-semibold text-slate-700">Étudiants</TableHead>
+                  <TableHead className="text-right text-xs font-semibold text-slate-700">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {payload.departments.map((d) => (
                   <TableRow key={d.id}>
                     <TableCell>
-                      <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+                      <p className="flex items-center gap-2 text-[13px] font-semibold text-ink">
                         <IconBuildingBank size={15} className="shrink-0 text-brand" />
                         {d.name} <span className="text-xs font-normal text-body">({d.code})</span>
                       </p>
@@ -306,15 +306,15 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                     <TableCell>
                       {d.headName ? (
                         <div>
-                          <p className="text-sm text-ink">{d.headName}</p>
-                          <p className="text-[11px] text-body">{d.headEmail}</p>
+                          <p className="text-[13px] text-ink">{d.headName}</p>
+                          <p className="text-[13.5px] text-body">{d.headEmail}</p>
                         </div>
                       ) : (
                         <span className="text-xs italic text-body">—</span>
                       )}
                     </TableCell>
                     <TableCell className="text-right">
-                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink">
+                      <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink">
                         <IconUsersGroup size={14} className="text-slate-400" />
                         {d.students}
                       </span>
@@ -326,7 +326,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                           variant="outline"
                           disabled={!d.headMemberId}
                           onClick={() => void resetPassword(d.headMemberId ?? "", d.code)}
-                          className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-[11px] text-ink hover:bg-slate-50"
+                          className="h-8 gap-1 rounded-lg border-slate-200/80 px-2 text-[13.5px] text-ink hover:bg-slate-50"
                         >
                           <IconKey size={12} />
                           Réinitialiser
@@ -338,7 +338,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                             setReplaceTarget(d);
                             setReplaceForm({ headFullName: "", headEmail: "" });
                           }}
-                          className="h-8 gap-1 rounded-lg border-gold/40 px-2 text-[11px] text-gold-dark hover:bg-gold-50"
+                          className="h-8 gap-1 rounded-lg border-gold/40 px-2 text-[13.5px] text-gold-dark hover:bg-gold-50"
                         >
                           <IconUserOff size={12} />
                           Remplacer
@@ -391,7 +391,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     placeholder="Ex. Génie Électrique et Informatique"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                      className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
                 <div>
@@ -402,7 +402,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                     onChange={(e) => setForm((f) => ({ ...f, code: e.target.value.toUpperCase() }))}
                     placeholder="GEI"
                     maxLength={6}
-                    className="mt-1 h-10 rounded-xl text-sm font-mono uppercase"
+                      className="mt-1 h-10 rounded-xl text-[13px] font-mono uppercase"
                   />
                 </div>
               </div>
@@ -425,7 +425,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                     value={form.headFullName}
                     onChange={(e) => setForm((f) => ({ ...f, headFullName: e.target.value }))}
                     placeholder="Ex. Nadège Ahouansou"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                      className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
                 <div>
@@ -436,12 +436,12 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                     value={form.headEmail}
                     onChange={(e) => setForm((f) => ({ ...f, headEmail: e.target.value }))}
                     placeholder="chef.gei@insti-lokossa.bj"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                      className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <p className="text-[11px] text-slate-400">Un mot de passe temporaire sera généré automatiquement.</p>
+                <p className="text-[13.5px] text-slate-400">Un mot de passe temporaire sera généré automatiquement.</p>
                 <Button
                   onClick={() => void submitCreate()}
                   disabled={saving || form.name.trim().length < 4 || form.code.trim().length < 2 || form.headFullName.trim().length < 4 || form.headEmail.trim().length < 5}
@@ -485,7 +485,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                   value={replaceForm.headFullName}
                   onChange={(e) => setReplaceForm((f) => ({ ...f, headFullName: e.target.value }))}
                   placeholder="Ex. Firmin Adounkè"
-                  className="mt-1 h-10 rounded-xl text-sm"
+                    className="mt-1 h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div>
@@ -496,7 +496,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                   value={replaceForm.headEmail}
                   onChange={(e) => setReplaceForm((f) => ({ ...f, headEmail: e.target.value }))}
                   placeholder="nouveau.chef@insti-lokossa.bj"
-                  className="mt-1 h-10 rounded-xl text-sm"
+                    className="mt-1 h-10 rounded-xl text-[13px]"
                 />
               </div>
               <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">

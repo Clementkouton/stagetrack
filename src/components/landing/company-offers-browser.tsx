@@ -57,7 +57,7 @@ export function CompanyOffersBrowser({
         <h3 className="mt-4 text-base font-bold text-ink">
           Aucune offre publiée pour le moment
         </h3>
-        <p className="mt-1.5 text-sm text-body">
+        <p className="mt-1.5 text-[13px] text-body">
           Cette entreprise n&apos;a pas d&apos;offre de stage ouverte actuellement —
           revenez bientôt ou explorez les offres des autres entreprises partenaires.
         </p>
@@ -91,7 +91,7 @@ export function CompanyOffersBrowser({
                 {offer.title}
               </h3>
               {offer.exclusiveAcronym && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] font-semibold text-gold-dark">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[13.5px] font-semibold text-gold-dark">
                   <IconLock size={12} />
                   Exclusif {offer.exclusiveAcronym}
                 </span>
@@ -99,19 +99,19 @@ export function CompanyOffersBrowser({
             </div>
 
             <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]">
-              <div className="flex items-center gap-1.5 text-slate-500">
+              <div className="flex items-center gap-1.5 text-slate-700">
                 <IconMapPin size={14} className="shrink-0 text-brand/70" />
                 <dd className="truncate font-medium">{offer.city}</dd>
               </div>
-              <div className="flex items-center gap-1.5 text-slate-500">
+              <div className="flex items-center gap-1.5 text-slate-700">
                 <IconClock size={14} className="shrink-0 text-brand/70" />
                 <dd className="truncate font-medium">{offer.duration}</dd>
               </div>
-              <div className="flex items-center gap-1.5 text-slate-500">
+              <div className="flex items-center gap-1.5 text-slate-700">
                 <IconBriefcase size={14} className="shrink-0 text-brand/70" />
                 <dd className="truncate font-medium">{workModeLabel(offer.workMode)}</dd>
               </div>
-              <div className="flex items-center gap-1.5 text-slate-500">
+              <div className="flex items-center gap-1.5 text-slate-700">
                 <IconCash size={14} className="shrink-0 text-brand/70" />
                 <dd className="truncate font-medium">{offer.gratification || "À négocier"}</dd>
               </div>
@@ -120,7 +120,7 @@ export function CompanyOffersBrowser({
             {offer.skills.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {offer.skills.slice(0, 3).map((skill) => (
-                  <span key={skill} className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-500">
+                  <span key={skill} className="rounded-md bg-slate-100 px-2 py-1 text-[13.5px] font-medium text-slate-700">
                     {skill}
                   </span>
                 ))}
@@ -136,7 +136,7 @@ export function CompanyOffersBrowser({
                 <IconCheck size={15} stroke={2.4} />
                 Postuler à cette offre
               </a>
-              <span className="shrink-0 text-[11px] text-slate-400">{offer.postedLabel}</span>
+              <span className="shrink-0 text-[13.5px] text-slate-400">{offer.postedLabel}</span>
             </div>
           </motion.article>
         ))}
@@ -151,11 +151,11 @@ export function CompanyOffersBrowser({
                 <DialogTitle className="text-pretty text-lg font-bold leading-snug text-ink sm:text-xl">
                   {selected.title}
                 </DialogTitle>
-                <DialogDescription className="mt-1 text-[13px] font-medium text-slate-500">
+                <DialogDescription className="mt-1 text-[13px] font-medium text-slate-700">
                   {selected.company.name} · {selected.city} · {workModeLabel(selected.workMode)} ·{" "}
                   {contractTypeLabel(selected.contractType)}
                 </DialogDescription>
-                <DialogClose className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" />
+                <DialogClose className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-800" />
               </DialogHeader>
               <div className="space-y-5 p-6">
                 <p className="whitespace-pre-line text-pretty text-[14px] leading-relaxed text-body">
@@ -163,7 +163,7 @@ export function CompanyOffersBrowser({
                 </p>
                 {selected.missions.length > 0 && (
                   <section>
-                    <h4 className="text-sm font-bold text-ink">Missions principales</h4>
+                    <h4 className="text-[13px] font-bold text-ink">Missions principales</h4>
                     <ul className="mt-2 space-y-1.5">
                       {selected.missions.map((mission) => (
                         <li key={mission} className="flex items-start gap-2 text-[14px] leading-relaxed text-body">
@@ -176,7 +176,7 @@ export function CompanyOffersBrowser({
                 )}
                 {selected.skills.length > 0 && (
                   <section>
-                    <h4 className="text-sm font-bold text-ink">Profil recherché & compétences</h4>
+                    <h4 className="text-[13px] font-bold text-ink">Profil recherché & compétences</h4>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {selected.skills.map((skill) => (
                         <span key={skill} className={cn("rounded-md bg-brand/8 px-2.5 py-1 text-[12px] font-semibold text-brand")}>
@@ -190,7 +190,7 @@ export function CompanyOffersBrowser({
                   <p className="text-xs text-slate-400">{selected.postedLabel}</p>
                   <a
                     href={applyHref(selected.id, studentAuthed)}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
                   >
                     Postuler à cette offre
                     <IconArrowRight size={15} />

@@ -122,7 +122,7 @@ export default async function StudentProfilPage({
               </svg>
             </span>
             <div>
-              <p className="text-sm font-bold text-ink">Bienvenue sur StageTrack — rattachement académique requis</p>
+              <p className="text-[13px] font-bold text-ink">Bienvenue sur StageTrack — rattachement académique requis</p>
               <p className="mt-0.5 text-xs leading-relaxed text-body">
                 Choisissez votre établissement, votre département et votre spécialité ci-dessous pour accéder à votre
                 tableau de bord. Cette étape n&apos;est demandée qu&apos;à la première connexion.

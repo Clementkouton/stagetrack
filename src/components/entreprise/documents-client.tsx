@@ -58,7 +58,7 @@ function SignatureBadge({ label, signed }: { label: string; signed: boolean }) {
     <Badge
       variant="outline"
       className={cn(
-        "gap-1 text-[10px] font-bold",
+        "gap-1 text-[12px] font-bold",
         signed ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800" : "border-gold/40 bg-gold-50 text-gold-dark",
       )}
     >
@@ -110,10 +110,10 @@ export function DocumentsClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">Documents &amp; Conventions</h1>
-        <p className="mt-1 text-sm text-body">
+        <p className="mt-1 text-[13px] text-body">
           {enAttente} convention(s) en attente de signatures · {signees} signée(s) · attestations de fin de stage
         </p>
       </div>
@@ -123,18 +123,18 @@ export function DocumentsClient({
         <CardContent className="p-0">
           <div className="flex items-center gap-2 border-b border-slate-100 px-5 py-3.5">
             <IconSignature size={16} className="text-brand" />
-            <h2 className="text-sm font-bold text-ink">Conventions de stage tripartites</h2>
+            <h2 className="text-[13px] font-bold text-ink">Conventions de stage tripartites</h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-[13px]">
               <thead>
                 <tr className="bg-slate-50/80 text-left">
-                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Référence</th>
-                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Étudiant</th>
-                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Université</th>
-                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Période</th>
-                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Signatures</th>
-                  <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500">Action</th>
+                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Référence</th>
+                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Étudiant</th>
+                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Université</th>
+                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Période</th>
+                  <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Signatures</th>
+                  <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-700">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -142,17 +142,17 @@ export function DocumentsClient({
                   <tr key={c.id} className={cn("border-t border-slate-100 hover:bg-slate-50/60", c.status === "EN_ATTENTE" && "bg-gold-50/30")}>
                     <td className="px-4 py-3">
                       <p className="font-mono text-xs font-bold text-brand">{c.reference}</p>
-                      <Badge variant="outline" className={cn("mt-1 text-[10px] font-bold", c.status === "SIGNEE" ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800" : "border-gold/40 bg-gold-50 text-gold-dark")}>
+                      <Badge variant="outline" className={cn("mt-1 text-[12px] font-bold", c.status === "SIGNEE" ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800" : "border-gold/40 bg-gold-50 text-gold-dark")}>
                         {c.status === "SIGNEE" ? "Signée" : "En attente"}
                       </Badge>
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-semibold text-ink">{c.studentName}</p>
-                      <p className="text-[11px] text-body">{c.position}</p>
+                      <p className="text-[13.5px] text-body">{c.position}</p>
                     </td>
                     <td className="px-4 py-3">
                       {c.isBipartite ? (
-                        <Badge variant="outline" className="gap-1 border-gold/50 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                        <Badge variant="outline" className="gap-1 border-gold/50 bg-gold-50 text-[12px] font-bold text-gold-dark">
                           <IconBuilding size={11} /> Bipartite (Entreprise ↔ Stagiaire)
                         </Badge>
                       ) : (
@@ -191,7 +191,7 @@ export function DocumentsClient({
                             {c.signedCompany ? "Signée" : "Signer (entreprise)"}
                           </Button>
                         ) : (
-                          <p className="text-[11px] text-slate-400">Complète</p>
+                          <p className="text-[13.5px] text-slate-400">Complète</p>
                         )}
                       </div>
                     </td>
@@ -199,7 +199,7 @@ export function DocumentsClient({
                 ))}
                 {conventions.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-sm text-body">
+                    <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-body">
                       Aucune convention enregistrée.
                     </td>
                   </tr>
@@ -215,7 +215,7 @@ export function DocumentsClient({
         <CardContent className="p-5">
           <div className="flex items-center gap-2">
             <IconFileDescription size={16} className="text-brand" />
-            <h2 className="text-sm font-bold text-ink">Attestations de fin de stage</h2>
+            <h2 className="text-[13px] font-bold text-ink">Attestations de fin de stage</h2>
           </div>
           <p className="mt-1 text-xs text-body">Générez et imprimez l&apos;attestation officielle pour les stagiaires ayant terminé leur stage.</p>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -228,7 +228,7 @@ export function DocumentsClient({
                 <div key={intern.id} className="rounded-xl border border-slate-200/80 p-4">
                   <p className="font-bold text-ink">{intern.name}</p>
                   <p className="mt-0.5 text-xs text-body">{intern.position}</p>
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-[13.5px] text-slate-400">
                     {intern.university} · fin le {formatDateFr(intern.endDate)}
                   </p>
                   <Button
@@ -263,7 +263,7 @@ export function DocumentsClient({
               </DialogDescription>
             </DialogHeader>
             <div className="rounded-xl border border-slate-200/80 bg-white p-5">
-              <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-ink">{attestation.content}</pre>
+              <pre className="whitespace-pre-wrap font-sans text-[13px] leading-relaxed text-ink">{attestation.content}</pre>
             </div>
             <DialogFooter className="gap-2">
               <Button variant="outline" onClick={() => setAttestation(null)} className="gap-1.5 rounded-xl">

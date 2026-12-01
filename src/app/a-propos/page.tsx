@@ -75,7 +75,7 @@ export default function AProposPage() {
     <div className="flex min-h-screen flex-col bg-white">
       <NavbarWithSession />
       <main className="flex-1 pb-20 pt-28 lg:pt-32">
-        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge={
               <SectionBadge icon={<IconTarget size={14} />}>Notre mission</SectionBadge>
@@ -123,7 +123,7 @@ export default function AProposPage() {
               {CIRCUIT.map((step) => (
                 <Reveal key={step.title}>
                   <article className="h-full rounded-2xl border border-brand/15 bg-gradient-to-b from-brand-50 to-white p-6">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-brand shadow-md shadow-gold/30">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-white shadow-md shadow-gold/30">
                       <step.icon size={20} />
                     </span>
                     <h3 className="mt-4 text-[15px] font-bold text-ink">{step.title}</h3>
@@ -137,7 +137,7 @@ export default function AProposPage() {
             <div className="mt-6 flex justify-center">
               <Link
                 href="/verifier"
-                className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
+                className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-[13px] font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
               >
                 <IconQrcode size={17} />
                 Vérifier l&apos;authenticité d&apos;un document

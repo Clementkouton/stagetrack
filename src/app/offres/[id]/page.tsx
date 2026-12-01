@@ -88,9 +88,9 @@ export default async function OfferDetailPage({ params }: PageProps) {
     <div className="flex min-h-screen flex-col bg-white">
       <NavbarWithSession />
       <main className="flex-1 pb-20 pt-28 lg:pt-32">
-        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
           {/* Fil d'Ariane + retour */}
-          <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-500">
+          <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-700">
             <Link href="/" className="font-medium transition-colors hover:text-brand">
               Accueil
             </Link>
@@ -132,7 +132,7 @@ export default async function OfferDetailPage({ params }: PageProps) {
                       </span>
                     )}
                     {offer.external && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800">
                         <IconExternalLink size={13} />
                         Offre externe
                       </span>
@@ -141,7 +141,7 @@ export default async function OfferDetailPage({ params }: PageProps) {
                   <h1 className="mt-3 text-pretty text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
                     {offer.title}
                   </h1>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-slate-700">
                     <span className="font-semibold text-ink">{offer.company.name}</span>
                     <span className="inline-flex items-center gap-1">
                       <IconMapPin size={14} className="text-brand/70" />
@@ -177,8 +177,8 @@ export default async function OfferDetailPage({ params }: PageProps) {
                       size={44}
                     />
                     <div>
-                      <p className="text-sm font-bold text-ink">{offer.company.name}</p>
-                      <p className="text-xs text-slate-500">{offer.company.city}</p>
+                      <p className="text-[13px] font-bold text-ink">{offer.company.name}</p>
+                      <p className="text-xs text-slate-700">{offer.company.city}</p>
                     </div>
                   </div>
                   <Link
@@ -275,13 +275,13 @@ export default async function OfferDetailPage({ params }: PageProps) {
                   <h2 id="offres-similaires-titre" className="text-xl font-extrabold text-ink">
                     Offres similaires
                   </h2>
-                  <p className="mt-1 text-sm text-body">
+                  <p className="mt-1 text-[13px] text-body">
                     Autres opportunités dans le secteur « {offer.sector} » ou à {offer.city}.
                   </p>
                 </div>
                 <Link
                   href="/offres"
-                  className="hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark sm:inline-flex"
+                  className="hidden shrink-0 items-center gap-1.5 text-[13px] font-semibold text-brand transition-colors hover:text-brand-dark sm:inline-flex"
                 >
                   Tout voir
                   <IconArrowRight size={15} />

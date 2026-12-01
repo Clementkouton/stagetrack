@@ -112,7 +112,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Affichage &amp; Notes de service</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Publiez des notes officielles et des comptes à rebours pour votre filière{" "}
             {payload.departmentCode ? `(${payload.departmentCode})` : ""} — épinglées aux espaces Maîtres de Mémoire et
             étudiants.
@@ -132,7 +132,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
               <IconBell size={18} />
             </span>
             <div>
-              <h2 className="text-sm font-bold text-ink">Publier une note de service</h2>
+              <h2 className="text-[13px] font-bold text-ink">Publier une note de service</h2>
               <p className="text-xs text-body">
                 Exemples : date limite de dépôt des mémoires, séance obligatoire, consigne de rentrée… La date limite
                 déclenche un compte à rebours « J-X » visible par la cible.
@@ -149,7 +149,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex. : Date limite de dépôt des mémoires finaux"
                 maxLength={150}
-                className="h-10 rounded-xl text-sm"
+                className="h-10 rounded-xl text-[13px]"
               />
             </div>
             <div className="space-y-1.5">
@@ -159,7 +159,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
                 type="datetime-local"
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
-                className="h-10 rounded-xl text-sm"
+                className="h-10 rounded-xl text-[13px]"
               />
             </div>
           </div>
@@ -173,7 +173,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
               rows={4}
               placeholder="Rédigez la consigne officielle adressée à votre filière…"
               maxLength={4000}
-              className="resize-none text-sm"
+              className="resize-none text-[13px]"
             />
           </div>
 
@@ -181,7 +181,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
             <div className="space-y-1.5">
               <Label htmlFor="announce-audience">Audience ciblée</Label>
               <Select value={audience} onValueChange={(v) => setAudience(v === "SUPERVISORS_ONLY" ? "SUPERVISORS_ONLY" : "ALL_DEPARTMENT")}>
-                <SelectTrigger id="announce-audience" className="h-10 rounded-xl text-sm">
+                <SelectTrigger id="announce-audience" className="h-10 rounded-xl text-[13px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -207,7 +207,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
         <Card className="border-dashed border-slate-300 shadow-sm">
           <CardContent className="flex flex-col items-center py-12 text-center">
             <IconSpeakerphone size={28} className="text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">Aucune note de service pour le moment</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucune note de service pour le moment</p>
             <p className="mt-1 max-w-md text-xs leading-relaxed text-body">
               Les notes que vous publiez s&apos;afficheront ici et seront épinglées dans les espaces ciblés de votre
               filière (Maîtres de Mémoire, étudiants).
@@ -221,8 +221,8 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
               <CardContent className="space-y-2.5 p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-ink">{a.title}</p>
-                    <p className="mt-0.5 text-[11px] text-body">
+                    <p className="text-[13px] font-bold text-ink">{a.title}</p>
+                    <p className="mt-0.5 text-[13.5px] text-body">
                       Publiée par {a.authorName} · le {formatDateTimeFr(a.createdAtISO)}
                     </p>
                   </div>
@@ -230,7 +230,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
                     {a.countdown ? (
                       <Badge
                         variant="outline"
-                        className="gap-1 border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark"
+                        className="gap-1 border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark"
                       >
                         <IconCalendarEvent size={11} />
                         {a.countdown}
@@ -241,8 +241,8 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
                       variant="outline"
                       className={
                         a.audience === "SUPERVISORS_ONLY"
-                          ? "gap-1 border-brand/30 bg-brand-50 text-[10px] font-bold text-brand"
-                          : "gap-1 border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-600"
+                          ? "gap-1 border-brand/30 bg-brand-50 text-[12px] font-bold text-brand"
+                          : "gap-1 border-slate-300 bg-slate-100 text-[12px] font-bold text-slate-800"
                       }
                     >
                       {a.audience === "SUPERVISORS_ONLY" ? <IconUserStar size={11} /> : <IconUsersGroup size={11} />}
@@ -254,7 +254,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
                       onClick={() => remove(a)}
                       disabled={pending}
                       aria-label={`Supprimer la note « ${a.title} »`}
-                      className="h-7 gap-1 rounded-lg border-red-200 px-2 text-[10px] font-semibold text-red-600 hover:bg-red-50"
+                      className="h-7 gap-1 rounded-lg border-red-200 px-2 text-[12px] font-semibold text-red-600 hover:bg-red-50"
                     >
                       {pending ? <IconLoader2 size={11} className="animate-spin" /> : <IconTrash size={11} />}
                       Supprimer
@@ -265,7 +265,7 @@ export function AffichageClient({ payload }: { payload: AffichagePayload }) {
                   {a.content}
                 </p>
                 {a.countdown?.startsWith("Échu") ? (
-                  <p className="flex items-center gap-1.5 rounded-lg border border-orange-300 bg-orange-50 p-2 text-[11px] font-semibold text-orange-700">
+                  <p className="flex items-center gap-1.5 rounded-lg border border-orange-300 bg-orange-50 p-2 text-[13.5px] font-semibold text-orange-700">
                     <IconAlertTriangle size={12} className="shrink-0" />
                     Échéance dépassée — pensez à publier une note de prolongation si nécessaire.
                   </p>

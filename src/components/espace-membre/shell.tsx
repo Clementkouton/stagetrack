@@ -180,7 +180,7 @@ export function MemberShell({
               )}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="mt-1 truncate text-[11px] font-medium text-white/60">
+              <span className="mt-1 truncate text-[13.5px] font-medium text-white/60">
                 {entityName}
               </span>
             </span>
@@ -190,7 +190,7 @@ export function MemberShell({
         <SidebarContent className="gap-0 px-2 py-3">
           {navGroups.map((group, index) => (
             <SidebarGroup key={group.label} className={cn("p-0", index > 0 && "mt-4")}>
-              <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+              <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
                 {group.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -232,10 +232,10 @@ export function MemberShell({
               <IconSparkles size={17} className="text-gold" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-sm font-semibold text-gold">
+              <span className="truncate text-[13px] font-semibold text-gold">
                 {assistant === "academique" ? "Copilote IA Académique" : "Copilote IA du Tuteur"}
               </span>
-              <span className="truncate text-[11px] text-white/60">
+              <span className="truncate text-[13.5px] text-white/60">
                 {assistant === "academique" ? "Groq · visas, mémoires, cohortes" : "Groq · tâches, appréciations"}
               </span>
             </span>
@@ -245,8 +245,8 @@ export function MemberShell({
               {userInitials}
             </span>
             <span className="min-w-0 flex-col">
-              <span className="block truncate text-sm font-semibold text-white">{userName}</span>
-              <span className="block truncate text-[11px] text-white/60">{userTitle ?? "Membre"}</span>
+              <span className="block truncate text-[13px] font-semibold text-white">{userName}</span>
+              <span className="block truncate text-[13.5px] text-white/60">{userTitle ?? "Membre"}</span>
             </span>
           </div>
           <Link
@@ -265,7 +265,7 @@ export function MemberShell({
           <SidebarTrigger className="!h-9 !w-9 !text-ink lg:hidden" aria-label="Ouvrir le menu" />
           <span className="hidden lg:inline-flex lg:h-9 lg:w-9" aria-hidden />
           <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 md:hidden" />
-          <Badge className="shrink-0 gap-1.5 rounded-lg bg-gold px-2.5 py-1 text-[11px] font-bold text-white hover:bg-gold-dark">
+          <Badge className="shrink-0 gap-1.5 rounded-lg bg-gold px-2.5 py-1 text-[13.5px] font-bold text-white hover:bg-gold-dark">
             <BadgeIcon size={13} />
             <span className="hidden sm:inline">{badgeLabel}</span>
             <span className="sm:hidden">{badgeLabelShort}</span>
@@ -276,7 +276,7 @@ export function MemberShell({
               type="button"
               onClick={() => void logout()}
               variant="outline"
-              className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600"
+              className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
             >
               <IconLogout size={15} />
               <span className="hidden md:inline">Déconnexion</span>
@@ -302,7 +302,7 @@ export function MemberShell({
           className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark"
         >
           <IconRobotFace size={24} className="text-gold" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-brand">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">
             IA
           </span>
         </button>

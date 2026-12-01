@@ -16,7 +16,7 @@ import { Reveal } from "./shared";
 export function AcademicMention() {
   return (
     <section id="origine-academique" className="scroll-mt-24 bg-slate-50 pb-20 pt-4 sm:pb-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-brand/15 bg-brand px-6 py-12 shadow-2xl shadow-brand/25 sm:px-10 lg:px-14">
             {/* Décor doré */}
@@ -51,7 +51,7 @@ export function AcademicMention() {
               <div className="mt-10 grid gap-5 lg:grid-cols-3">
                 {/* Auteur */}
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-brand shadow-md shadow-gold/30">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-white shadow-md shadow-gold/30">
                     <IconAward size={20} />
                   </span>
                   <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-gold">
@@ -67,7 +67,7 @@ export function AcademicMention() {
 
                 {/* Supervision */}
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-brand shadow-md shadow-gold/30">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-white shadow-md shadow-gold/30">
                     <IconUserStar size={20} />
                   </span>
                   <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-gold">
@@ -83,7 +83,7 @@ export function AcademicMention() {
 
                 {/* Vocation */}
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-brand shadow-md shadow-gold/30">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-white shadow-md shadow-gold/30">
                     <IconBook2 size={20} />
                   </span>
                   <h3 className="mt-4 text-xs font-bold uppercase tracking-wider text-gold">

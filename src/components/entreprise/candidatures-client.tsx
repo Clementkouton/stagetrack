@@ -109,7 +109,7 @@ function StatusBadge({ status }: { status: CandidatureStatus }) {
               ? "border-teal-700/30 bg-teal-700/10 text-teal-800"
               : "border-brand/25 bg-brand-50 text-brand";
   return (
-    <Badge variant="outline" className={cn("text-[11px] font-bold", cls)}>
+    <Badge variant="outline" className={cn("text-[13.5px] font-bold", cls)}>
       {STATUS_LABEL[status]}
     </Badge>
   );
@@ -195,7 +195,7 @@ function AiAnalysisSection({
         </div>
         <ul className="space-y-1.5">
           {candidate.aiSummary.map((point, i) => (
-            <li key={i} className="flex items-start gap-2 text-sm text-body">
+            <li key={i} className="flex items-start gap-2 text-[13px] text-body">
               <IconCheck size={14} className="mt-0.5 shrink-0 text-emerald-700" />
               {point}
             </li>
@@ -206,7 +206,7 @@ function AiAnalysisSection({
             <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-brand">3 questions d&apos;entretien ciblées</p>
             <ol className="space-y-1.5">
               {candidate.aiQuestions.map((q, i) => (
-                <li key={i} className="rounded-lg bg-white px-3 py-2 text-sm text-body shadow-sm">
+                <li key={i} className="rounded-lg bg-white px-3 py-2 text-[13px] text-body shadow-sm">
                   <span className="mr-1.5 font-bold text-gold-dark">Q{i + 1}.</span>
                   {q}
                 </li>
@@ -214,14 +214,14 @@ function AiAnalysisSection({
             </ol>
           </div>
         ) : null}
-        {fallbackNote ? <p className="text-[11px] text-gold-dark">{fallbackNote}</p> : null}
+        {fallbackNote ? <p className="text-[13.5px] text-gold-dark">{fallbackNote}</p> : null}
       </div>
     );
   }
 
   return (
     <div className="rounded-xl border border-dashed border-brand/30 bg-brand-50/40 p-4 text-center">
-      <p className="text-sm text-body">Analysez ce profil avec l&apos;IA : score de compatibilité, points forts et questions d&apos;entretien ciblées.</p>
+      <p className="text-[13px] text-body">Analysez ce profil avec l&apos;IA : score de compatibilité, points forts et questions d&apos;entretien ciblées.</p>
       <Button
         type="button"
         onClick={() => void analyze()}
@@ -279,11 +279,11 @@ export function CandidaturesClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink">Candidatures &amp; Pipeline ATS</h1>
-          <p className="mt-1 text-sm text-body">{filtered.length} candidature(s) — faites glisser les cartes ou utilisez la fiche candidat.</p>
+          <p className="mt-1 text-[13px] text-body">{filtered.length} candidature(s) — faites glisser les cartes ou utilisez la fiche candidat.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Select value={offerFilter} onValueChange={setOfferFilter}>
@@ -345,15 +345,15 @@ export function CandidaturesClient({
                 )}
               >
                 <div className="flex items-center justify-between px-3.5 pt-3.5">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{col.label}</p>
-                  <Badge variant="outline" className="border-slate-200 text-[11px] font-bold text-ink">
+                  <p className="text-xs font-bold uppercase tracking-wide text-slate-700">{col.label}</p>
+                  <Badge variant="outline" className="border-slate-200 text-[13.5px] font-bold text-ink">
                     {items.length}
                   </Badge>
                 </div>
                 <ScrollArea className="h-[520px] px-3 py-3">
                   <div className="space-y-2.5">
                     {items.length === 0 ? (
-                      <p className="rounded-lg border border-dashed border-slate-200 py-6 text-center text-[11px] text-slate-400">
+                      <p className="rounded-lg border border-dashed border-slate-200 py-6 text-center text-[13.5px] text-slate-400">
                         Glissez une carte ici
                       </p>
                     ) : (
@@ -371,19 +371,19 @@ export function CandidaturesClient({
                           )}
                         >
                           <div className="flex items-center gap-2.5">
-                            <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white", colorFor(c.studentName))}>
+                            <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold text-white", colorFor(c.studentName))}>
                               {initialsOf(c.studentName)}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-sm font-semibold text-ink">{c.studentName}</p>
-                              <p className="truncate text-[11px] text-body">{c.university}</p>
+                              <p className="truncate text-[13px] font-semibold text-ink">{c.studentName}</p>
+                              <p className="truncate text-[13.5px] text-body">{c.university}</p>
                             </div>
                             {c.aiScore !== null ? (
-                              <span className="shrink-0 rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold text-brand">{c.aiScore}</span>
+                              <span className="shrink-0 rounded-md bg-brand-50 px-1.5 py-0.5 text-[12px] font-bold text-brand">{c.aiScore}</span>
                             ) : null}
                           </div>
-                          <p className="mt-2 line-clamp-2 text-[11px] leading-snug text-body">{c.offerTitle}</p>
-                          <div className="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+                          <p className="mt-2 line-clamp-2 text-[13.5px] leading-snug text-body">{c.offerTitle}</p>
+                          <div className="mt-2 flex items-center justify-between text-[12px] text-slate-400">
                             <span>{c.matricule}</span>
                             <span>{daysSince(c.createdAt)} j</span>
                           </div>
@@ -403,13 +403,13 @@ export function CandidaturesClient({
               <Table>
                 <TableHeader>
                   <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
-                    <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Candidat</TableHead>
-                    <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Offre</TableHead>
-                    <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Université</TableHead>
-                    <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-500">Score IA</TableHead>
-                    <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Statut</TableHead>
-                    <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Reçu le</TableHead>
-                    <TableHead className="text-right text-xs font-bold uppercase tracking-wide text-slate-500">Fiche</TableHead>
+                      <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Candidat</TableHead>
+                      <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Offre</TableHead>
+                      <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Université</TableHead>
+                      <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-700">Score IA</TableHead>
+                      <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Statut</TableHead>
+                      <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Reçu le</TableHead>
+                      <TableHead className="text-right text-xs font-bold uppercase tracking-wide text-slate-700">Fiche</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -417,18 +417,18 @@ export function CandidaturesClient({
                     <TableRow key={c.id} className="hover:bg-slate-50/60">
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white", colorFor(c.studentName))}>
+                          <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold text-white", colorFor(c.studentName))}>
                             {initialsOf(c.studentName)}
                           </span>
                           <div>
-                            <p className="text-sm font-semibold text-ink">{c.studentName}</p>
-                            <p className="text-[11px] text-body">{c.matricule}</p>
+                            <p className="text-[13px] font-semibold text-ink">{c.studentName}</p>
+                            <p className="text-[13.5px] text-body">{c.matricule}</p>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="max-w-[220px] truncate text-sm text-body">{c.offerTitle}</TableCell>
-                      <TableCell className="text-sm text-body">{c.university}</TableCell>
-                      <TableCell className="text-center text-sm font-bold text-brand">{c.aiScore ?? "—"}</TableCell>
+                      <TableCell className="max-w-[220px] truncate text-[13px] text-body">{c.offerTitle}</TableCell>
+                      <TableCell className="text-[13px] text-body">{c.university}</TableCell>
+                      <TableCell className="text-center text-[13px] font-bold text-brand">{c.aiScore ?? "—"}</TableCell>
                       <TableCell>
                         <Select value={c.status} onValueChange={(v) => changeStatus(c, v as CandidatureStatus)}>
                           <SelectTrigger className="h-8 w-[160px] text-xs"><SelectValue /></SelectTrigger>
@@ -441,7 +441,7 @@ export function CandidaturesClient({
                           </SelectContent>
                         </Select>
                       </TableCell>
-                      <TableCell className="text-sm text-body">{formatDateShortFr(c.createdAt)}</TableCell>
+                      <TableCell className="text-[13px] text-body">{formatDateShortFr(c.createdAt)}</TableCell>
                       <TableCell className="text-right">
                         <Button size="sm" variant="outline" className="h-8 rounded-lg text-xs" onClick={() => setSelectedId(c.id)}>
                           Voir
@@ -463,7 +463,7 @@ export function CandidaturesClient({
             <DrawerHeader className="border-b border-slate-200/80 bg-slate-50/80 text-left">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white", colorFor(selected.studentName))}>
+                  <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white", colorFor(selected.studentName))}>
                     {initialsOf(selected.studentName)}
                   </span>
                   <div>
@@ -488,11 +488,11 @@ export function CandidaturesClient({
                   { icon: IconMapPin, label: "Téléphone", value: selected.phone ?? "—" },
                 ].map((item) => (
                   <div key={item.label} className="rounded-xl border border-slate-200/80 px-3 py-2">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                    <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                       <item.icon size={12} className="text-brand" />
                       {item.label}
                     </p>
-                    <p className="mt-0.5 truncate text-sm font-medium text-ink">{item.value}</p>
+                    <p className="mt-0.5 truncate text-[13px] font-medium text-ink">{item.value}</p>
                   </div>
                 ))}
               </div>
@@ -500,11 +500,11 @@ export function CandidaturesClient({
               {/* CV & lettre */}
               <div className="rounded-xl border border-slate-200/80 p-3.5">
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Résumé du CV</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-body">{selected.cvSummary}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-body">{selected.cvSummary}</p>
                 {selected.coverLetter ? (
                   <div className="mt-3 border-t border-slate-100 pt-3">
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Lettre de motivation</p>
-                    <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-body">{selected.coverLetter}</p>
+                    <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-body">{selected.coverLetter}</p>
                   </div>
                 ) : (
                   <p className="mt-3 border-t border-slate-100 pt-3 text-xs italic text-slate-400">Aucune lettre de motivation jointe.</p>
@@ -642,7 +642,7 @@ function ConvertDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <Button
         onClick={() => setOpen(true)}
-        className="w-full gap-2 rounded-xl bg-emerald-700 text-sm font-semibold hover:bg-emerald-800"
+        className="w-full gap-2 rounded-xl bg-emerald-700 text-[13px] font-semibold hover:bg-emerald-800"
         disabled={candidate.status === "ACCEPTEE"}
       >
         <IconUserPlus size={16} />

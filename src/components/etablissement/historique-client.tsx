@@ -55,10 +55,10 @@ function KpiCard({
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50">
           <Icon size={16} className="text-brand" />
         </span>
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
+        <p className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">{label}</p>
       </div>
       <p className="mt-2 text-2xl font-bold text-ink">{value}</p>
-      <p className="text-[11px] text-body">{hint}</p>
+      <p className="text-[13.5px] text-body">{hint}</p>
     </div>
   );
 }
@@ -105,7 +105,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Historique &amp; Archives</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Bilan consolidé de {payload.universityName} par année académique : placements, conventions, soutenances et
             réussite des promotions.
           </p>
@@ -136,7 +136,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
             type="button"
             onClick={printBilan}
             variant="outline"
-            className="h-9 gap-1.5 rounded-xl border-slate-200/80 bg-white px-4 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+            className="h-9 gap-1.5 rounded-xl border-slate-200/80 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50"
           >
             <IconPrinter size={14} />
             Imprimer
@@ -199,11 +199,11 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Promotion</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Placements</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Soutenances</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Taux de réussite</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Moyenne /20</TableHead>
+                <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Promotion</TableHead>
+                <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Placements</TableHead>
+                <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Soutenances</TableHead>
+                <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Taux de réussite</TableHead>
+                <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Moyenne /20</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -211,25 +211,25 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                 const isCurrent = row.academicYear === currentYear;
                 return (
                   <TableRow key={row.academicYear} className={cn(isCurrent && "bg-brand-50/70")}>
-                    <TableCell className="text-sm font-semibold text-ink">
+                    <TableCell className="text-[13px] font-semibold text-ink">
                       <span className="inline-flex items-center gap-2">
                         {row.academicYear}
                         {isCurrent && (
-                          <Badge className="rounded-md bg-brand px-2 py-0.5 text-[10px] font-bold text-white hover:bg-brand">
+                          <Badge className="rounded-md bg-brand px-2 py-0.5 text-[12px] font-bold text-white hover:bg-brand">
                             En cours
                           </Badge>
                         )}
                         {payload.selectedYear === row.academicYear && (
-                          <Badge variant="outline" className="rounded-md border-gold/40 px-2 py-0.5 text-[10px] font-bold text-gold-dark">
+                          <Badge variant="outline" className="rounded-md border-gold/40 px-2 py-0.5 text-[12px] font-bold text-gold-dark">
                             Sélection
                           </Badge>
                         )}
                       </span>
                     </TableCell>
-                    <TableCell className="text-sm text-body">{row.placements}</TableCell>
-                    <TableCell className="text-sm text-body">{row.defenses}</TableCell>
-                    <TableCell className="text-sm text-body">{row.successRate} %</TableCell>
-                    <TableCell className="text-sm font-semibold text-ink">
+                    <TableCell className="text-[13px] text-body">{row.placements}</TableCell>
+                    <TableCell className="text-[13px] text-body">{row.defenses}</TableCell>
+                    <TableCell className="text-[13px] text-body">{row.successRate} %</TableCell>
+                    <TableCell className="text-[13px] font-semibold text-ink">
                       {row.averageGrade === null ? "—" : `${row.averageGrade}/20`}
                     </TableCell>
                   </TableRow>
@@ -257,7 +257,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
           {payload.conventions.length === 0 ? (
             <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 py-10 text-center">
               <IconClipboardCheck size={28} className="text-slate-400" />
-              <p className="text-sm font-semibold text-ink">Aucune convention archivée sur la période</p>
+              <p className="text-[13px] font-semibold text-ink">Aucune convention archivée sur la période</p>
               <p className="max-w-md text-xs text-body">
                 Les conventions créées par vos départements durant la période sélectionnée s&apos;archivent
                 automatiquement ici.
@@ -268,13 +268,13 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
               <Table>
                 <TableHeader className="sticky top-0 bg-white/95 backdrop-blur">
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Référence</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Étudiant</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Entreprise</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dépt.</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Poste</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Période</TableHead>
-                    <TableHead className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Statut</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Référence</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Étudiant</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Entreprise</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Dépt.</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Poste</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Période</TableHead>
+                      <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Statut</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -285,16 +285,16 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
                       <TableCell className="text-xs text-body">{convention.companyName}</TableCell>
                       <TableCell className="text-xs text-body">{convention.departmentCode ?? "—"}</TableCell>
                       <TableCell className="text-xs text-body">{convention.position}</TableCell>
-                      <TableCell className="whitespace-nowrap text-[11px] text-slate-500">
+                      <TableCell className="whitespace-nowrap text-[13.5px] text-slate-700">
                         {convention.startDateLabel} → {convention.endDateLabel}
                       </TableCell>
                       <TableCell>
                         {convention.statusLabel === "Signée" ? (
-                          <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-600">
+                          <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[12px] font-bold text-white hover:bg-emerald-600">
                             Signée
                           </Badge>
                         ) : (
-                          <Badge className="rounded-md bg-gold px-2 py-0.5 text-[10px] font-bold text-white hover:bg-gold">
+                          <Badge className="rounded-md bg-gold px-2 py-0.5 text-[12px] font-bold text-white hover:bg-gold">
                             En attente
                           </Badge>
                         )}

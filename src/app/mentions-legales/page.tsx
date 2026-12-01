@@ -51,7 +51,7 @@ export default function MentionsLegalesPage() {
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+            className="group inline-flex items-center gap-2 text-[13px] font-semibold text-brand transition-colors hover:text-brand-dark"
           >
             <IconArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
             Retour à l&apos;accueil

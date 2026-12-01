@@ -46,7 +46,7 @@ function CompanyCard({ company, index }: { company: LandingCompanyItem; index: n
           ) : (
             <span
               aria-hidden
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-sm font-extrabold text-white shadow-sm ring-1 ring-gold/40"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-[13px] font-extrabold text-white shadow-sm ring-1 ring-gold/40"
             >
               {initialsOf(company.name)}
             </span>
@@ -55,7 +55,7 @@ function CompanyCard({ company, index }: { company: LandingCompanyItem; index: n
             <h3 className="truncate text-[15px] font-bold text-ink transition-colors group-hover:text-brand">
               {company.name}
             </h3>
-            <p className="mt-0.5 flex items-center gap-1 truncate text-[12.5px] font-medium text-slate-500">
+            <p className="mt-0.5 flex items-center gap-1 truncate text-[12.5px] font-medium text-slate-700">
               <IconMapPin size={13} className="shrink-0 text-brand/60" />
               {company.city}
             </p>
@@ -71,12 +71,12 @@ function CompanyCard({ company, index }: { company: LandingCompanyItem; index: n
         </p>
 
         <div className="mt-auto flex items-center gap-2 pt-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/10 bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/10 bg-brand/10 px-2.5 py-1 text-[13.5px] font-semibold text-brand">
             <IconBriefcase size={12} />
             {company.openOffers} offre{company.openOffers > 1 ? "s" : ""} ouverte
             {company.openOffers > 1 ? "s" : ""}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[11px] font-semibold text-gold-dark">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[13.5px] font-semibold text-gold-dark">
             <IconUsersGroup size={12} />
             {company.internsCount} stagiaire{company.internsCount > 1 ? "s" : ""}
           </span>
@@ -118,7 +118,7 @@ function UniversityCard({ university, index }: { university: LandingUniversityIt
       )}
       <div className="min-w-0">
         <p className="truncate text-[13.5px] font-bold text-ink">{university.name}</p>
-        <p className="truncate text-[11.5px] font-semibold uppercase tracking-wide text-gold-dark">
+        <p className="truncate text-[13px] font-semibold uppercase tracking-wide text-gold-dark">
           {university.acronym}
           {university.city ? ` · ${university.city}` : ""}
         </p>
@@ -138,7 +138,7 @@ export function PartnersSection({
 }) {
   return (
     <section id="entreprises" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge variant="gold" icon={<IconBuildingSkyscraper size={14} />}>
@@ -164,12 +164,12 @@ export function PartnersSection({
         ) : (
           <div className="mt-12 rounded-2xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-12 text-center">
             <IconBuildingSkyscraper size={28} className="mx-auto text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">
+              <p className="mt-3 text-[13px] font-semibold text-ink">
               Les premières entreprises inscrites apparaîtront ici en temps réel.
             </p>
             <Link
               href="/auth?role=entreprise&mode=inscription"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
             >
               <IconBuildingSkyscraper size={15} />
               Inscrire mon entreprise — Gratuit
@@ -180,7 +180,7 @@ export function PartnersSection({
         <div className={companies.length > 0 ? "mt-8 flex justify-center" : "mt-0 flex justify-center"}>
           <Link
             href="/partenaires"
-            className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
+            className="group inline-flex items-center gap-2 rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-[13px] font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5"
           >
             Voir l&apos;annuaire complet des partenaires
             <IconArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -197,7 +197,7 @@ export function PartnersSection({
                   Universités &amp; Instituts partenaires
                 </h3>
               </div>
-              <p className="mt-2 text-center text-sm text-body">
+              <p className="mt-2 text-center text-[13px] text-body">
                 Direction des Stages, chefs de département et maîtres de mémoire suivent leurs
                 cohortes en temps réel sur StageTrack.
               </p>

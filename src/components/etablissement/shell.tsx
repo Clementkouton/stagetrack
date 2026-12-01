@@ -150,7 +150,7 @@ export function AdminEtabShell({
               )}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="mt-1 truncate text-[11px] font-medium text-white/60">
+              <span className="mt-1 truncate text-[13.5px] font-medium text-white/60">
                 Espace {universityAcronym}
               </span>
             </span>
@@ -159,19 +159,19 @@ export function AdminEtabShell({
 
         <SidebarContent className="gap-0 px-2 py-3">
           <SidebarGroup className="p-0">
-            <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
               Pilotage académique
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_MAIN)}</SidebarGroupContent>
           </SidebarGroup>
           <SidebarGroup className="mt-4 p-0">
-            <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
               Suivi & Jury
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_SECONDARY)}</SidebarGroupContent>
           </SidebarGroup>
           <SidebarGroup className="mt-4 p-0">
-            <SidebarGroupLabel className="text-[10px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
               Coordination &amp; Archives
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_COORDINATION)}</SidebarGroupContent>
@@ -184,8 +184,8 @@ export function AdminEtabShell({
               DS
             </span>
             <span className="min-w-0 flex-col">
-              <span className="block truncate text-sm font-semibold text-white">{memberName}</span>
-              <span className="block truncate text-[11px] text-white/60">{memberTitle ?? "Direction des Stages"}</span>
+              <span className="block truncate text-[13px] font-semibold text-white">{memberName}</span>
+              <span className="block truncate text-[13.5px] text-white/60">{memberTitle ?? "Direction des Stages"}</span>
             </span>
           </div>
           <button
@@ -197,8 +197,8 @@ export function AdminEtabShell({
               <IconSparkles size={17} className="text-gold" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-sm font-semibold text-gold">Copilote IA Académique</span>
-              <span className="truncate text-[11px] text-white/60">Groq · visas, cohortes, jury</span>
+              <span className="truncate text-[13px] font-semibold text-gold">Copilote IA Académique</span>
+              <span className="truncate text-[13.5px] text-white/60">Groq · visas, cohortes, jury</span>
             </span>
           </button>
           <Link
@@ -217,7 +217,7 @@ export function AdminEtabShell({
           <SidebarTrigger className="!h-9 !w-9 !text-ink lg:hidden" aria-label="Ouvrir le menu" />
           <span className="hidden lg:inline-flex lg:h-9 lg:w-9" aria-hidden />
           <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 md:hidden" />
-          <Badge className="shrink-0 gap-1.5 rounded-lg bg-brand px-2.5 py-1 text-[11px] font-bold text-white hover:bg-brand-dark">
+          <Badge className="shrink-0 gap-1.5 rounded-lg bg-brand px-2.5 py-1 text-[13.5px] font-bold text-white hover:bg-brand-dark">
             <IconBuildingBank size={13} />
             <span className="hidden sm:inline">Direction des Stages — {universityAcronym}</span>
             <span className="sm:hidden">Admin École</span>
@@ -228,7 +228,7 @@ export function AdminEtabShell({
               type="button"
               onClick={() => void logout()}
               variant="outline"
-              className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-red-50 hover:text-red-600"
+              className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
             >
               <IconLogout size={15} />
               <span className="hidden md:inline">Déconnexion</span>
@@ -254,7 +254,7 @@ export function AdminEtabShell({
           className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark"
         >
           <IconRobotFace size={24} className="text-gold" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-brand">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">
             IA
           </span>
         </button>
@@ -274,14 +274,14 @@ export function EtabDbError({ message }: { message: string }) {
           <IconBuildingBank size={26} className="text-brand" />
         </span>
         <h1 className="mt-4 text-lg font-bold text-ink">Connexion à la base impossible</h1>
-        <p className="mt-2 text-sm leading-relaxed text-body">
+        <p className="mt-2 text-[13px] leading-relaxed text-body">
           L&apos;espace établissement nécessite la base <strong>PostgreSQL / Neon</strong>. Vérifiez que les variables
           <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs">DATABASE_URL</code> et
           <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs">DIRECT_URL</code>
           sont définies dans votre fichier <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">.env</code>,
           puis exécutez <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">npx prisma db push</code>.
         </p>
-        <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-xs text-slate-500">{message}</p>
+        <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-xs text-slate-700">{message}</p>
       </div>
     </div>
   );

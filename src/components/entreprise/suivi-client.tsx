@@ -78,7 +78,7 @@ export interface JournalRow {
 }
 
 const TASK_STATUS: Record<TaskStatus, { label: string; cls: string }> = {
-  TODO: { label: "À faire", cls: "border-slate-300 bg-slate-100 text-slate-600" },
+  TODO: { label: "À faire", cls: "border-slate-300 bg-slate-100 text-slate-800" },
   IN_PROGRESS: { label: "En cours", cls: "border-brand/25 bg-brand-50 text-brand" },
   IN_REVIEW: { label: "En revue", cls: "border-gold/40 bg-gold-50 text-gold-dark" },
   DONE: { label: "Terminé", cls: "border-emerald-700/30 bg-emerald-700/10 text-emerald-800" },
@@ -151,10 +151,10 @@ export function SuiviClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">Missions &amp; Présences</h1>
-        <p className="mt-1 text-sm text-body">
+        <p className="mt-1 text-[13px] text-body">
           Tâches hebdomadaires, validation des feuilles de présence et journaux de bord de vos stagiaires.
         </p>
       </div>
@@ -169,7 +169,7 @@ export function SuiviClient({
             <IconCalendarCheck size={14} />
             Feuilles de présence
             {pendingPresences > 0 ? (
-              <Badge variant="outline" className="ml-1 border-gold/40 bg-gold-50 px-1 text-[10px] font-bold text-gold-dark">
+              <Badge variant="outline" className="ml-1 border-gold/40 bg-gold-50 px-1 text-[12px] font-bold text-gold-dark">
                 {pendingPresences}
               </Badge>
             ) : null}
@@ -229,18 +229,18 @@ export function SuiviClient({
                         >
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-sm font-semibold text-ink">{task.title}</p>
-                              <Badge variant="outline" className={cn("text-[10px] font-bold", TASK_STATUS[task.status]?.cls)}>
+                              <p className="text-[13px] font-semibold text-ink">{task.title}</p>
+                              <Badge variant="outline" className={cn("text-[12px] font-bold", TASK_STATUS[task.status]?.cls)}>
                                 {TASK_STATUS[task.status]?.label ?? task.status}
                               </Badge>
                               {task.aiSuggested ? (
-                                <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                                <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                                   IA
                                 </Badge>
                               ) : null}
                             </div>
                             {task.description ? <p className="mt-0.5 text-xs text-body">{task.description}</p> : null}
-                            <p className="mt-1 flex items-center gap-1 text-[10px] text-slate-400">
+                            <p className="mt-1 flex items-center gap-1 text-[12px] text-slate-400">
                               <IconClock size={11} />
                               Semaine {task.week}
                             </p>
@@ -295,21 +295,21 @@ export function SuiviClient({
           <Card className="border-slate-200/80 rounded-xl bg-white">
             <CardContent className="p-0">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-[13px]">
                   <thead>
                     <tr className="bg-slate-50/80 text-left">
-                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Stagiaire</th>
-                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Période</th>
-                      <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wide text-slate-500">Jours présents</th>
-                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Soumis le</th>
-                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Statut</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-500">Actions</th>
+                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Stagiaire</th>
+                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Période</th>
+                      <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wide text-slate-700">Jours présents</th>
+                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Soumis le</th>
+                      <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Statut</th>
+                      <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wide text-slate-700">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {presences.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="px-4 py-10 text-center text-sm text-body">
+                        <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-body">
                           Aucune feuille de présence enregistrée.
                         </td>
                       </tr>
@@ -318,7 +318,7 @@ export function SuiviClient({
                         <tr key={p.id} className="border-t border-slate-100 hover:bg-slate-50/60">
                           <td className="px-4 py-3">
                             <p className="font-semibold text-ink">{p.internName}</p>
-                            <p className="text-[11px] text-body">{p.position}</p>
+                            <p className="text-[13.5px] text-body">{p.position}</p>
                           </td>
                           <td className="px-4 py-3 text-body">{p.periodLabel}</td>
                           <td className="px-4 py-3 text-center font-bold text-ink">
@@ -329,7 +329,7 @@ export function SuiviClient({
                             <Badge
                               variant="outline"
                               className={cn(
-                                "text-[10px] font-bold",
+                                "text-[12px] font-bold",
                                 p.status === "VALIDEE"
                                   ? "border-emerald-700/30 bg-emerald-700/10 text-emerald-800"
                                   : p.status === "REJETEE"
@@ -376,7 +376,7 @@ export function SuiviClient({
                                 </Button>
                               </div>
                             ) : (
-                              <p className="text-right text-[11px] text-slate-400">Traitée</p>
+                              <p className="text-right text-[13.5px] text-slate-400">Traitée</p>
                             )}
                           </td>
                         </tr>
@@ -393,7 +393,7 @@ export function SuiviClient({
         <TabsContent value="journaux" className="space-y-4">
           {journals.length === 0 ? (
             <Card className="border-dashed border-slate-300 bg-white">
-              <CardContent className="py-12 text-center text-sm text-body">
+              <CardContent className="py-12 text-center text-[13px] text-body">
                 Aucun journal hebdomadaire soumis pour le moment.
               </CardContent>
             </Card>
@@ -441,16 +441,16 @@ function JournalCard({ journal }: { journal: JournalRow }) {
             <p className="font-bold text-ink">{journal.internName}</p>
             <p className="text-xs text-body">{journal.position}</p>
           </div>
-          <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+          <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
             Semaine {journal.week}
           </Badge>
         </div>
-        <p className="mt-3 whitespace-pre-line rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-body">
+        <p className="mt-3 whitespace-pre-line rounded-xl bg-slate-50 p-4 text-[13px] leading-relaxed text-body">
           {journal.content}
         </p>
 
         <div className="mt-3 rounded-xl border border-gold/25 bg-gold/5 p-3.5">
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+          <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
             <IconNotebook size={13} />
             Retour du tuteur
           </p>
@@ -461,7 +461,7 @@ function JournalCard({ journal }: { journal: JournalRow }) {
                 onChange={(e) => setFeedback(e.target.value)}
                 rows={3}
                 placeholder="Encouragez, corrigez ou orientez le stagiaire pour la semaine suivante…"
-                className="bg-white text-sm"
+                className="bg-white text-[13px]"
               />
               <div className="flex items-center gap-2">
                 <Button
@@ -506,7 +506,7 @@ function JournalCard({ journal }: { journal: JournalRow }) {
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="mt-2 text-[11px] font-semibold text-brand hover:underline"
+              className="mt-2 text-[13.5px] font-semibold text-brand hover:underline"
             >
               Modifier le retour
             </button>

@@ -41,7 +41,7 @@ export function PublicOfferCard({
           <h3 className="text-pretty text-[15px] font-bold leading-snug text-ink transition-colors group-hover:text-brand">
             {offer.title}
           </h3>
-          <p className="mt-0.5 truncate text-[13px] font-medium text-slate-500">
+          <p className="mt-0.5 truncate text-[13px] font-medium text-slate-700">
             {offer.company.name}
           </p>
         </div>
@@ -49,17 +49,17 @@ export function PublicOfferCard({
 
       {/* Badges : secteur + exclusivité / externe */}
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
-        <span className="inline-flex items-center rounded-full border border-brand/10 bg-brand/10 px-2.5 py-1 text-[11px] font-semibold text-brand">
+        <span className="inline-flex items-center rounded-full border border-brand/10 bg-brand/10 px-2.5 py-1 text-[13.5px] font-semibold text-brand">
           {offer.sector}
         </span>
         {offer.exclusiveAcronym && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[11px] font-semibold text-gold-dark">
+          <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[13.5px] font-semibold text-gold-dark">
             <IconLock size={12} />
             Exclusif {offer.exclusiveAcronym}
           </span>
         )}
         {offer.external && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+          <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-1 text-[13.5px] font-semibold text-slate-800">
             <IconExternalLink size={12} />
             Offre externe
           </span>
@@ -68,19 +68,19 @@ export function PublicOfferCard({
 
       {/* Métadonnées */}
       <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-[13px]">
-        <div className="flex items-center gap-1.5 text-slate-500">
+        <div className="flex items-center gap-1.5 text-slate-700">
           <IconMapPin size={15} className="shrink-0 text-brand/70" />
           <dd className="truncate font-medium">{offer.city}</dd>
         </div>
-        <div className="flex items-center gap-1.5 text-slate-500">
+        <div className="flex items-center gap-1.5 text-slate-700">
           <IconClock size={15} className="shrink-0 text-brand/70" />
           <dd className="font-medium">{offer.duration}</dd>
         </div>
-        <div className="flex items-center gap-1.5 text-slate-500">
+        <div className="flex items-center gap-1.5 text-slate-700">
           <IconBriefcase size={15} className="shrink-0 text-brand/70" />
           <dd className="truncate font-medium">{workModeLabel(offer.workMode)}</dd>
         </div>
-        <div className="flex items-center gap-1.5 text-slate-500">
+        <div className="flex items-center gap-1.5 text-slate-700">
           <IconCash size={15} className="shrink-0 text-brand/70" />
           <dd className="truncate font-medium">{offer.gratification || "À négocier"}</dd>
         </div>
@@ -92,7 +92,7 @@ export function PublicOfferCard({
           {offer.skills.slice(0, 3).map((skill) => (
             <span
               key={skill}
-              className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-500"
+              className="rounded-md bg-slate-100 px-2 py-1 text-[13.5px] font-medium text-slate-700"
             >
               {skill}
             </span>
@@ -105,7 +105,7 @@ export function PublicOfferCard({
         <PostulerButton offer={offer} studentAuthed={studentAuthed} />
         <DetailsButton offer={offer} />
       </div>
-      <p className="mt-2.5 text-[11px] text-slate-400">
+      <p className="mt-2.5 text-[13.5px] text-slate-400">
         {offer.postedLabel} · {contractTypeLabel(offer.contractType)}
       </p>
     </motion.article>

@@ -35,7 +35,7 @@ const LEVELS = ["Licence 1", "Licence 2", "Licence 3", "Master 1", "Master 2"];
 function NoteStars({ value }: { value: number }) {
   return (
     <span className="inline-flex items-center gap-1">
-      <span className={cn("text-sm font-bold", value >= 4 ? "text-emerald-700" : value >= 3 ? "text-gold-dark" : "text-red-600")}>
+      <span className={cn("text-[13px] font-bold", value >= 4 ? "text-emerald-700" : value >= 3 ? "text-gold-dark" : "text-red-600")}>
         {value}/5
       </span>
     </span>
@@ -106,7 +106,7 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Évaluations &amp; Jury</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Notes attribuées par les maîtres de stage en entreprise — {filtered.length} stage(s) terminé(s),
             moyenne {average}/5.
           </p>
@@ -158,7 +158,7 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
               </SelectContent>
             </Select>
             <div className="col-span-2 flex items-center justify-end sm:col-span-1">
-              <Badge variant="outline" className="border-gold/30 bg-gold-50 text-[11px] font-semibold text-gold-dark">
+              <Badge variant="outline" className="border-gold/30 bg-gold-50 text-[13.5px] font-semibold text-gold-dark">
                 <IconSchool size={12} className="mr-1" /> Moyenne : {average}/5
               </Badge>
             </div>
@@ -168,20 +168,20 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
             <Table>
               <TableHeader className="sticky top-0 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="text-xs font-semibold text-slate-500">Étudiant</TableHead>
-                  <TableHead className="hidden text-xs font-semibold text-slate-500 sm:table-cell">Stage</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-slate-500">Technique</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-slate-500">Ponctualité</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-slate-500">Autonomie</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-slate-500">Esprit d'équipe</TableHead>
-                  <TableHead className="text-center text-xs font-semibold text-slate-500">Moyenne</TableHead>
-                  <TableHead className="text-right text-xs font-semibold text-slate-500">Attestation</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Étudiant</TableHead>
+                  <TableHead className="hidden text-xs font-semibold text-slate-700 sm:table-cell">Stage</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-slate-700">Technique</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-slate-700">Ponctualité</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-slate-700">Autonomie</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-slate-700">Esprit d'équipe</TableHead>
+                  <TableHead className="text-center text-xs font-semibold text-slate-700">Moyenne</TableHead>
+                  <TableHead className="text-right text-xs font-semibold text-slate-700">Attestation</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filtered.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={8} className="py-8 text-center text-sm text-body">
+                    <TableCell colSpan={8} className="py-8 text-center text-[13px] text-body">
                       Aucune évaluation pour ces critères — les notes apparaissent après le premier stage terminé.
                     </TableCell>
                   </TableRow>
@@ -189,21 +189,21 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
                   filtered.map((e) => (
                     <TableRow key={e.id}>
                       <TableCell>
-                        <p className="text-sm font-semibold text-ink">{e.studentName}</p>
-                        <p className="text-[11px] text-body">
+                        <p className="text-[13px] font-semibold text-ink">{e.studentName}</p>
+                        <p className="text-[13.5px] text-body">
                           {e.matricule} · {e.departmentCode ?? "—"} · {e.level ?? "—"}
                         </p>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">
                         <p className="max-w-44 truncate text-xs text-ink">{e.position}</p>
-                        <p className="text-[11px] text-body">{e.companyName}</p>
+                        <p className="text-[13.5px] text-body">{e.companyName}</p>
                       </TableCell>
                       <TableCell className="text-center"><NoteStars value={e.technique} /></TableCell>
                       <TableCell className="text-center"><NoteStars value={e.ponctualite} /></TableCell>
                       <TableCell className="text-center"><NoteStars value={e.autonomie} /></TableCell>
                       <TableCell className="text-center"><NoteStars value={e.espritEquipe} /></TableCell>
                       <TableCell className="text-center">
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-sm font-bold text-brand">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[13px] font-bold text-brand">
                           <IconReportAnalytics size={12} />
                           {e.average}
                         </span>
@@ -214,13 +214,13 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
                             size="sm"
                             variant="outline"
                             onClick={() => setAttestationTarget(e)}
-                            className="h-8 gap-1 rounded-lg border-gold/40 px-2 text-[11px] font-semibold text-gold-dark hover:bg-gold-50"
+                            className="h-8 gap-1 rounded-lg border-gold/40 px-2 text-[13.5px] font-semibold text-gold-dark hover:bg-gold-50"
                           >
                             <IconAward size={12} />
                             Attestation
                           </Button>
                         ) : (
-                          <span className="text-[10px] text-slate-300">—</span>
+                          <span className="text-[12px] text-slate-300">—</span>
                         )}
                       </TableCell>
                     </TableRow>
@@ -254,7 +254,7 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
               <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs leading-relaxed text-body">
                 {attestationTarget.attestationContent}
               </div>
-              <div className="grid grid-cols-2 gap-2 text-center text-[11px]">
+              <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
                 <div className="rounded-xl bg-slate-50 p-2.5">
                   <p className="font-bold text-ink">{attestationTarget.average}/5</p>
                   <p className="text-slate-400">Moyenne entreprise</p>
@@ -281,7 +281,7 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
         </DialogContent>
       </Dialog>
 
-      <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+      <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
         <IconFileText size={12} />
         Le PV Jury CSV s&apos;ouvre dans Excel (séparateur « ; », encodage UTF-8 BOM). Les attestations sont générées par
         l&apos;entreprise à la fin du stage.

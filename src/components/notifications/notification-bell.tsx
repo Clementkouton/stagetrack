@@ -98,6 +98,7 @@ export function NotificationBell() {
 
   // Poll léger toutes les 30 s + rafraîchissement au retour sur l'onglet.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void refresh();
     const timer = window.setInterval(() => void refresh(), POLL_INTERVAL_MS);
     const onVisible = (): void => {
@@ -190,12 +191,12 @@ export function NotificationBell() {
           "relative inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors",
           unread > 0
             ? "border-gold/40 bg-gold/10 text-brand hover:bg-gold/20"
-            : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50 hover:text-brand",
+            : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-brand",
         )}
       >
         <IconBell size={17} stroke={2} />
         {unread > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8A02E] px-1 text-[10px] font-bold text-white shadow">
+          <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B8A02E] px-1 text-[12px] font-bold text-white shadow">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -208,9 +209,9 @@ export function NotificationBell() {
           className="absolute right-0 top-11 z-50 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-brand/10"
         >
           <div className="flex items-center justify-between border-b border-slate-100 bg-[#0B3B70] px-4 py-3">
-            <span className="text-sm font-bold text-white">Notifications</span>
+            <span className="text-[13px] font-bold text-white">Notifications</span>
             {unread > 0 && (
-              <span className="rounded-full bg-[#B8A02E] px-2 py-0.5 text-[11px] font-bold text-white">
+              <span className="rounded-full bg-[#B8A02E] px-2 py-0.5 text-[13.5px] font-bold text-white">
                 {unread} non lue{unread > 1 ? "s" : ""}
               </span>
             )}
@@ -218,7 +219,7 @@ export function NotificationBell() {
 
           <div className="max-h-80 overflow-y-auto">
             {items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-sm text-slate-400">
+              <p className="px-4 py-8 text-center text-[13px] text-slate-400">
                 Aucune notification pour l&apos;instant.
               </p>
             ) : (
@@ -239,7 +240,7 @@ export function NotificationBell() {
                           className={cn(
                             "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
                             item.read
-                              ? "bg-slate-100 text-slate-500"
+                              ? "bg-slate-100 text-slate-700"
                               : "bg-brand/10 text-brand",
                           )}
                         >
@@ -257,11 +258,11 @@ export function NotificationBell() {
                             >
                               {item.title}
                             </span>
-                            <span className="shrink-0 text-[10px] text-slate-400">
+                            <span className="shrink-0 text-[12px] text-slate-400">
                               {item.agoLabel}
                             </span>
                           </span>
-                          <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-slate-500">
+                          <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-slate-700">
                             {item.message}
                           </span>
                         </span>
@@ -290,7 +291,7 @@ export function NotificationBell() {
               type="button"
               onClick={() => void reloadAll()}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-brand disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 transition-colors hover:text-brand disabled:opacity-40"
             >
               <IconEyeOff size={14} className={loading ? "animate-pulse" : undefined} />
               {loading ? "Actualisation…" : "Actualiser"}

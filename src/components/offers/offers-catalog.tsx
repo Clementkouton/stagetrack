@@ -107,7 +107,7 @@ export function OffersCatalog({
   };
 
   const selectTrigger =
-    "h-11 w-full rounded-xl border-slate-200/80 bg-slate-50/60 text-sm text-ink focus-visible:ring-brand/20";
+    "h-11 w-full rounded-xl border-slate-200/80 bg-slate-50/60 text-[13px] text-ink focus-visible:ring-brand/20";
 
   return (
     <div>
@@ -126,7 +126,7 @@ export function OffersCatalog({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Mot-clé, compétence, entreprise… (ex. React, comptabilité, Orange)"
-              className="h-11 w-full rounded-xl border border-slate-200/80 bg-slate-50/60 pl-10 pr-3 text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-brand/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+              className="h-11 w-full rounded-xl border border-slate-200/80 bg-slate-50/60 pl-10 pr-3 text-[13px] text-ink placeholder:text-slate-400 transition-colors focus:border-brand/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
             />
           </label>
 
@@ -213,7 +213,7 @@ export function OffersCatalog({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-2">
             <IconAdjustmentsHorizontal size={14} className="text-slate-400" />
-            <p className="text-xs text-slate-500" aria-live="polite">
+            <p className="text-xs text-slate-700" aria-live="polite">
               <span className="font-bold text-brand">{filtered.length}</span> offre
               {filtered.length > 1 ? "s" : ""} correspond
               {filtered.length > 1 ? "ent" : ""} à votre recherche
@@ -256,14 +256,14 @@ export function OffersCatalog({
             <IconSearchOff size={26} />
           </span>
           <h3 className="mt-4 text-lg font-bold text-ink">Aucune offre ne correspond</h3>
-          <p className="mt-1.5 max-w-sm text-sm text-body">
+            <p className="mt-1.5 max-w-sm text-[13px] text-body">
             Essayez d&apos;élargir votre recherche : changez de mot-clé ou réinitialisez
             les filtres actifs pour voir les {offers.length} offres disponibles.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
           >
             <IconRotate size={15} />
             Réinitialiser les filtres

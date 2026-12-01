@@ -70,7 +70,7 @@ const OFFER_STATUS_LABELS: Record<string, string> = {
 
 const OFFER_STATUS_CLASS: Record<string, string> = {
   PUBLIEE: "border-emerald-700/30 bg-emerald-700/10 text-emerald-800",
-  BROUILLON: "border-slate-300 bg-slate-100 text-slate-600",
+  BROUILLON: "border-slate-300 bg-slate-100 text-slate-800",
   POURVUE: "border-gold/40 bg-gold-50 text-gold-dark",
 };
 
@@ -135,14 +135,14 @@ export function HistoriqueClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
+    <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-ink">
             <IconHistory size={24} className="text-brand" />
             Historique &amp; Archives
           </h1>
-          <p className="mt-1 text-sm text-body">
+          <p className="mt-1 text-[13px] text-body">
             Bilan annuel RH : offres clôturées, promotions d&apos;anciens stagiaires et vivier de recrutement.
           </p>
         </div>
@@ -177,32 +177,32 @@ export function HistoriqueClient({
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card className="rounded-xl border-slate-200/80 bg-white">
           <CardContent className="p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+            <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
               <IconBriefcase size={12} className="text-brand" />
               Offres archivées
             </p>
             <p className="mt-1.5 text-2xl font-extrabold text-ink">{stats.total}</p>
-            <p className="text-[11px] text-body">{stats.pourvues} clôturée(s) — pourvue(s)</p>
+            <p className="text-[13.5px] text-body">{stats.pourvues} clôturée(s) — pourvue(s)</p>
           </CardContent>
         </Card>
         <Card className="rounded-xl border-slate-200/80 bg-white">
           <CardContent className="p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+            <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
               <IconUsersGroup size={12} className="text-brand" />
               Anciens stagiaires
             </p>
             <p className="mt-1.5 text-2xl font-extrabold text-ink">{interns.length}</p>
-            <p className="text-[11px] text-body">{stats.evaluated} évaluation(s) finalisée(s)</p>
+            <p className="text-[13.5px] text-body">{stats.evaluated} évaluation(s) finalisée(s)</p>
           </CardContent>
         </Card>
         <Card className="rounded-xl border-gold/40 bg-gold-50">
           <CardContent className="p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+            <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
               <IconSparkles size={12} />
               Vivier à recruter
             </p>
             <p className="mt-1.5 text-2xl font-extrabold text-gold-dark">{stats.vivier}</p>
-            <p className="text-[11px] text-body">profils marqués CDI / CDD</p>
+            <p className="text-[13.5px] text-body">profils marqués CDI / CDD</p>
           </CardContent>
         </Card>
         <Card className="rounded-xl border-slate-200/80 bg-white">
@@ -211,7 +211,7 @@ export function HistoriqueClient({
               <Label htmlFor="vivier-filter" className="text-xs font-semibold leading-snug">
                 Vivier à recruter (CDI/CDD)
               </Label>
-              <p className="text-[11px] text-body">N&apos;afficher que les profils vivier</p>
+              <p className="text-[13.5px] text-body">N&apos;afficher que les profils vivier</p>
             </div>
             <Switch
               id="vivier-filter"
@@ -226,7 +226,7 @@ export function HistoriqueClient({
       {/* Offres clôturées / archivées */}
       <Card className="rounded-xl border-slate-200/80 bg-white">
         <CardContent className="p-6">
-          <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+          <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
             <IconBriefcase size={16} className="text-brand" />
             Offres de stage ({selectedYear === "ALL" ? "toutes promotions" : selectedYear})
           </p>
@@ -234,17 +234,17 @@ export function HistoriqueClient({
             <Table>
               <TableHeader>
                 <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="min-w-[200px] text-xs font-bold uppercase tracking-wide text-slate-500">Offre</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Période</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Localisation</TableHead>
-                  <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-500">Candidatures</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Statut d&apos;archivage</TableHead>
+                  <TableHead className="min-w-[200px] text-xs font-bold uppercase tracking-wide text-slate-700">Offre</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Période</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Localisation</TableHead>
+                  <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-700">Candidatures</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Statut d&apos;archivage</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {offers.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="py-8 text-center text-sm text-body">
+                    <TableCell colSpan={5} className="py-8 text-center text-[13px] text-body">
                       Aucune offre archivée sur cette période.
                     </TableCell>
                   </TableRow>
@@ -253,25 +253,25 @@ export function HistoriqueClient({
                     <TableRow key={offer.id} className="hover:bg-slate-50/60">
                       <TableCell>
                         <p className="font-semibold text-ink">{offer.title}</p>
-                        <p className="text-[11px] text-body">{offer.sector} · {offer.duration}</p>
+                        <p className="text-[13.5px] text-body">{offer.sector} · {offer.duration}</p>
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-col items-start gap-1">
-                          <Badge variant="outline" className="border-slate-200 bg-slate-50 text-[10px] font-semibold text-slate-500">
+                          <Badge variant="outline" className="border-slate-200 bg-slate-50 text-[12px] font-semibold text-slate-700">
                             {offer.academicYear}
                           </Badge>
                           {offer.exclusiveAcronym ? (
-                            <Badge variant="outline" className="gap-1 border-gold/50 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                            <Badge variant="outline" className="gap-1 border-gold/50 bg-gold-50 text-[12px] font-bold text-gold-dark">
                               <IconBuilding size={10} />
                               Priorité {offer.exclusiveAcronym}
                             </Badge>
                           ) : null}
                         </div>
                       </TableCell>
-                      <TableCell className="text-sm text-body">{offer.city}</TableCell>
-                      <TableCell className="text-center text-sm font-semibold text-ink">{offer.candidateCount}</TableCell>
+                      <TableCell className="text-[13px] text-body">{offer.city}</TableCell>
+                      <TableCell className="text-center text-[13px] font-semibold text-ink">{offer.candidateCount}</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className={cn("text-[11px] font-bold", OFFER_STATUS_CLASS[offer.status])}>
+                        <Badge variant="outline" className={cn("text-[13.5px] font-bold", OFFER_STATUS_CLASS[offer.status])}>
                           {OFFER_STATUS_LABELS[offer.status] ?? offer.status}
                         </Badge>
                       </TableCell>
@@ -287,7 +287,7 @@ export function HistoriqueClient({
       {/* Anciens stagiaires */}
       <Card className="rounded-xl border-slate-200/80 bg-white">
         <CardContent className="p-6">
-          <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+          <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
             <IconUsersGroup size={16} className="text-brand" />
             Promotions d&apos;anciens stagiaires ({filteredInterns.length})
             {vivierOnly ? " — vivier uniquement" : ""}
@@ -296,18 +296,18 @@ export function HistoriqueClient({
             <Table>
               <TableHeader>
                 <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="min-w-[180px] text-xs font-bold uppercase tracking-wide text-slate-500">Stagiaire</TableHead>
-                  <TableHead className="min-w-[160px] text-xs font-bold uppercase tracking-wide text-slate-500">Période</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Université</TableHead>
-                  <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-500">Note /5</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Recommandation</TableHead>
-                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-500">Vivier</TableHead>
+                  <TableHead className="min-w-[180px] text-xs font-bold uppercase tracking-wide text-slate-700">Stagiaire</TableHead>
+                  <TableHead className="min-w-[160px] text-xs font-bold uppercase tracking-wide text-slate-700">Période</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Université</TableHead>
+                  <TableHead className="text-center text-xs font-bold uppercase tracking-wide text-slate-700">Note /5</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Recommandation</TableHead>
+                  <TableHead className="text-xs font-bold uppercase tracking-wide text-slate-700">Vivier</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredInterns.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="py-8 text-center text-sm text-body">
+                    <TableCell colSpan={6} className="py-8 text-center text-[13px] text-body">
                       {interns.length === 0
                         ? "Aucun ancien stagiaire archivé sur cette période."
                         : "Aucun profil vivier sur cette période — désactivez le filtre."}
@@ -323,23 +323,23 @@ export function HistoriqueClient({
                       <TableRow key={intern.id} className="hover:bg-slate-50/60">
                         <TableCell>
                           <p className="font-semibold text-ink">{intern.name}</p>
-                          <p className="text-[11px] text-body">{intern.matricule} · {intern.position}</p>
+                          <p className="text-[13.5px] text-body">{intern.matricule} · {intern.position}</p>
                         </TableCell>
                         <TableCell className="text-xs text-body">
                           {formatDateFr(intern.startDate)}
                           <span className="block">{formatDateFr(intern.endDate)}</span>
                         </TableCell>
-                        <TableCell className="text-sm text-body">{intern.university}</TableCell>
+                        <TableCell className="text-[13px] text-body">{intern.university}</TableCell>
                         <TableCell className="text-center">
                           {average !== null ? (
-                            <span className="text-sm font-bold text-ink">{average.toFixed(1)}/5</span>
+                            <span className="text-[13px] font-bold text-ink">{average.toFixed(1)}/5</span>
                           ) : (
                             <span className="text-xs text-slate-400">Non évalué</span>
                           )}
                         </TableCell>
                         <TableCell>
                           {intern.evaluation ? (
-                            <Badge variant="outline" className={cn("text-[10px] font-bold", recommandation?.cls)}>
+                            <Badge variant="outline" className={cn("text-[12px] font-bold", recommandation?.cls)}>
                               {recommandation?.label ?? intern.evaluation.recommandation}
                             </Badge>
                           ) : (
@@ -348,7 +348,7 @@ export function HistoriqueClient({
                         </TableCell>
                         <TableCell>
                           {intern.vivierTag ? (
-                            <Badge variant="outline" className="gap-1 border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                            <Badge variant="outline" className="gap-1 border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                               <IconSparkles size={10} />
                               À recruter
                             </Badge>

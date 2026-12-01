@@ -169,13 +169,13 @@ export function CoachCarriereSheet({ open, onOpenChange }: { open: boolean; onOp
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-[85%] rounded-2xl rounded-br-sm bg-brand px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm"
-                      : "max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-3.5 py-3 text-sm leading-relaxed text-body shadow-sm"
+                      ? "max-w-[85%] rounded-2xl rounded-br-sm bg-brand px-3.5 py-2.5 text-[13px] leading-relaxed text-white shadow-sm"
+                      : "max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white px-3.5 py-3 text-[13px] leading-relaxed text-body shadow-sm"
                   }
                 >
                   <span className="sr-only">{m.role === "user" ? "Vous :" : "Coach :"}</span>
                   {m.role === "assistant" ? (
-                    <div className="prose-sm [&_li]:ml-4 [&_li]:list-disc [&_ol]:list-decimal [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-ink [&_h3]:mb-1 [&_h3]:text-sm [&_h3]:font-bold [&_h3]:text-ink">
+                    <div className="prose-sm [&_li]:ml-4 [&_li]:list-disc [&_ol]:list-decimal [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-ink [&_h3]:mb-1 [&_h3]:text-[13px] [&_h3]:font-bold [&_h3]:text-ink">
                       <ReactMarkdown>{m.content}</ReactMarkdown>
                     </div>
                   ) : (
@@ -185,7 +185,7 @@ export function CoachCarriereSheet({ open, onOpenChange }: { open: boolean; onOp
                     <div className="mt-2 flex items-center gap-1.5 border-t border-slate-100 pt-2">
                       <Badge
                         variant="outline"
-                        className={`h-5 px-1.5 text-[10px] font-medium ${
+                        className={`h-5 px-1.5 text-[12px] font-medium ${
                           m.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand"
                         }`}
                       >
@@ -197,7 +197,7 @@ export function CoachCarriereSheet({ open, onOpenChange }: { open: boolean; onOp
               </div>
             ))}
             {loading ? (
-              <div className="flex items-center gap-2 text-sm text-body">
+              <div className="flex items-center gap-2 text-[13px] text-body">
                 <IconLoader2 size={18} className="animate-spin text-brand" />
                 Le coach rédige une réponse…
               </div>
@@ -211,7 +211,7 @@ export function CoachCarriereSheet({ open, onOpenChange }: { open: boolean; onOp
                       key={qp.label}
                       type="button"
                       onClick={() => void send(qp.message)}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-left text-sm font-medium text-ink shadow-sm transition-colors hover:border-brand/40 hover:bg-brand-50"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-left text-[13px] font-medium text-ink shadow-sm transition-colors hover:border-brand/40 hover:bg-brand-50"
                     >
                       <span className="flex items-center gap-2">
                         <IconSparkles size={15} className="shrink-0 text-gold" />
@@ -239,7 +239,7 @@ export function CoachCarriereSheet({ open, onOpenChange }: { open: boolean; onOp
               }}
               placeholder="Posez une question carrière, CV, entretien…"
               rows={2}
-              className="min-h-[44px] flex-1 resize-none text-sm"
+              className="min-h-[44px] flex-1 resize-none text-[13px]"
               aria-label="Message pour le Coach Carrière IA"
             />
             <Button
@@ -252,7 +252,7 @@ export function CoachCarriereSheet({ open, onOpenChange }: { open: boolean; onOp
               {loading ? <IconLoader2 size={18} className="animate-spin" /> : <IconSend size={18} />}
             </Button>
           </div>
-          <p className="mt-2 flex items-center gap-1 text-[11px] text-slate-400">
+          <p className="mt-2 flex items-center gap-1 text-[13.5px] text-slate-400">
             <IconUserCircle size={13} />
             Entrée pour envoyer · Maj+Entrée pour un saut de ligne
           </p>

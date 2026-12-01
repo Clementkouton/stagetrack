@@ -277,7 +277,7 @@ function PasswordStrengthMeter({ password }: { password: string }) {
       </div>
       <span
         className={cn(
-          "w-20 text-right text-[11px] font-bold",
+          "w-20 text-right text-[13.5px] font-bold",
           STRENGTH_TEXT[strength.score - 1],
         )}
       >

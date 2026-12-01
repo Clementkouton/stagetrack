@@ -73,39 +73,39 @@ function AttachmentConfirmation({
 }) {
   return (
     <div className="rounded-2xl border-2 border-brand/25 bg-gradient-to-br from-brand-50 to-gold-50 p-4 sm:p-5">
-      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-emerald-800">
+      <p className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-wide text-emerald-800">
         <IconCircleCheck size={15} />
         Rattachement académique confirmé
       </p>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-brand/20 bg-white p-3.5">
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+          <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
             <IconSchool size={12} className="text-brand" /> Établissement
           </p>
-          <p className="mt-1 text-sm font-bold leading-snug text-ink">{result.universityName}</p>
+          <p className="mt-1 text-[13px] font-bold leading-snug text-ink">{result.universityName}</p>
           <p className="text-xs text-body">
             {result.universityAcronym}
             {result.universityCity ? ` · ${result.universityCity}` : ""}
           </p>
         </div>
         <div className="rounded-xl border border-gold/30 bg-white p-3.5">
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+          <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
             <IconSparkles size={12} className="text-gold" /> Département &amp; Spécialité
           </p>
-          <p className="mt-1 text-sm font-bold leading-snug text-ink">{result.departmentName}</p>
+          <p className="mt-1 text-[13px] font-bold leading-snug text-ink">{result.departmentName}</p>
           <p className="text-xs text-body">
             {result.specialty} · {result.level}
           </p>
         </div>
       </div>
       <div className="mt-3 rounded-xl border border-emerald-700/30 bg-emerald-50 p-3.5">
-        <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-emerald-800">
+        <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-emerald-800">
           <IconShieldCheck size={13} /> Chef de Département assigné automatiquement
         </p>
         {result.head ? (
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="text-sm font-bold text-ink">{result.head.fullName}</p>
-            <Badge variant="outline" className="rounded-lg border-emerald-700/30 bg-white text-[10px] font-semibold text-emerald-800">
+            <p className="text-[13px] font-bold text-ink">{result.head.fullName}</p>
+            <Badge variant="outline" className="rounded-lg border-emerald-700/30 bg-white text-[12px] font-semibold text-emerald-800">
               {result.head.title}
             </Badge>
             <a href={`mailto:${result.head.email}`} className="flex items-center gap-1 text-xs font-semibold text-brand underline-offset-2 hover:underline">
@@ -199,7 +199,7 @@ function PasswordChangeCard() {
         onChange={(e) => setter(e.target.value)}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className="h-10 rounded-xl pr-10 text-sm"
+        className="h-10 rounded-xl pr-10 text-[13px]"
       />
       <button
         type="button"
@@ -217,7 +217,7 @@ function PasswordChangeCard() {
     <Card className="border-slate-200/80 shadow-sm">
       <CardContent className="space-y-3.5 p-4 sm:p-5">
         <div>
-          <h2 className="text-sm font-bold text-ink">Sécurité du compte</h2>
+          <h2 className="text-[13px] font-bold text-ink">Sécurité du compte</h2>
           <p className="text-xs text-body">
             Changez votre mot de passe régulièrement — 8 caractères minimum, avec lettres et chiffres.
           </p>
@@ -419,7 +419,7 @@ export function ProfilClient({
     <div className="mx-auto max-w-5xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">{isDirectHire ? "Mon profil" : "Mon profil académique"}</h1>
-        <p className="text-sm text-body">Votre carte d&apos;identité StageTrack, visible par les recruteurs.</p>
+        <p className="text-[13px] text-body">Votre carte d&apos;identité StageTrack, visible par les recruteurs.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
@@ -457,14 +457,14 @@ export function ProfilClient({
               </div>
             </div>
             <div className="mt-4 rounded-xl border border-gold/40 bg-gold/10 p-3">
-              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-gold">
+              <p className="flex items-center gap-1.5 text-[13.5px] font-bold uppercase tracking-wide text-gold">
                 <IconShieldCheck size={14} /> Matricule vérifié
               </p>
               <p className="mt-1 flex items-center gap-2 text-lg font-bold tracking-wide text-white">
                 <IconIdBadge size={18} className="text-gold" />
                 {profile.matricule}
               </p>
-              <p className="mt-1 text-[10px] text-white/60">Détecté automatiquement à la connexion — non modifiable.</p>
+              <p className="mt-1 text-[12px] text-white/60">Détecté automatiquement à la connexion — non modifiable.</p>
             </div>
           </div>
           <CardContent className="space-y-3 p-4 sm:p-5">
@@ -472,7 +472,7 @@ export function ProfilClient({
               <IconSchool size={17} className="mt-0.5 shrink-0 text-brand" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Établissement rattaché</p>
-                <p className="text-sm font-semibold text-ink">
+                <p className="text-[13px] font-semibold text-ink">
                   {isDirectHire && !confirmation ? "Stage professionnel (Hors université)" : schoolLabel}
                 </p>
                 {selectedUniversity?.city ? <p className="text-xs text-body">{selectedUniversity.city} · Bénin</p> : null}
@@ -485,12 +485,12 @@ export function ProfilClient({
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Chef de Département</p>
                 {(confirmation?.head ?? currentHead) ? (
                   <>
-                    <p className="text-sm font-semibold text-ink">{(confirmation?.head ?? currentHead)?.fullName}</p>
+                    <p className="text-[13px] font-semibold text-ink">{(confirmation?.head ?? currentHead)?.fullName}</p>
                     <p className="truncate text-xs text-body">{(confirmation?.head ?? currentHead)?.title}</p>
                     <p className="truncate text-xs text-body">{(confirmation?.head ?? currentHead)?.email}</p>
                   </>
                 ) : (
-                  <p className="text-sm italic text-body">Sélectionnez votre département pour l&apos;identifier automatiquement.</p>
+                    <p className="text-[13px] italic text-body">Sélectionnez votre département pour l&apos;identifier automatiquement.</p>
                 )}
               </div>
             </div>
@@ -499,7 +499,7 @@ export function ProfilClient({
               <IconSparkles size={17} className="mt-0.5 shrink-0 text-gold" />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Activité StageTrack</p>
-                <p className="text-sm font-semibold text-ink">{candidatureCount} candidature{candidatureCount > 1 ? "s" : ""} via la plateforme</p>
+                <p className="text-[13px] font-semibold text-ink">{candidatureCount} candidature{candidatureCount > 1 ? "s" : ""} via la plateforme</p>
               </div>
             </div>
           </CardContent>
@@ -531,7 +531,7 @@ export function ProfilClient({
                 />
               </button>
               {attachOpen ? (
-                <p className="mt-2.5 rounded-lg bg-white p-2.5 text-[11px] leading-relaxed text-body">
+                <p className="mt-2.5 rounded-lg bg-white p-2.5 text-[13.5px] leading-relaxed text-body">
                   Le formulaire « Parcours académique » ci-dessous vous permet de choisir votre université, votre
                   département et votre spécialité. Votre stage professionnel en cours sera rattaché au département choisi
                   (avec validation académique : Chef de Département, Maître de Mémoire et soutenance).
@@ -544,7 +544,7 @@ export function ProfilClient({
           <Card className="border-slate-200/80 shadow-sm">
             <CardContent className="space-y-4 p-4 sm:p-5">
               <div>
-                <h2 className="text-sm font-bold text-ink">Parcours académique</h2>
+                <h2 className="text-[13px] font-bold text-ink">Parcours académique</h2>
                 <p className="text-xs text-body">
                   {isDirectHire
                     ? "Optionnel : choisissez votre établissement, votre département et votre niveau pour basculer vers un parcours universitaire."
@@ -556,7 +556,7 @@ export function ProfilClient({
                 <div>
                   <Label className="text-xs font-semibold text-ink">1 · Université / Institut</Label>
                   <Select value={universityId || undefined} onValueChange={onUniversityChange}>
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-sm">
+                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
                       <SelectValue placeholder="Choisir votre établissement" />
                     </SelectTrigger>
                     <SelectContent className="max-h-64">
@@ -575,7 +575,7 @@ export function ProfilClient({
                     onValueChange={onDepartmentChange}
                     disabled={!selectedUniversity || selectedUniversity.departments.length === 0}
                   >
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-sm">
+                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
                       <SelectValue
                         placeholder={
                           !selectedUniversity
@@ -598,7 +598,7 @@ export function ProfilClient({
                 <div>
                   <Label className="text-xs font-semibold text-ink">3 · Spécialité</Label>
                   <Select value={specialty || undefined} onValueChange={setSpecialty} disabled={!selectedDepartment}>
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-sm">
+                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
                       <SelectValue placeholder={selectedDepartment ? "Choisir une spécialité" : "Choisir d'abord un département"} />
                     </SelectTrigger>
                     <SelectContent className="max-h-64">
@@ -613,7 +613,7 @@ export function ProfilClient({
                 <div>
                   <Label className="text-xs font-semibold text-ink">4 · Niveau d&apos;études</Label>
                   <Select value={level} onValueChange={setLevel}>
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-sm">
+                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
                       <SelectValue placeholder="Choisir un niveau" />
                     </SelectTrigger>
                     <SelectContent className="max-h-64">
@@ -628,7 +628,7 @@ export function ProfilClient({
               </div>
 
               <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[13.5px] text-slate-400">
                   {cascadeDirty ? "Nouveau rattachement à confirmer" : "Rattachement à jour"} — vos stages actifs suivent
                   automatiquement votre département.
                 </p>
@@ -654,7 +654,7 @@ export function ProfilClient({
           <Card className="border-slate-200/80 shadow-sm">
             <CardContent className="space-y-4 p-4 sm:p-5">
               <div>
-                <h2 className="text-sm font-bold text-ink">Informations &amp; compétences</h2>
+                <h2 className="text-[13px] font-bold text-ink">Informations &amp; compétences</h2>
                 <p className="text-xs text-body">Ces informations accompagnent chacune de vos candidatures.</p>
               </div>
 
@@ -666,7 +666,7 @@ export function ProfilClient({
                     value={fieldOfStudy}
                     onChange={(e) => setFieldOfStudy(e.target.value)}
                     placeholder="Ex. Génie Logiciel"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                    className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
                 <div>
@@ -678,7 +678,7 @@ export function ProfilClient({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+229 97 41 25 36"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                    className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -690,7 +690,7 @@ export function ProfilClient({
                     value={cvUrl}
                     onChange={(e) => setCvUrl(e.target.value)}
                     placeholder="https://…"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                    className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
               </div>
@@ -713,7 +713,7 @@ export function ProfilClient({
                       }
                     }}
                     placeholder="Ex. React, SQL, Figma…"
-                    className="h-10 flex-1 rounded-xl text-sm"
+                    className="h-10 flex-1 rounded-xl text-[13px]"
                   />
                   <Button type="button" onClick={addSkill} className="h-10 w-10 shrink-0 rounded-xl bg-brand p-0 text-white hover:bg-brand-dark" aria-label="Ajouter la compétence">
                     <IconPlus size={16} />
@@ -745,7 +745,7 @@ export function ProfilClient({
               </div>
 
               <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[13.5px] text-slate-400">
                   {hasChanges ? "Modifications non enregistrées" : "Profil à jour"}
                 </p>
                 <Button

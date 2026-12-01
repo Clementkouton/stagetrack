@@ -51,11 +51,11 @@ export default async function MaitreDashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Tableau de bord</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             {ctx.universityAcronym} — {ctx.memberTitle ?? "Maître de Mémoire"} · {ctx.memberName}
           </p>
         </div>
-        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[11px] text-gold-dark">
+        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[13.5px] text-gold-dark">
           Espace Maître de Mémoire
         </Badge>
       </div>
@@ -70,7 +70,7 @@ export default async function MaitreDashboardPage() {
               </span>
               <p className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{kpi.value}</p>
               <p className="mt-0.5 text-xs font-semibold text-ink">{kpi.label}</p>
-              <p className="text-[11px] text-body">{kpi.hint}</p>
+              <p className="text-[13.5px] text-body">{kpi.hint}</p>
             </CardContent>
           </Card>
         ))}
@@ -79,7 +79,7 @@ export default async function MaitreDashboardPage() {
       {/* --------------------- Actions prioritaires --------------------- */}
       <Card className="border-slate-200/80 shadow-sm">
         <CardContent className="p-4 sm:p-5">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
+          <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink">
             <IconSparkles size={16} className="text-gold" />
             Mémoires à traiter en priorité
           </h2>
@@ -103,9 +103,9 @@ export default async function MaitreDashboardPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-xs font-semibold text-ink">{s.studentName}</span>
-                    <span className="block truncate text-[11px] text-body">{s.thesisTitle ?? "Thème non soumis"}</span>
+                    <span className="block truncate text-[13.5px] text-body">{s.thesisTitle ?? "Thème non soumis"}</span>
                   </span>
-                  <Badge variant="outline" className="shrink-0 border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                  <Badge variant="outline" className="shrink-0 border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                     {s.thesisStatus === "A_VALIDER" ? "Thème à valider" : "Révision demandée"}
                   </Badge>
                 </Link>

@@ -209,7 +209,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
         <Card className="border-slate-200/80 shadow-sm">
           <CardContent className="py-12 text-center">
             <IconSparkles size={30} className="mx-auto text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">Aucune offre disponible pour le Studio IA</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucune offre disponible pour le Studio IA</p>
             <p className="mt-1 text-xs text-body">Le Studio analyse votre profil par rapport à une offre cible — revenez dès la publication d&apos;une nouvelle offre.</p>
           </CardContent>
         </Card>
@@ -221,7 +221,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
     <div className="mx-auto max-w-5xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Studio Carrière IA</h1>
-        <p className="text-sm text-body">CV, lettres et entretiens propulsés par Groq — entraînez-vous comme si c&apos;était le vrai.</p>
+        <p className="text-[13px] text-body">CV, lettres et entretiens propulsés par Groq — entraînez-vous comme si c&apos;était le vrai.</p>
       </div>
 
       <Card className="border-slate-200/80 shadow-sm">
@@ -230,12 +230,12 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Offre cible</p>
               <Select value={offerId} onValueChange={setOfferId}>
-                <SelectTrigger className="mt-1.5 h-10 w-full rounded-xl text-sm" aria-label="Choisir l'offre cible">
+                <SelectTrigger className="mt-1.5 h-10 w-full rounded-xl text-[13px]" aria-label="Choisir l'offre cible">
                   <SelectValue placeholder="Choisir une offre" />
                 </SelectTrigger>
                 <SelectContent>
                   {offers.map((offer) => (
-                    <SelectItem key={offer.id} value={offer.id} className="text-sm">
+                    <SelectItem key={offer.id} value={offer.id} className="text-[13px]">
                       {offer.title} — {offer.company}
                     </SelectItem>
                   ))}
@@ -245,7 +245,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
             {selectedOffer ? (
               <div className="flex shrink-0 flex-wrap gap-1.5">
                 {selectedOffer.skills.slice(0, 5).map((skill) => (
-                  <Badge key={skill} variant="secondary" className="rounded-md bg-brand-50 text-[10px] text-brand">
+                  <Badge key={skill} variant="secondary" className="rounded-md bg-brand-50 text-[12px] text-brand">
                     {skill}
                   </Badge>
                 ))}
@@ -257,13 +257,13 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
 
       <Tabs defaultValue="cv" className="w-full">
         <TabsList className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
-          <TabsTrigger value="cv" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="cv" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconRefresh size={14} /> Optimiseur de CV
           </TabsTrigger>
-          <TabsTrigger value="lettre" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="lettre" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconSparkles size={14} /> Lettre de motivation
           </TabsTrigger>
-          <TabsTrigger value="entretien" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="entretien" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconMessageChatbot size={14} /> Simulateur d&apos;entretien
           </TabsTrigger>
         </TabsList>
@@ -274,7 +274,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
             <CardContent className="space-y-4 p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-bold text-ink sm:text-base">Optimiseur de CV</h2>
+                  <h2 className="text-[13px] font-bold text-ink sm:text-base">Optimiseur de CV</h2>
                   <p className="text-xs text-body">Analyse des compétences manquantes et résumé optimisé pour « {selectedOffer?.title} ».</p>
                 </div>
                 <Button onClick={() => void runCvAnalysis()} disabled={cvLoading} className="h-9 gap-1.5 rounded-xl bg-gold text-xs font-bold text-brand hover:bg-gold-dark">
@@ -286,7 +286,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
               {cvResult ? (
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline" className={cn("text-[10px]", cvResult.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
+                    <Badge variant="outline" className={cn("text-[12px]", cvResult.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
                       {cvResult.fallback ? "Mode dégradé local" : cvResult.model}
                     </Badge>
                   </div>
@@ -294,7 +294,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                     <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Compétences manquantes à travailler</p>
                     <ul className="mt-2 space-y-1.5">
                       {cvResult.missing.map((m) => (
-                        <li key={m} className="flex items-start gap-2 rounded-lg border border-gold/25 bg-gold-50/60 px-3 py-1.5 text-sm text-body">
+                        <li key={m} className="flex items-start gap-2 rounded-lg border border-gold/25 bg-gold-50/60 px-3 py-1.5 text-[13px] text-body">
                           <IconTargetIcon /> {m}
                         </li>
                       ))}
@@ -304,18 +304,18 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                   <div>
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Résumé de CV optimisé</p>
-                      <Button size="sm" variant="ghost" onClick={() => void copyText(cvResult.resume, "Résumé copié")} className="h-7 gap-1 rounded-lg text-[11px] text-slate-400 hover:text-ink">
+                      <Button size="sm" variant="ghost" onClick={() => void copyText(cvResult.resume, "Résumé copié")} className="h-7 gap-1 rounded-lg text-[13.5px] text-slate-400 hover:text-ink">
                         <IconCopy size={13} /> Copier
                       </Button>
                     </div>
-                    <p className="mt-2 whitespace-pre-line rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-sm leading-relaxed text-body">{cvResult.resume}</p>
+                    <p className="mt-2 whitespace-pre-line rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-[13px] leading-relaxed text-body">{cvResult.resume}</p>
                   </div>
                   {cvResult.reco.length > 0 ? (
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Recommandations du coach</p>
                       <ul className="mt-2 space-y-1.5">
                         {cvResult.reco.map((r) => (
-                          <li key={r} className="flex items-start gap-2 text-sm leading-relaxed text-body">
+                          <li key={r} className="flex items-start gap-2 text-[13px] leading-relaxed text-body">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" /> {r}
                           </li>
                         ))}
@@ -324,7 +324,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                   ) : null}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-body">
+                  <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-[13px] text-body">
                   Sélectionnez une offre cible puis lancez l&apos;analyse : le coach compare votre profil aux compétences demandées.
                 </div>
               )}
@@ -338,7 +338,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
             <CardContent className="space-y-4 p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-bold text-ink sm:text-base">Générateur de lettre de motivation</h2>
+                  <h2 className="text-[13px] font-bold text-ink sm:text-base">Générateur de lettre de motivation</h2>
                   <p className="text-xs text-body">Personnalisée selon l&apos;entreprise, le poste et vos compétences réelles.</p>
                 </div>
                 <Button onClick={() => void runLetter()} disabled={letterLoading} className="h-9 gap-1.5 rounded-xl bg-gold text-xs font-bold text-brand hover:bg-gold-dark">
@@ -347,7 +347,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                 </Button>
               </div>
               {letterModel ? (
-                <Badge variant="outline" className={cn("text-[10px]", letterModel.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
+                <Badge variant="outline" className={cn("text-[12px]", letterModel.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
                   {letterModel.fallback ? "Mode dégradé local" : letterModel.model}
                 </Badge>
               ) : null}
@@ -356,14 +356,14 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                 onChange={(e) => setLetter(e.target.value)}
                 rows={16}
                 placeholder="Cliquez sur « Générer avec Groq IA » — la lettre apparaîtra ici et restera entièrement modifiable."
-                className="resize-none text-sm leading-relaxed"
+                className="resize-none text-[13px] leading-relaxed"
                 aria-label="Lettre de motivation générée"
               />
               <div className="flex flex-wrap gap-2">
                 <Button onClick={() => void copyText(letter, "Lettre copiée")} disabled={!letter.trim()} className="h-9 gap-1.5 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark">
                   <IconCopy size={15} /> Copier en 1 clic
                 </Button>
-                <p className="flex items-center text-[11px] text-slate-400">Relisez toujours la lettre avant envoi : remplacez les détails que l&apos;IA a pu supposer.</p>
+                <p className="flex items-center text-[13.5px] text-slate-400">Relisez toujours la lettre avant envoi : remplacez les détails que l&apos;IA a pu supposer.</p>
               </div>
             </CardContent>
           </Card>
@@ -375,7 +375,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
             <CardContent className="p-4 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-bold text-ink sm:text-base">Simulateur d&apos;entretien IA</h2>
+                  <h2 className="text-[13px] font-bold text-ink sm:text-base">Simulateur d&apos;entretien IA</h2>
                   <p className="text-xs text-body">Un recruteur IA interroge votre profil pour « {selectedOffer?.title} » et évalue vos réponses.</p>
                 </div>
                 <div className="flex gap-2">
@@ -392,7 +392,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                 {entretien.length === 0 && !entretienLoading ? (
                   <div className="flex h-full min-h-[240px] flex-col items-center justify-center text-center">
                     <IconUserCircle size={34} className="text-slate-300" />
-                    <p className="mt-2 text-sm font-semibold text-ink">Prêt(e) pour un entretien blanc ?</p>
+                    <p className="mt-2 text-[13px] font-semibold text-ink">Prêt(e) pour un entretien blanc ?</p>
                     <p className="mt-1 max-w-sm text-xs leading-relaxed text-body">
                       Le recruteur IA posera des questions techniques, RH et de mise en situation, notera vos réponses et vous donnera une évaluation finale (écrivez « terminer » pour l&apos;obtenir).
                     </p>
@@ -402,14 +402,14 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                     <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                       <div
                         className={cn(
-                          "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm",
+                          "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm",
                           m.role === "user"
                             ? "rounded-br-sm bg-brand text-white"
                             : "rounded-bl-sm border border-slate-200/80 bg-white text-body",
                         )}
                       >
                         {m.role === "assistant" ? (
-                          <div className="prose-sm [&_li]:ml-4 [&_li]:list-disc [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-ink [&_h1]:text-sm [&_h2]:text-sm [&_h2]:font-bold [&_h2]:text-ink [&_h3]:text-sm [&_h3]:font-bold [&_h3]:text-ink">
+                          <div className="prose-sm [&_li]:ml-4 [&_li]:list-disc [&_p]:mb-2 [&_p:last-child]:mb-0 [&_strong]:font-semibold [&_strong]:text-ink [&_h1]:text-[13px] [&_h2]:text-[13px] [&_h2]:font-bold [&_h2]:text-ink [&_h3]:text-[13px] [&_h3]:font-bold [&_h3]:text-ink">
                             <span className="sr-only">Recruteur IA :</span>
                             <ReactMarkdown>{m.content}</ReactMarkdown>
                           </div>
@@ -418,7 +418,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                         )}
                         {m.role === "assistant" && m.model ? (
                           <div className="mt-2 border-t border-slate-100 pt-1.5">
-                            <Badge variant="outline" className={cn("h-5 px-1.5 text-[10px]", m.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
+                            <Badge variant="outline" className={cn("h-5 px-1.5 text-[12px]", m.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
                               {m.fallback ? "Mode dégradé local" : m.model}
                             </Badge>
                           </div>
@@ -428,7 +428,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                   ))
                 )}
                 {entretienLoading ? (
-                  <div className="flex items-center gap-2 text-sm text-body">
+                  <div className="flex items-center gap-2 text-[13px] text-body">
                     <IconLoader2 size={16} className="animate-spin text-brand" /> Le recruteur analyse votre réponse…
                   </div>
                 ) : null}
@@ -446,7 +446,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
                   }}
                   rows={2}
                   placeholder="Répondez au recruteur… (écrivez « terminer » pour l'évaluation finale)"
-                  className="min-h-[44px] flex-1 resize-none text-sm"
+                  className="min-h-[44px] flex-1 resize-none text-[13px]"
                   aria-label="Réponse à l'entretien simulé"
                 />
                 <Button type="submit" size="icon" disabled={entretienLoading || !entretienInput.trim()} className="h-11 w-11 shrink-0 rounded-xl bg-brand hover:bg-brand-dark" aria-label="Envoyer la réponse">

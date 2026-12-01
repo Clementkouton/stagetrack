@@ -115,7 +115,7 @@ export default async function VerifierPage({
       <h1 className="mt-6 text-center text-2xl font-extrabold tracking-tight text-ink">
         Vérification d&apos;authenticité
       </h1>
-      <p className="mt-1 max-w-md text-center text-sm text-body">
+      <p className="mt-1 max-w-md text-center text-[13px] text-body">
         Résultat du scan du QR Code imprimé sur le document officiel.
       </p>
 
@@ -126,14 +126,14 @@ export default async function VerifierPage({
               <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
                 <IconCircleCheck size={26} className="shrink-0 text-emerald-600" />
                 <div>
-                  <p className="text-sm font-bold text-emerald-800">Document authentique</p>
+                  <p className="text-[13px] font-bold text-emerald-800">Document authentique</p>
                   <p className="text-xs text-emerald-700">
                     Convention de stage enregistrée dans la base officielle StageTrack.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-2 text-sm">
+              <div className="grid grid-cols-1 gap-2 text-[13px]">
                 <Row label="Type de document" value="Convention de stage" />
                 <Row label="Référence" value={convention.reference} mono />
                 <Row label="Stagiaire" value={convention.studentName} />
@@ -158,7 +158,7 @@ export default async function VerifierPage({
                         <IconCircleX size={15} className="shrink-0 text-slate-300" />
                       )}
                       <span className={step.done ? "font-semibold text-ink" : "text-body"}>{step.label}</span>
-                      <Badge variant="outline" className={`ml-auto shrink-0 text-[10px] ${step.done ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-slate-50 text-slate-400"}`}>
+                      <Badge variant="outline" className={`ml-auto shrink-0 text-[12px] ${step.done ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-slate-50 text-slate-400"}`}>
                         {step.done ? "Signé" : "En attente"}
                       </Badge>
                     </li>
@@ -173,14 +173,14 @@ export default async function VerifierPage({
               <div className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
                 <IconCircleCheck size={26} className="shrink-0 text-emerald-600" />
                 <div>
-                  <p className="text-sm font-bold text-emerald-800">Document authentique</p>
+                    <p className="text-[13px] font-bold text-emerald-800">Document authentique</p>
                   <p className="text-xs text-emerald-700">
                     Attestation de fin de stage délivrée via StageTrack.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-2 text-sm">
+                <div className="grid grid-cols-1 gap-2 text-[13px]">
                 <Row label="Type de document" value="Attestation de fin de stage" />
                 <Row label="Référence" value={attestation.reference} mono />
                 <Row label="Stagiaire" value={`${attestation.intern.name} (${attestation.intern.matricule})`} />
@@ -214,7 +214,7 @@ export default async function VerifierPage({
               <h2 className="mt-4 text-lg font-bold text-ink">
                 {dbError ? "Vérification momentanément indisponible" : "Document introuvable"}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-body">
+                  <p className="mt-2 text-[13px] leading-relaxed text-body">
                 {dbError ? (
                   <>
                     Le service de vérification n&apos;est pas joignable pour le moment. Réessayez dans quelques
@@ -228,7 +228,7 @@ export default async function VerifierPage({
                   </>
                 )}
               </p>
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-[13.5px] text-slate-400">
                 <IconFileDescription size={13} />
                 Seuls les documents générés par StageTrack possèdent un code de vérification valide.
               </p>
@@ -249,7 +249,7 @@ export default async function VerifierPage({
 function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
-      <span className="shrink-0 text-xs font-semibold text-slate-500">{label}</span>
+      <span className="shrink-0 text-xs font-semibold text-slate-700">{label}</span>
       <span className={`min-w-0 text-right text-xs font-bold text-ink ${mono ? "font-mono" : ""}`}>{value}</span>
     </div>
   );

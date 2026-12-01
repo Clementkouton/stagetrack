@@ -29,7 +29,7 @@ function MatchingVisual() {
         >
           <span
             className={cn(
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white",
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[12px] font-bold text-white",
               match.color
             )}
           >
@@ -41,7 +41,7 @@ function MatchingVisual() {
               <div className="h-full rounded-full bg-gold" style={{ width: match.score }} />
             </div>
           </div>
-          <span className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-700">
+          <span className="rounded-full bg-emerald-50 px-2 py-1 text-[12px] font-bold text-emerald-700">
             {match.score}
           </span>
         </div>
@@ -58,11 +58,11 @@ function KanbanVisual() {
         { label: "Entretien", cards: ["WaChap"], tone: "bg-gold/10 text-gold-dark" },
       ].map((col) => (
         <div key={col.label} className="space-y-1.5 rounded-lg bg-slate-50 p-2">
-          <span className={cn("inline-block rounded-md px-1.5 py-0.5 text-[9px] font-bold", col.tone)}>
+          <span className={cn("inline-block rounded-md px-1.5 py-0.5 text-[11px] font-bold", col.tone)}>
             {col.label}
           </span>
           {col.cards.map((card) => (
-            <div key={card} className="truncate rounded-md border border-slate-200/70 bg-white px-2 py-1.5 text-[9.5px] font-semibold text-slate-600 shadow-sm">
+            <div key={card} className="truncate rounded-md border border-slate-200/70 bg-white px-2 py-1.5 text-[9.5px] font-semibold text-slate-800 shadow-sm">
               {card}
             </div>
           ))}
@@ -79,10 +79,10 @@ function CvAiVisual() {
       <div className="h-1.5 w-full rounded-full bg-slate-200" />
       <div className="h-1.5 w-3/5 rounded-full bg-slate-200" />
       <div className="flex items-center justify-between pt-1">
-        <span className="inline-flex items-center gap-1 rounded-md bg-gold/10 px-1.5 py-0.5 text-[9px] font-bold text-gold-dark">
+        <span className="inline-flex items-center gap-1 rounded-md bg-gold/10 px-1.5 py-0.5 text-[11px] font-bold text-gold-dark">
           <IconSparkles size={10} /> Adapté à l&apos;offre
         </span>
-        <span className="text-[9px] font-medium text-slate-400">en 12 secondes</span>
+        <span className="text-[11px] font-medium text-slate-400">en 12 secondes</span>
       </div>
     </div>
   );
@@ -96,8 +96,8 @@ function ConventionVisual() {
           <IconFileCheck size={14} />
         </span>
         <div className="flex-1">
-          <p className="text-[10px] font-bold text-ink">Convention 2026 — KKiaPay</p>
-          <p className="text-[9px] text-slate-400">PDF · 3 signataires</p>
+          <p className="text-[12px] font-bold text-ink">Convention 2026 — KKiaPay</p>
+          <p className="text-[11px] text-slate-400">PDF · 3 signataires</p>
         </div>
       </div>
       <svg viewBox="0 0 120 18" className="mt-2 w-full text-gold" aria-hidden>
@@ -130,7 +130,7 @@ function StatsVisual() {
             className={cn("w-full max-w-[34px] rounded-t-md transition-all", bar.tone)}
             style={{ height: `${bar.h}px` }}
           />
-          <span className="text-[9px] font-medium text-slate-400">{bar.label}</span>
+          <span className="text-[11px] font-medium text-slate-400">{bar.label}</span>
         </div>
       ))}
     </div>
@@ -184,7 +184,7 @@ function BentoCard({
 export function FeaturesBento() {
   return (
     <section id="fonctionnalites" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={<SectionBadge icon={<IconSparkles size={14} />}>Tout le cycle de vie du stage</SectionBadge>}
           title={

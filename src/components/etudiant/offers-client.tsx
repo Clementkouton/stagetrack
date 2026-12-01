@@ -143,6 +143,7 @@ export function OffersClient({
   useEffect(() => {
     if (initialOfferId) {
       const target = offers.find((o) => o.id === initialOfferId);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (target) setSelected(target);
     }
   }, [initialOfferId, offers]);
@@ -283,10 +284,10 @@ export function OffersClient({
   const filtersActive = company !== "all" || sector !== "all" || city !== "all" || workMode !== "all" || query.trim() !== "";
 
   return (
-    <div className="mx-auto max-w-screen-2xl space-y-5">
+    <div className="mx-auto max-w-[1600px] space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Offres de stage</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {filtered.length} offre{filtered.length > 1 ? "s" : ""} publiée{filtered.length > 1 ? "s" : ""} — filtrées par compatibilité avec votre profil ({student.fieldOfStudy})
         </p>
       </div>
@@ -302,11 +303,11 @@ export function OffersClient({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Poste, compétence, entreprise…"
               aria-label="Rechercher une offre"
-              className="h-10 w-full rounded-xl border border-slate-200/80 bg-slate-50 pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/40 focus:bg-white"
+              className="h-10 w-full rounded-xl border border-slate-200/80 bg-slate-50 pl-9 pr-3 text-[13px] text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/40 focus:bg-white"
             />
           </div>
           <Select value={company} onValueChange={setCompany}>
-            <SelectTrigger className="h-10 rounded-xl text-sm" aria-label="Filtrer par entreprise">
+            <SelectTrigger className="h-10 rounded-xl text-[13px]" aria-label="Filtrer par entreprise">
               <SelectValue placeholder="Entreprise" />
             </SelectTrigger>
             <SelectContent>
@@ -317,7 +318,7 @@ export function OffersClient({
             </SelectContent>
           </Select>
           <Select value={city} onValueChange={setCity}>
-            <SelectTrigger className="h-10 rounded-xl text-sm" aria-label="Filtrer par ville">
+            <SelectTrigger className="h-10 rounded-xl text-[13px]" aria-label="Filtrer par ville">
               <SelectValue placeholder="Ville" />
             </SelectTrigger>
             <SelectContent>
@@ -329,7 +330,7 @@ export function OffersClient({
           </Select>
           <div className="grid grid-cols-2 gap-3">
             <Select value={sector} onValueChange={setSector}>
-              <SelectTrigger className="h-10 rounded-xl text-sm" aria-label="Filtrer par secteur">
+              <SelectTrigger className="h-10 rounded-xl text-[13px]" aria-label="Filtrer par secteur">
                 <SelectValue placeholder="Secteur" />
               </SelectTrigger>
               <SelectContent>
@@ -340,7 +341,7 @@ export function OffersClient({
               </SelectContent>
             </Select>
             <Select value={workMode} onValueChange={setWorkMode}>
-              <SelectTrigger className="h-10 rounded-xl text-sm" aria-label="Filtrer par mode de travail">
+              <SelectTrigger className="h-10 rounded-xl text-[13px]" aria-label="Filtrer par mode de travail">
                 <SelectValue placeholder="Mode" />
               </SelectTrigger>
               <SelectContent>
@@ -356,7 +357,7 @@ export function OffersClient({
               variant="ghost"
               size="sm"
               onClick={resetFilters}
-              className="h-8 w-fit gap-1 rounded-lg text-xs text-slate-500 hover:text-ink"
+              className="h-8 w-fit gap-1 rounded-lg text-xs text-slate-700 hover:text-ink"
             >
               <IconX size={14} /> Réinitialiser les filtres
             </Button>
@@ -369,7 +370,7 @@ export function OffersClient({
         <Card className="border-slate-200/80 shadow-sm">
           <CardContent className="flex flex-col items-center py-12 text-center">
             <IconSearch size={30} className="text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">Aucune offre ne correspond à votre recherche</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucune offre ne correspond à votre recherche</p>
             <p className="mt-1 text-xs text-body">Élargissez vos filtres ou revenez plus tard — de nouvelles offres arrivent chaque semaine.</p>
             <Button variant="outline" size="sm" onClick={resetFilters} className="mt-4 rounded-xl">
               Réinitialiser
@@ -386,24 +387,24 @@ export function OffersClient({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-body">{offer.company.name}</p>
-                      <h3 className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-ink">{offer.title}</h3>
+                      <h3 className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-snug text-ink">{offer.title}</h3>
                     </div>
-                    <Badge variant="outline" className={cn("shrink-0 border text-[11px] font-bold", tone.className)}>
+                    <Badge variant="outline" className={cn("shrink-0 border text-[13.5px] font-bold", tone.className)}>
                       {offer.score} %
                     </Badge>
                   </div>
                   {offer.external ? (
-                    <Badge variant="outline" className="gap-1 self-start border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                    <Badge variant="outline" className="gap-1 self-start border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                       <IconExternalLink size={11} /> Offre externe
                     </Badge>
                   ) : null}
                   {offer.priorityForMe ? (
-                    <Badge variant="outline" className="gap-1 self-start border-gold bg-gold-50 text-[10px] font-bold text-gold-dark">
+                    <Badge variant="outline" className="gap-1 self-start border-gold bg-gold-50 text-[12px] font-bold text-gold-dark">
                       <IconStar size={11} /> Prioritaire pour {offer.priorityAcronym ?? "votre université"}
                     </Badge>
                   ) : null}
                   {offer.locked ? (
-                    <Badge variant="outline" className="gap-1 self-start border-slate-300 bg-slate-100 text-[10px] font-bold text-slate-500">
+                    <Badge variant="outline" className="gap-1 self-start border-slate-300 bg-slate-100 text-[12px] font-bold text-slate-700">
                       <IconLock size={11} /> Réservée aux étudiants {offer.priorityAcronym ?? "d’une autre université"}
                     </Badge>
                   ) : null}
@@ -415,20 +416,20 @@ export function OffersClient({
                   <p className="line-clamp-2 text-xs leading-relaxed text-body">{offer.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {offer.skills.slice(0, 4).map((skill) => (
-                      <Badge key={skill} variant="secondary" className="rounded-md bg-slate-100 text-[10px] text-slate-600">
+                      <Badge key={skill} variant="secondary" className="rounded-md bg-slate-100 text-[12px] text-slate-800">
                         {skill}
                       </Badge>
                     ))}
                     {offer.skills.length > 4 ? (
-                      <Badge variant="secondary" className="rounded-md bg-slate-100 text-[10px] text-slate-600">
+                      <Badge variant="secondary" className="rounded-md bg-slate-100 text-[12px] text-slate-800">
                         +{offer.skills.length - 4}
                       </Badge>
                     ) : null}
                   </div>
                   <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                    <p className="text-[11px] text-slate-400">Publiée le {formatDateShortFr(offer.postedISO)}</p>
+                    <p className="text-[13.5px] text-slate-400">Publiée le {formatDateShortFr(offer.postedISO)}</p>
                     {offer.applied || appliedIds.has(offer.id) ? (
-                      <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[11px] text-brand">
+                      <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[13.5px] text-brand">
                         <IconCheck size={12} /> Postulé
                       </Badge>
                     ) : (
@@ -457,21 +458,21 @@ export function OffersClient({
                   <span>{selected.duration} · {CONTRACT_LABELS[selected.contractType] ?? selected.contractType}</span>
                 </SheetDescription>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className={cn("border text-[11px] font-bold", scoreTone(selected.score).className)}>
+                  <Badge variant="outline" className={cn("border text-[13.5px] font-bold", scoreTone(selected.score).className)}>
                     Score de compatibilité IA : {selected.score} %
                   </Badge>
                   {selected.gratification ? (
-                    <Badge variant="outline" className="border-white/25 bg-white/10 text-[11px] text-white">
+                    <Badge variant="outline" className="border-white/25 bg-white/10 text-[13.5px] text-white">
                       {selected.gratification}
                     </Badge>
                   ) : null}
                   {selected.priorityForMe ? (
-                    <Badge variant="outline" className="gap-1 border-gold bg-gold-50 text-[11px] font-bold text-gold-dark">
+                    <Badge variant="outline" className="gap-1 border-gold bg-gold-50 text-[13.5px] font-bold text-gold-dark">
                       <IconStar size={12} /> Prioritaire pour {selected.priorityAcronym ?? "votre université"}
                     </Badge>
                   ) : null}
                   {selected.locked ? (
-                    <Badge variant="outline" className="gap-1 border-slate-300 bg-slate-100 text-[11px] font-bold text-slate-500">
+                    <Badge variant="outline" className="gap-1 border-slate-300 bg-slate-100 text-[13.5px] font-bold text-slate-700">
                       <IconLock size={12} /> Réservée aux étudiants {selected.priorityAcronym ?? "d’une autre université"}
                     </Badge>
                   ) : null}
@@ -490,8 +491,8 @@ export function OffersClient({
                 ) : null}
                 {selected.locked ? (
                   <div className="flex items-start gap-2 rounded-xl border border-slate-300 bg-slate-100 p-3">
-                    <IconLock size={16} className="mt-0.5 shrink-0 text-slate-500" />
-                    <p className="text-xs leading-relaxed text-slate-600">
+                    <IconLock size={16} className="mt-0.5 shrink-0 text-slate-700" />
+                    <p className="text-xs leading-relaxed text-slate-800">
                       <strong className="font-bold">Candidature réservée en priorité aux étudiants {selected.priorityAcronym ? `de ${selected.priorityAcronym}` : "d’une autre université"}</strong>
                       {selected.priorityUntilLabel ? ` jusqu’au ${selected.priorityUntilLabel}` : ""}. Elle s’ouvrira ensuite à toutes les universités.
                     </p>
@@ -502,7 +503,7 @@ export function OffersClient({
                     <IconExternalLink size={16} className="mt-0.5 shrink-0 text-gold-dark" />
                     <div>
                       <p className="text-xs font-bold text-gold-dark">Offre externe — agrégée depuis un partenaire public</p>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-body">
+                      <p className="mt-0.5 text-[13.5px] leading-relaxed text-body">
                         Cette opportunité ne provient pas d&apos;une entreprise partenaire StageTrack : la candidature se
                         fait directement sur le site d&apos;origine. Vérifiez toujours l&apos;authenticité de l&apos;offre.
                       </p>
@@ -511,13 +512,13 @@ export function OffersClient({
                 ) : null}
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">À propos du stage</h4>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-body">{selected.description}</p>
+                  <p className="mt-2 whitespace-pre-line text-[13px] leading-relaxed text-body">{selected.description}</p>
                 </div>
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">Missions</h4>
                   <ul className="mt-2 space-y-1.5">
                     {selected.missions.map((mission) => (
-                      <li key={mission} className="flex items-start gap-2 text-sm leading-relaxed text-body">
+                      <li key={mission} className="flex items-start gap-2 text-[13px] leading-relaxed text-body">
                         <IconFlag size={14} className="mt-1 shrink-0 text-gold" />
                         {mission}
                       </li>
@@ -528,7 +529,7 @@ export function OffersClient({
                   <h4 className="text-xs font-bold uppercase tracking-wide text-slate-400">Compétences attendues</h4>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {selected.skills.map((skill) => (
-                      <Badge key={skill} variant="secondary" className="rounded-md bg-brand-50 text-[11px] text-brand">
+                      <Badge key={skill} variant="secondary" className="rounded-md bg-brand-50 text-[13.5px] text-brand">
                         {skill}
                       </Badge>
                     ))}
@@ -555,11 +556,11 @@ export function OffersClient({
                   {analysis ? (
                     <div className="mt-3 space-y-3 rounded-xl border border-slate-200/80 bg-slate-50 p-3">
                       {analysis.fallback ? (
-                        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] text-gold-dark">
+                        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] text-gold-dark">
                           Mode dégradé local — ajoutez GROQ_API_KEY pour une analyse complète
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="border-brand/20 bg-brand-50 text-[10px] text-brand">
+                        <Badge variant="outline" className="border-brand/20 bg-brand-50 text-[12px] text-brand">
                           {analysis.model}
                         </Badge>
                       )}
@@ -612,7 +613,7 @@ export function OffersClient({
                   </Button>
                 ) : selected.locked ? (
                   <Button
-                    className="h-10 flex-1 gap-1.5 rounded-xl bg-slate-200 text-xs font-semibold text-slate-500"
+                        className="h-10 flex-1 gap-1.5 rounded-xl bg-slate-200 text-xs font-semibold text-slate-700"
                     disabled
                     aria-disabled
                   >
@@ -646,13 +647,13 @@ export function OffersClient({
               value={letter}
               onChange={(e) => setLetter(e.target.value)}
               rows={10}
-              className="resize-none text-sm"
+              className="resize-none text-[13px]"
               aria-label="Lettre de motivation"
             />
             <Button
               size="sm"
               variant="ghost"
-              className="absolute right-2 top-2 h-7 gap-1 rounded-lg text-[11px] text-slate-400 hover:text-ink"
+              className="absolute right-2 top-2 h-7 gap-1 rounded-lg text-[13.5px] text-slate-400 hover:text-ink"
               onClick={() => {
                 void navigator.clipboard.writeText(letter);
                 toast({ title: "Lettre copiée", description: "Collez-la où vous voulez — par exemple dans votre drive." });

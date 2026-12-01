@@ -106,8 +106,8 @@ function StatItem({ stat, index }: { stat: StatItemModel; index: number }) {
         <CountUp to={stat.value} suffix={stat.suffix} />
       </p>
       <div>
-        <p className="text-sm font-bold text-ink sm:text-[15px]">{stat.label}</p>
-        <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-[13px]">{stat.sub}</p>
+        <p className="text-[13px] font-bold text-ink sm:text-[15px]">{stat.label}</p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-[13px]">{stat.sub}</p>
       </div>
     </Reveal>
   );
@@ -117,7 +117,7 @@ export function SocialProof({ stats }: { stats: LandingStats }) {
   const items = statsFromProps(stats);
   return (
     <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-brand-50/60 px-6 py-12 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:gap-8 xl:grid-cols-6">
           {items.map((stat, index) => (
             <StatItem key={stat.label} stat={stat} index={index} />

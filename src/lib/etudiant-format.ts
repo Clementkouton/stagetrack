@@ -27,5 +27,5 @@ export function compatScore(
 export function scoreTone(score: number): { label: string; className: string } {
   if (score >= 80) return { label: "Excellente adéquation", className: "bg-brand-50 text-brand border-brand/25" };
   if (score >= 60) return { label: "Bonne adéquation", className: "bg-gold-50 text-gold-dark border-gold/30" };
-  return { label: "Adéquation partielle", className: "bg-slate-100 text-slate-600 border-slate-300" };
+  return { label: "Adéquation partielle", className: "bg-slate-100 text-slate-800 border-slate-300" };
 }

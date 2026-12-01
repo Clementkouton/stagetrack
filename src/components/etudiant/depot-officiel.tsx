@@ -84,7 +84,7 @@ const DEFENSE_STEPS: { key: DefenseStatusUi; label: string }[] = [
 function statusBadge(status: DefenseStatusUi): { label: string; cls: string } {
   switch (status) {
     case "NOT_DEPOSITED":
-      return { label: "Pas encore déposé", cls: "border-slate-300 bg-slate-100 text-slate-600" };
+      return { label: "Pas encore déposé", cls: "border-slate-300 bg-slate-100 text-slate-800" };
     case "DEPOSITED":
       return { label: "En attente de vérification du Chef", cls: "border-gold/40 bg-gold-50 text-gold-dark" };
     case "MISSING_DOCS":
@@ -199,7 +199,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
         <IconGavel size={20} className="text-brand" />
         <div>
           <h2 className="text-lg font-bold text-ink">Dépôt Officiel au Chef de Département &amp; Soutenance</h2>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Circuit officiel : dépôt du rapport final, contrôle de recevabilité, convocation et note du jury.
           </p>
         </div>
@@ -215,8 +215,8 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                   <IconUserCircle size={26} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Destinataire officiel</p>
-                  <p className="truncate text-sm font-bold text-ink">{data.chef.fullName}</p>
+                  <p className="text-[12px] font-bold uppercase tracking-widest text-slate-400">Destinataire officiel</p>
+                  <p className="truncate text-[13px] font-bold text-ink">{data.chef.fullName}</p>
                   <p className="truncate text-xs text-body">
                     {data.chef.title ?? "Chef de Département"}
                     {data.chef.departmentCode ? ` — Département ${data.chef.departmentName ?? data.chef.departmentCode}` : ""}
@@ -242,7 +242,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
           <Card className="border-slate-200/80 shadow-sm">
             <CardContent className="space-y-3 p-4 sm:p-5">
               <div>
-                <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+                <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
                   <IconFileText size={16} className="text-brand" /> Rapport / Mémoire final (PDF)
                 </p>
                 <p className="mt-0.5 text-xs text-body">
@@ -268,7 +268,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                   <p className="text-xs font-bold text-ink">
                     {reportUrl ? "PDF final téléversé" : "Aucun fichier — PDF uniquement, 10 Mo maximum."}
                   </p>
-                  <p className="text-[11px] text-body">
+                  <p className="text-[13.5px] text-body">
                     {data.defense?.depositedAtISO
                       ? `Dernier dépôt officiel : ${formatDateFr(data.defense.depositedAtISO)}`
                       : "Pas encore déposé au secrétariat du département."}
@@ -290,9 +290,9 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                 <div className="flex items-start gap-2 rounded-xl border border-orange-300 bg-orange-50 p-3">
                   <IconAlertTriangle size={15} className="mt-0.5 shrink-0 text-orange-600" />
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-orange-700">Remarque du Chef de Département</p>
+                    <p className="text-[13.5px] font-bold uppercase tracking-wide text-orange-700">Remarque du Chef de Département</p>
                     <p className="mt-0.5 text-xs leading-relaxed text-body">{data.defense.departmentRemark}</p>
-                    <p className="mt-1 text-[11px] font-semibold text-orange-700">Corrigez puis re-déposez votre dossier ci-dessus.</p>
+                    <p className="mt-1 text-[13.5px] font-semibold text-orange-700">Corrigez puis re-déposez votre dossier ci-dessus.</p>
                   </div>
                 </div>
               ) : null}
@@ -313,8 +313,8 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
           <Card className="border-slate-200/80 shadow-sm">
             <CardContent className="space-y-3 p-4 sm:p-5">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-bold text-ink">Suivi du dossier</p>
-                {meta ? <Badge variant="outline" className={cn("text-[10px] font-bold", meta.cls)}>{meta.label}</Badge> : null}
+                <p className="text-[13px] font-bold text-ink">Suivi du dossier</p>
+                {meta ? <Badge variant="outline" className={cn("text-[12px] font-bold", meta.cls)}>{meta.label}</Badge> : null}
               </div>
               <div className="space-y-2">
                 {DEFENSE_STEPS.map((step, i) => {
@@ -322,10 +322,10 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                   const reached = activeStepIndex === i;
                   return (
                     <div key={step.key} className={cn("flex items-center gap-2.5 rounded-xl border p-2.5", reached ? "border-brand/30 bg-brand-50" : done ? "border-emerald-200 bg-emerald-50" : "border-slate-200 bg-slate-50")}>
-                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold", reached ? "bg-brand text-white" : done ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-400")}>
+                      <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold", reached ? "bg-brand text-white" : done ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-400")}>
                         {reached || done ? <IconCheck size={12} /> : i + 1}
                       </span>
-                      <span className={cn("text-[11px] font-semibold", reached ? "text-brand" : done ? "text-emerald-800" : "text-slate-500")}>
+                      <span className={cn("text-[13.5px] font-semibold", reached ? "text-brand" : done ? "text-emerald-800" : "text-slate-700")}>
                         {step.label}
                       </span>
                     </div>
@@ -339,7 +339,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
           {data.defense?.status === "SCHEDULED" && data.defense.defenseDateISO ? (
             <Card className="overflow-hidden border-brand/40 shadow-md">
               <div className="bg-brand px-4 py-3">
-                <p className="flex items-center gap-1.5 text-sm font-bold text-white">
+                <p className="flex items-center gap-1.5 text-[13px] font-bold text-white">
                   <IconCalendarEvent size={16} className="text-gold" /> Convocation Officielle de Soutenance
                 </p>
               </div>
@@ -369,13 +369,13 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
           {data.defense?.status === "DEFENDED" && data.defense.finalDefenseGrade !== null ? (
             <Card className="overflow-hidden border-emerald-300 shadow-md">
               <div className="bg-emerald-600 px-4 py-3">
-                <p className="flex items-center gap-1.5 text-sm font-bold text-white">
+                <p className="flex items-center gap-1.5 text-[13px] font-bold text-white">
                   <IconCircleCheck size={16} /> Résultat officiel du jury
                 </p>
               </div>
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Note finale</p>
+                  <p className="text-[12px] font-bold uppercase tracking-widest text-slate-400">Note finale</p>
                   <p className="text-2xl font-extrabold text-brand">{data.defense.finalDefenseGrade.toFixed(2)} / 20</p>
                 </div>
                 <Badge className="rounded-xl bg-gold px-3 py-1.5 text-xs font-bold text-white hover:bg-gold-dark">
@@ -391,7 +391,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
       <Card className="border-slate-200/80 shadow-sm">
         <CardContent className="space-y-3 p-4 sm:p-5">
           <div>
-            <p className="flex items-center gap-1.5 text-sm font-bold text-ink">
+            <p className="flex items-center gap-1.5 text-[13px] font-bold text-ink">
               <IconMail size={16} className="text-brand" /> Contacter mon Chef de Département (Requête officielle)
             </p>
             <p className="mt-0.5 text-xs text-body">
@@ -401,7 +401,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             <div className="space-y-3">
               <Select value={subject} onValueChange={setSubject}>
-                <SelectTrigger className="h-10 w-full rounded-xl text-sm">
+                <SelectTrigger className="h-10 w-full rounded-xl text-[13px]">
                   <SelectValue placeholder="Objet de la requête…" />
                 </SelectTrigger>
                 <SelectContent>
@@ -418,7 +418,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                 rows={4}
                 maxLength={2000}
                 placeholder="Exposez votre demande : contexte, motif et demande précise…"
-                className="resize-none text-sm"
+                className="resize-none text-[13px]"
               />
               <Button
                 onClick={() => void sendRequest()}
@@ -440,7 +440,7 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                       <Badge
                         variant="outline"
                         className={cn(
-                          "shrink-0 text-[9px] font-bold",
+                          "shrink-0 text-[11px] font-bold",
                           r.status === "APPROVED"
                             ? "border-emerald-300 bg-emerald-100 text-emerald-800"
                             : r.status === "REJECTED"
@@ -451,13 +451,13 @@ export function DepotOfficiel({ data }: { data: DepotOfficielData }) {
                         {r.status === "APPROVED" ? "Approuvée" : r.status === "REJECTED" ? "Rejetée" : "En attente"}
                       </Badge>
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-body">{r.message}</p>
-                    <p className="mt-1 text-[10px] text-slate-400">Envoyée le {formatDateFr(r.createdAtISO)}</p>
+                    <p className="mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-body">{r.message}</p>
+                    <p className="mt-1 text-[12px] text-slate-400">Envoyée le {formatDateFr(r.createdAtISO)}</p>
                     {r.adminReply ? (
                       <div className="mt-2 rounded-lg border border-brand/25 bg-brand-50 p-2">
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-brand">Réponse officielle du Chef</p>
-                        <p className="mt-0.5 whitespace-pre-line text-[11px] leading-relaxed text-body">{r.adminReply}</p>
-                        {r.repliedAtISO ? <p className="mt-1 text-[10px] text-slate-400">Répondu le {formatDateFr(r.repliedAtISO)}</p> : null}
+                        <p className="text-[12px] font-bold uppercase tracking-wide text-brand">Réponse officielle du Chef</p>
+                        <p className="mt-0.5 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{r.adminReply}</p>
+                        {r.repliedAtISO ? <p className="mt-1 text-[12px] text-slate-400">Répondu le {formatDateFr(r.repliedAtISO)}</p> : null}
                       </div>
                     ) : null}
                   </div>

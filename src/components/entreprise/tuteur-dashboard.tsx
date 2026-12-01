@@ -143,21 +143,21 @@ export function TuteurDashboard({
   const urgentCount = presences.length + journals.length + evaluations.length;
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-6">
+    <div className="mx-auto w-full max-w-[1600px] space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-extrabold tracking-tight text-ink">Tableau de bord Tuteur</h1>
-            <Badge className="rounded-lg bg-gold px-2 py-0.5 text-[10px] font-bold text-white hover:bg-gold-dark">
+            <Badge className="rounded-lg bg-gold px-2 py-0.5 text-[12px] font-bold text-white hover:bg-gold-dark">
               Tuteur / Maître de Stage
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-body">
+          <p className="mt-1 text-[13px] text-body">
             Bonjour {tutorName} ! Voici l&apos;état de votre encadrement — {kpis.internsActifs} stagiaire(s) sous votre
             responsabilité.
           </p>
         </div>
-        <Button asChild className="h-10 gap-2 rounded-xl bg-brand px-4 text-sm font-semibold hover:bg-brand-dark">
+        <Button asChild className="h-10 gap-2 rounded-xl bg-brand px-4 text-[13px] font-semibold hover:bg-brand-dark">
           <Link href="/entreprise/stagiaires">
             <IconUsersGroup size={17} />
             Voir mes stagiaires
@@ -191,7 +191,7 @@ export function TuteurDashboard({
                   />
                 </div>
                 <p className="mt-4 text-3xl font-extrabold tracking-tight text-ink">{kpi.value}</p>
-                <p className="mt-0.5 text-sm font-semibold text-ink">{kpi.label}</p>
+                <p className="mt-0.5 text-[13px] font-semibold text-ink">{kpi.label}</p>
                 <p className={cn("mt-1 text-xs", kpi.alert ? "font-medium text-gold-dark" : "text-body")}>{kpi.hint}</p>
               </CardContent>
             </Card>
@@ -204,7 +204,7 @@ export function TuteurDashboard({
         <Card className="border-slate-200/80 rounded-xl bg-white lg:col-span-2">
           <CardContent className="p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
+              <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink">
                 <IconUsersGroup size={16} className="text-brand" />
                 Progression de mes stagiaires
               </h2>
@@ -224,10 +224,10 @@ export function TuteurDashboard({
                     <div key={intern.id} className="rounded-xl border border-slate-200/80 px-3.5 py-3">
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-ink">{intern.name}</p>
-                          <p className="truncate text-[11px] text-body">{intern.position}</p>
+                          <p className="truncate text-[13px] font-semibold text-ink">{intern.name}</p>
+                          <p className="truncate text-[13.5px] text-body">{intern.position}</p>
                         </div>
-                        <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                        <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                           Semaine {intern.currentWeek}/{intern.totalWeeks}
                         </Badge>
                       </div>
@@ -244,11 +244,11 @@ export function TuteurDashboard({
         <Card className={cn("rounded-xl bg-white", urgentCount > 0 ? "border-gold/50 ring-1 ring-gold/30" : "border-slate-200/80")}>
           <CardContent className="flex h-full flex-col p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
+              <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink">
                 <IconClipboardCheck size={16} className="text-gold-dark" />
                 Actions urgentes
               </h2>
-              <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+              <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                 {urgentCount}
               </Badge>
             </div>
@@ -261,14 +261,14 @@ export function TuteurDashboard({
                     {p.internName} — {p.periodLabel}
                   </p>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-body">
+                    <span className="text-[13.5px] text-body">
                       {p.daysPresent}/{p.totalDays} jours présents
                     </span>
                     <Button
                       size="sm"
                       onClick={() => validate(p.id, p.internName, p.periodLabel)}
                       disabled={pending || validated.includes(p.id)}
-                      className="h-7 gap-1 rounded-lg bg-emerald-700 px-2.5 text-[11px] font-bold text-white hover:bg-emerald-800"
+                      className="h-7 gap-1 rounded-lg bg-emerald-700 px-2.5 text-[13.5px] font-bold text-white hover:bg-emerald-800"
                     >
                       {validated.includes(p.id) ? <IconCheck size={12} /> : <IconCheck size={12} />}
                       {validated.includes(p.id) ? "Validée" : "Valider"}
@@ -289,7 +289,7 @@ export function TuteurDashboard({
                       <IconNotebook size={13} className="shrink-0 text-brand" />
                       Journal {j.internName}
                     </span>
-                    <span className="block text-[11px] text-body">Semaine {j.week} — rédiger votre retour</span>
+                    <span className="block text-[13.5px] text-body">Semaine {j.week} — rédiger votre retour</span>
                   </span>
                   <IconArrowRight size={14} className="shrink-0 text-slate-300" />
                 </Link>
@@ -307,7 +307,7 @@ export function TuteurDashboard({
                       <IconReportAnalytics size={13} className="shrink-0 text-brand" />
                       Évaluer {e.internName}
                     </span>
-                    <span className="block truncate text-[11px] text-body">{e.position}</span>
+                    <span className="block truncate text-[13.5px] text-body">{e.position}</span>
                   </span>
                   <IconArrowRight size={14} className="shrink-0 text-slate-300" />
                 </Link>
@@ -327,10 +327,10 @@ export function TuteurDashboard({
       <Card className="border-slate-200/80 rounded-xl bg-white">
         <CardContent className="p-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
+            <h2 className="flex items-center gap-2 text-[13px] font-bold text-ink">
               <IconClipboardList size={16} className="text-brand" />
               Missions en cours / en revue
-              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+              <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                 {tasks.length}
               </Badge>
             </h2>
@@ -345,18 +345,18 @@ export function TuteurDashboard({
               {tasks.slice(0, 6).map((t) => (
                 <div key={t.id} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 px-3 py-2.5">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">{t.title}</p>
-                    <p className="truncate text-[11px] text-body">
+                    <p className="truncate text-[13px] font-semibold text-ink">{t.title}</p>
+                    <p className="truncate text-[13.5px] text-body">
                       {t.internName} · semaine {t.week}
                     </p>
                   </div>
                   <Badge
                     variant="outline"
                     className={cn(
-                      "shrink-0 text-[10px] font-bold",
+                      "shrink-0 text-[12px] font-bold",
                       t.status === "IN_REVIEW"
                         ? "border-gold/40 bg-gold-50 text-gold-dark"
-                        : "border-slate-300 bg-slate-100 text-slate-600",
+                        : "border-slate-300 bg-slate-100 text-slate-800",
                     )}
                   >
                     {t.status === "IN_REVIEW" ? "En revue" : "À faire"}

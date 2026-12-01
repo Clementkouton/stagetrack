@@ -16,7 +16,7 @@ const perks = ["Sans frais cachés", "Sans carte bancaire", "Sans engagement"];
 export function FinalCta() {
   return (
     <section id="cta-final" className="scroll-mt-24 bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-      <Reveal className="mx-auto w-full max-w-screen-2xl">
+      <Reveal className="mx-auto w-full max-w-[1600px]">
         <div className="relative overflow-hidden rounded-[2rem] bg-brand px-6 py-16 text-center shadow-2xl shadow-brand/30 sm:px-12 sm:py-20">
           {/* Motifs dorés décoratifs */}
           <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -87,7 +87,7 @@ export function FinalCta() {
             <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
               <Link
                 href="/auth?role=etudiant&mode=inscription"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/20 transition-all duration-200 hover:bg-gold-dark sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-[13px] font-bold text-white shadow-lg shadow-black/20 transition-all duration-200 hover:bg-gold-dark sm:w-auto"
               >
                 <IconSchool size={17} />
                 Je suis étudiant
@@ -95,7 +95,7 @@ export function FinalCta() {
               </Link>
               <Link
                 href="/auth?role=entreprise&mode=inscription"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-white/25 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:border-white/60 hover:bg-white/10 sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-white/25 bg-white/5 px-7 py-3.5 text-[13px] font-bold text-white transition-all duration-200 hover:border-white/60 hover:bg-white/10 sm:w-auto"
               >
                 <IconBriefcase size={17} />
                 Je suis une entreprise

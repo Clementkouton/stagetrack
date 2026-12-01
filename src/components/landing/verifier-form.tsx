@@ -55,7 +55,7 @@ export function VerifierForm() {
               if (error) setError(null);
             }}
             placeholder="Collez le code figurant sous le QR Code…"
-            className="h-12 w-full rounded-xl border border-slate-200/80 bg-slate-50/60 pl-11 pr-3 font-mono text-sm tracking-wide text-ink placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 transition-colors focus:border-brand/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
+            className="h-12 w-full rounded-xl border border-slate-200/80 bg-slate-50/60 pl-11 pr-3 font-mono text-[13px] tracking-wide text-ink placeholder:font-sans placeholder:tracking-normal placeholder:text-slate-400 transition-colors focus:border-brand/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "verification-error" : undefined}
           />
@@ -64,7 +64,7 @@ export function VerifierForm() {
           type="submit"
           disabled={pending || code.trim().length === 0}
           className={cn(
-            "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-all duration-200",
+            "inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl px-6 text-[13px] font-semibold text-white transition-all duration-200",
             pending || code.trim().length === 0
               ? "cursor-not-allowed bg-slate-300"
               : "bg-brand shadow-md shadow-brand/20 hover:bg-brand-dark",

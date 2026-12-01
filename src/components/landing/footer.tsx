@@ -52,11 +52,11 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-slate-200/80 bg-slate-50">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 pb-8 pt-14 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-14 sm:px-6 lg:px-8">
         {/* Bandeau académique officiel */}
         <div className="mb-12 rounded-2xl border border-brand/15 bg-brand px-6 py-5 shadow-lg shadow-brand/15">
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center sm:gap-4 sm:text-left">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold text-brand shadow-md shadow-gold/30">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold text-white shadow-md shadow-gold/30">
               <IconCertificate size={22} />
             </span>
             <div>
@@ -81,7 +81,7 @@ export function Footer() {
             <Link href="/" aria-label="StageTrack — Accueil">
               <img src="/logo-full.png" alt="StageTrack" className="h-11 w-auto" />
             </Link>
-            <p className="text-pretty text-sm leading-relaxed text-body">
+            <p className="text-pretty text-[13px] leading-relaxed text-body">
               La plateforme 100 % gratuite qui connecte étudiants, entreprises
               recruteuses et écoles pour rechercher, suivre et gérer chaque stage,
               de la candidature à l&apos;attestation finale.
@@ -94,7 +94,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`StageTrack sur ${social.label}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:bg-brand hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:bg-brand hover:text-white"
                 >
                   <social.icon size={16} />
                 </a>
@@ -104,7 +104,7 @@ export function Footer() {
 
           {/* Colonne 2 : liens rapides (avec état actif) */}
           <nav aria-label="Liens rapides" className="space-y-5">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-ink">
+            <h3 className="text-[13px] font-bold uppercase tracking-wider text-ink">
               Liens rapides
             </h3>
             <ul className="space-y-2.5">
@@ -116,7 +116,7 @@ export function Footer() {
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "inline-flex items-center gap-2 text-sm transition-colors",
+                        "inline-flex items-center gap-2 text-[13px] transition-colors",
                         active
                           ? "font-bold text-brand"
                           : "text-body hover:text-brand",
@@ -133,7 +133,7 @@ export function Footer() {
                   href="/verifier"
                   aria-current={isActiveLink(pathname, "/verifier") ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center gap-1.5 text-sm font-semibold transition-colors",
+                    "inline-flex items-center gap-1.5 text-[13px] font-semibold transition-colors",
                     isActiveLink(pathname, "/verifier")
                       ? "text-brand"
                       : "text-brand/90 hover:text-brand-dark",
@@ -148,7 +148,7 @@ export function Footer() {
 
           {/* Colonne 3 : mentions légales */}
           <nav aria-label="Mentions légales" className="space-y-5">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-ink">
+            <h3 className="text-[13px] font-bold uppercase tracking-wider text-ink">
               Mentions légales
             </h3>
             <ul className="space-y-2.5">
@@ -156,7 +156,7 @@ export function Footer() {
                 <li key={link.hash}>
                   <Link
                     href={`/mentions-legales${link.hash}`}
-                    className="text-sm text-body transition-colors hover:text-brand"
+                    className="text-[13px] text-body transition-colors hover:text-brand"
                   >
                     {link.label}
                   </Link>
@@ -167,8 +167,8 @@ export function Footer() {
 
           {/* Colonne 4 : contact */}
           <div className="space-y-5">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-ink">Contact</h3>
-            <ul className="space-y-3.5 text-sm text-body">
+            <h3 className="text-[13px] font-bold uppercase tracking-wider text-ink">Contact</h3>
+            <ul className="space-y-3.5 text-[13px] text-body">
               <li className="flex items-start gap-2.5">
                 <IconMail size={16} className="mt-0.5 shrink-0 text-brand" />
                 <a href="mailto:stagetrack.insti@gmail.com" className="transition-colors hover:text-brand">

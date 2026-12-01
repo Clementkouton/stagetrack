@@ -226,7 +226,7 @@ export function AuthFlow({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.28, duration: 0.3 }}
-                className="mt-1.5 text-sm text-body"
+                className="mt-1.5 text-[13px] text-body"
               >
                 Redirection vers votre espace {ROLE_LABEL[role].toLowerCase()}…
               </motion.p>
@@ -365,8 +365,8 @@ function ModeToggle({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative rounded-lg py-2.5 text-sm font-semibold transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-gold/50",
-              active ? "text-white" : "text-slate-500 hover:text-brand",
+              "relative rounded-lg py-2.5 text-[13px] font-semibold transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-gold/50",
+              active ? "text-white" : "text-slate-700 hover:text-brand",
             )}
           >
             {active ? (
@@ -408,7 +408,7 @@ function AuthScreen({
       <button
         type="button"
         onClick={onBack}
-        className="group inline-flex items-center gap-1.5 rounded-lg text-[13px] font-semibold text-slate-500 transition-colors outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-gold/50"
+        className="group inline-flex items-center gap-1.5 rounded-lg text-[13px] font-semibold text-slate-700 transition-colors outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-gold/50"
       >
         <IconArrowLeft
           size={15}

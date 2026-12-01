@@ -224,7 +224,7 @@ export default async function StudentStagePage() {
   const isDirectHire = result.data?.isDirectHire === true;
 
   return (
-    <div className="mx-auto w-full max-w-screen-2xl space-y-6">
+    <div className="mx-auto w-full max-w-[1600px] space-y-6">
       {/* Bandeau notes de service : réservé au parcours académique (département). */}
       {!isDirectHire ? <AnnouncementsBanner items={announcements} /> : null}
       <StageClient data={result.data} />
@@ -233,7 +233,7 @@ export default async function StudentStagePage() {
           <h2 className="text-lg font-bold text-ink">
             {isDirectHire ? "Messagerie Entreprise" : "Messagerie Tripartite"}
           </h2>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             {!hasStage
               ? "La messagerie s'activera dès que votre candidature sera convertie en stage."
               : isDirectHire

@@ -124,7 +124,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Mes Mémorants</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {payload.memberTitle ?? "Maître de Mémoire"} — {actives.length} stage(s) en cours et{" "}
           {payload.stages.length - actives.length} terminé(s) sous votre encadrement à {payload.universityAcronym}.
         </p>
@@ -144,7 +144,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50">
               <IconBooks size={26} className="text-brand" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-ink">Aucun mémoire sous votre encadrement</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucun mémoire sous votre encadrement</p>
             <p className="mt-1 max-w-sm text-xs text-body">
               Le Chef de Département vous affectera les étudiants depuis « Étudiants de ma filière ». Ils apparaîtront
               ici avec leur problématique et leur suivi hebdomadaire.
@@ -160,7 +160,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                 <CardContent className="space-y-3 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-ink">{s.studentName}</p>
+                      <p className="truncate text-[13px] font-bold text-ink">{s.studentName}</p>
                       <p className="truncate text-xs text-body">
                         {s.matricule} · {s.level ?? "Niveau —"} {s.specialty ? `· ${s.specialty}` : ""}
                       </p>
@@ -168,8 +168,8 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                     <Badge
                       className={
                         s.status === "ACTIF"
-                          ? "shrink-0 rounded-lg bg-emerald-600 text-[10px] font-bold text-white hover:bg-emerald-700"
-                          : "shrink-0 rounded-lg bg-slate-500 text-[10px] font-bold text-white hover:bg-slate-600"
+                          ? "shrink-0 rounded-lg bg-emerald-600 text-[12px] font-bold text-white hover:bg-emerald-700"
+                          : "shrink-0 rounded-lg bg-slate-500 text-[12px] font-bold text-white hover:bg-slate-600"
                       }
                     >
                       {s.status === "ACTIF" ? "En cours" : "Terminé"}
@@ -179,11 +179,11 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                   {/* Intitulé + statut mémoire */}
                   <div className="rounded-xl border border-gold/25 bg-gold/5 p-3">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+                      <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
                         <IconBook2 size={13} />
                         Mémoire
                       </p>
-                      <Badge variant="outline" className={cn("text-[9px] font-bold", meta.cls)}>
+                      <Badge variant="outline" className={cn("text-[11px] font-bold", meta.cls)}>
                         {meta.label}
                       </Badge>
                     </div>
@@ -191,19 +191,19 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                       {s.thesisTitle ?? "Intitulé à confirmer avec l'étudiant"}
                     </p>
                     {s.thesisStatus === "REVISION_REQUESTED" && s.supervisorFeedback ? (
-                      <p className="mt-1.5 rounded-lg bg-white/70 p-2 text-[11px] leading-relaxed text-body">
+                      <p className="mt-1.5 rounded-lg bg-white/70 p-2 text-[13.5px] leading-relaxed text-body">
                         <IconAlertTriangle size={11} className="mr-1 inline text-orange-600" />
                         {s.supervisorFeedback}
                       </p>
                     ) : null}
                     {s.thesisStatus === "READY_TO_DEFEND" && s.approvedToDefendAt ? (
-                      <p className="mt-1.5 text-[11px] font-semibold text-emerald-800">
+                      <p className="mt-1.5 text-[13.5px] font-semibold text-emerald-800">
                         Bon à Soutenir délivré le {formatDateFr(s.approvedToDefendAt)}
                       </p>
                     ) : null}
                   </div>
 
-                  <p className="flex items-center gap-1.5 text-[11px] text-body">
+                  <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                     <IconActivity size={13} className="text-slate-400" />
                     {s.position} · <strong className="text-ink">{s.companyName}</strong>
                     {s.departmentCode ? ` · Dépt. ${s.departmentCode}` : ""}
@@ -212,7 +212,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                   {/* Contact du tuteur entreprise */}
                   {s.tutor ? (
                     <div className="rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2.5">
-                      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                      <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                         <IconUserCircle size={12} />
                         Tuteur entreprise
                       </p>
@@ -220,7 +220,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                         {s.tutor.name}
                         {s.tutor.position ? ` — ${s.tutor.position}` : ""}
                       </p>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-body">
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13.5px] text-body">
                         <span className="inline-flex items-center gap-1">
                           <IconMail size={11} className="text-slate-400" />
                           {s.tutor.email}
@@ -234,7 +234,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                       </p>
                     </div>
                   ) : (
-                    <p className="text-[11px] italic text-slate-400">Tuteur entreprise non identifié.</p>
+                    <p className="text-[13.5px] italic text-slate-400">Tuteur entreprise non identifié.</p>
                   )}
 
                   {s.status === "ACTIF" ? (
@@ -254,7 +254,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                       />
                     </div>
                   ) : (
-                    <p className="flex items-center gap-1.5 text-[11px] text-body">
+                    <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                       <IconCalendarMonth size={13} className="text-slate-400" />
                       {formatDateFr(s.startDate)} → {formatDateFr(s.endDate)}
                     </p>
@@ -262,18 +262,18 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
 
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-xl bg-slate-50 p-2">
-                      <p className={`text-sm font-bold ${presenceTone(s.presenceRate)}`}>{s.presenceRate} %</p>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
+                      <p className={`text-[13px] font-bold ${presenceTone(s.presenceRate)}`}>{s.presenceRate} %</p>
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
                     </div>
                     <div className="rounded-xl bg-slate-50 p-2">
-                      <p className="text-sm font-bold text-ink">
+                      <p className="text-[13px] font-bold text-ink">
                         {s.tasksDone}/{s.tasksTotal || "—"}
                       </p>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Tâches terminées</p>
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Tâches terminées</p>
                     </div>
                     <div className="rounded-xl bg-slate-50 p-2">
-                      <p className="text-sm font-bold text-ink">{s.journals.length}</p>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Journaux</p>
+                      <p className="text-[13px] font-bold text-ink">{s.journals.length}</p>
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Journaux</p>
                     </div>
                   </div>
 
@@ -284,20 +284,20 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                         size="sm"
                         variant="outline"
                         onClick={() => setEvaluationTarget(s)}
-                        className="h-8 gap-1 rounded-lg border-gold/40 bg-gold/10 px-2.5 text-[11px] font-semibold text-gold-dark hover:bg-gold/20"
+                        className="h-8 gap-1 rounded-lg border-gold/40 bg-gold/10 px-2.5 text-[13.5px] font-semibold text-gold-dark hover:bg-gold/20"
                       >
                         <IconStar size={14} />
                         Évaluation {s.evaluation.average.toFixed(1)}/5
                       </Button>
                     ) : (
-                      <p className="text-[11px] text-slate-400">Évaluation finale à venir</p>
+                      <p className="text-[13.5px] text-slate-400">Évaluation finale à venir</p>
                     )}
                     <div className="flex gap-2">
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => setJournalTarget(s)}
-                        className="h-8 gap-1 rounded-lg border-brand/30 px-2.5 text-[11px] font-semibold text-brand hover:bg-brand-50"
+                        className="h-8 gap-1 rounded-lg border-brand/30 px-2.5 text-[13.5px] font-semibold text-brand hover:bg-brand-50"
                       >
                         <IconBook2 size={14} />
                         Journaux ({s.journals.length})
@@ -305,7 +305,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                       <Button
                         size="sm"
                         onClick={() => setDrawerTarget(s)}
-                        className="h-8 gap-1 rounded-lg bg-brand px-2.5 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                        className="h-8 gap-1 rounded-lg bg-brand px-2.5 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                       >
                         <IconClipboardCheck size={14} />
                         Valider le mémoire
@@ -341,7 +341,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
           </DialogHeader>
           <div className="space-y-3">
             {journalTarget?.journals.length === 0 ? (
-              <p className="rounded-xl bg-slate-50 p-4 text-sm text-body">
+              <p className="rounded-xl bg-slate-50 p-4 text-[13px] text-body">
                 Aucun journal hebdomadaire saisi pour le moment.
               </p>
             ) : (
@@ -381,18 +381,18 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                 ).map(([label, note]) => (
                   <div key={label} className="rounded-xl bg-slate-50 p-2">
                     <p className="text-base font-bold text-brand">{note}/5</p>
-                    <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
                   </div>
                 ))}
               </div>
               <div className="flex items-center justify-between rounded-xl bg-brand px-4 py-3 text-white">
-                <span className="text-sm font-semibold">Moyenne générale</span>
+                <span className="text-[13px] font-semibold">Moyenne générale</span>
                 <span className="text-lg font-extrabold text-gold">
                   {evaluationTarget.evaluation.average.toFixed(1)}/5
                 </span>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white p-3">
-                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                   <IconCheck size={13} />
                   Appréciation du tuteur
                 </p>
@@ -473,7 +473,7 @@ function ThesisDrawer({
           {target.matricule} · {target.level ?? "—"} · {target.companyName}
         </SheetDescription>
         <div className="mt-2">
-          <Badge variant="outline" className={cn("text-[10px] font-bold", meta.cls)}>
+          <Badge variant="outline" className={cn("text-[12px] font-bold", meta.cls)}>
             {meta.label}
           </Badge>
         </div>
@@ -482,15 +482,15 @@ function ThesisDrawer({
       <div className="space-y-4 px-5 py-4">
         {/* Intitulé */}
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Intitulé du mémoire</p>
-          <p className="mt-1 rounded-xl border border-gold/25 bg-gold/5 p-3 text-sm font-semibold leading-snug text-ink">
+          <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Intitulé du mémoire</p>
+          <p className="mt-1 rounded-xl border border-gold/25 bg-gold/5 p-3 text-[13px] font-semibold leading-snug text-ink">
             {target.thesisTitle ?? "—"}
           </p>
         </section>
 
         {/* Problématique */}
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Problématique soumise</p>
+          <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Problématique soumise</p>
           <p className="mt-1 whitespace-pre-line rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-[13px] leading-relaxed text-body">
             {target.thesisTopic ?? "Non renseignée par l'étudiant."}
           </p>
@@ -498,7 +498,7 @@ function ThesisDrawer({
 
         {/* Plan provisoire */}
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Plan provisoire</p>
+          <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Plan provisoire</p>
           {target.thesisPlan ? (
             <ul className="mt-1 space-y-1">
               {target.thesisPlan.split("\n").filter(Boolean).map((line, i) => (
@@ -509,7 +509,7 @@ function ThesisDrawer({
               ))}
             </ul>
           ) : (
-            <p className="mt-1 text-sm italic text-body">Plan non déposé.</p>
+              <p className="mt-1 text-[13px] italic text-body">Plan non déposé.</p>
           )}
         </section>
 
@@ -519,7 +519,7 @@ function ThesisDrawer({
             href={target.thesisFileUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand underline-offset-2 hover:underline"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand underline-offset-2 hover:underline"
           >
             <IconExternalLink size={14} /> Consulter le document du mémoire
           </a>
@@ -552,19 +552,19 @@ function ThesisDrawer({
                     : "border-gold/30 bg-gold/5 text-gold-dark",
                 )}
               >
-                <p className="mb-1 text-[10px] font-bold uppercase tracking-wide">
+                <p className="mb-1 text-[12px] font-bold uppercase tracking-wide">
                   Avis IA {analysis.fallback ? "(mode dégradé local)" : `(${analysis.model ?? "Groq"})`}
                 </p>
                 {analysis.avis}
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                <p className="text-[12px] font-bold uppercase tracking-wide text-slate-400">
                   Questions pour la séance de validation
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {analysis.questions.map((q, i) => (
                     <li key={i} className="flex items-start gap-2 text-[12px] leading-snug text-body">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[9px] font-bold text-brand">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[11px] font-bold text-brand">
                         {i + 1}
                       </span>
                       {q}
@@ -574,7 +574,7 @@ function ThesisDrawer({
               </div>
               {analysis.reco.length > 0 ? (
                 <div className="rounded-xl border border-slate-200/80 bg-white p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Recommandations</p>
+                  <p className="text-[12px] font-bold uppercase tracking-wide text-slate-400">Recommandations</p>
                   <ul className="mt-1.5 space-y-1">
                     {analysis.reco.map((r, i) => (
                       <li key={i} className="flex items-start gap-2 text-[12px] leading-snug text-body">
@@ -593,7 +593,7 @@ function ThesisDrawer({
 
         {/* Retour au student */}
         <section>
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+          <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">
             Retour au mémorant {target.supervisorFeedback ? "(actuel)" : ""}
           </p>
           <Textarea
@@ -605,7 +605,7 @@ function ThesisDrawer({
                 ? "Précisez les corrections attendues (obligatoire pour la demande de corrections)…"
                 : "Commentaire facultatif transmis à l'étudiant avec votre validation…"
             }
-            className="mt-1.5 text-sm"
+            className="mt-1.5 text-[13px]"
           />
         </section>
 

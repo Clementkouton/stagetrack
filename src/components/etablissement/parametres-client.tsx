@@ -116,7 +116,7 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
     <div className="mx-auto max-w-3xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Paramètres École</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           Informations officielles de l&apos;établissement, visibles par les étudiants et les entreprises partenaires.
         </p>
       </div>
@@ -125,7 +125,7 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
         <div className="flex items-start gap-3 rounded-xl border border-gold/30 bg-gold/10 p-4">
           <IconInfoCircle size={18} className="mt-0.5 shrink-0 text-gold-dark" />
           <div>
-            <p className="text-sm font-bold text-ink">Bienvenue — finalisez votre espace</p>
+            <p className="text-[13px] font-bold text-ink">Bienvenue — finalisez votre espace</p>
             <p className="mt-0.5 text-xs leading-relaxed text-body">
               Vérifiez puis enregistrez les informations officielles de votre établissement pour accéder au
               tableau de bord. Cette étape n&apos;est demandée qu&apos;à la première connexion.
@@ -157,14 +157,14 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
               />
             </label>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-ink">
+              <p className="text-[13px] font-bold text-ink">
                 Logo officiel <span className="text-gold-dark">— obligatoire</span>
               </p>
               <p className="text-xs leading-relaxed text-body">
                 PNG, JPG, WebP ou SVG (10 Mo max). Il s&apos;affiche en haut du menu latéral, sur les conventions PDF
                 avec QR Code et dans le catalogue public des partenaires.
               </p>
-              <p className="mt-1 text-[11px] font-semibold text-brand">
+              <p className="mt-1 text-[13.5px] font-semibold text-brand">
                 {uploadingLogo ? "Téléversement en cours…" : logoUrl ? "Logo enregistré — cliquez pour remplacer" : "Aucun logo — cliquez pour téléverser"}
               </p>
             </div>
@@ -178,7 +178,7 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex. INSTI — Institut National Supérieur de Technologie Industrielle"
-                className="mt-1 h-10 rounded-xl text-sm"
+                className="mt-1 h-10 rounded-xl text-[13px]"
               />
             </div>
             <div>
@@ -189,7 +189,7 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
                 onChange={(e) => setAcronym(e.target.value.toUpperCase())}
                 placeholder="INSTI"
                 maxLength={10}
-                className="mt-1 h-10 rounded-xl text-sm font-mono uppercase"
+                className="mt-1 h-10 rounded-xl text-[13px] font-mono uppercase"
               />
             </div>
             <div>
@@ -199,13 +199,13 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="Ex. Lokossa"
-                className="mt-1 h-10 rounded-xl text-sm"
+                className="mt-1 h-10 rounded-xl text-[13px]"
               />
             </div>
           </div>
 
           <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
-            <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
               {saved && !hasChanges ? (
                 <>
                   <IconCircleCheck size={13} className="text-emerald-600" />
@@ -350,7 +350,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
         <h1 className="text-xl font-bold text-ink sm:text-2xl">
           {payload.isOnboarding ? "Bienvenue — finalisez votre profil" : "Mon profil"}
         </h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {payload.isOnboarding
             ? "Complétez ces 3 étapes pour activer votre espace StageTrack. Votre compte a été créé par la Direction des Stages avec un mot de passe temporaire."
             : "Vos informations de membre " + payload.universityAcronym + " — photo, fonction et sécurité du compte."}
@@ -391,7 +391,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
           {/* Étape 1 — avatar */}
           {step === 0 ? (
             <div className="space-y-4">
-              <p className="text-sm font-bold text-ink">① Photo de profil</p>
+              <p className="text-[13px] font-bold text-ink">① Photo de profil</p>
               <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
                 <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gold/40 bg-brand-50 text-2xl font-bold text-brand">
                   {avatarUrl ? (
@@ -428,7 +428,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                       Valider l&apos;avatar automatique
                     </Button>
                   </div>
-                  <p className="text-[11px] leading-relaxed text-body">
+                  <p className="text-[13.5px] leading-relaxed text-body">
                     PNG / JPG / WebP, 300 Ko maximum. Sans photo, un avatar StageTrack est généré à partir de votre nom
                     et de votre fonction (dégradé vert académique, liseré or).
                   </p>
@@ -440,7 +440,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
           {/* Étape 2 — fonction */}
           {step === 1 ? (
             <div className="space-y-4">
-              <p className="text-sm font-bold text-ink">② Fonction &amp; grade</p>
+              <p className="text-[13px] font-bold text-ink">② Fonction &amp; grade</p>
               <div className="space-y-1.5">
                 <Label htmlFor="member-title" className="text-xs font-semibold text-ink">
                   Fonction officielle (affichée dans votre badge)
@@ -451,7 +451,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={defaultTitle}
                   maxLength={120}
-                  className="mt-1 h-10 rounded-xl text-sm"
+                  className="mt-1 h-10 rounded-xl text-[13px]"
                 />
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {[
@@ -463,7 +463,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                       key={suggestion}
                       type="button"
                       onClick={() => setTitle(suggestion)}
-                      className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-slate-500 transition-colors hover:border-brand/40 hover:text-brand"
+                      className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[13.5px] font-semibold text-slate-700 transition-colors hover:border-brand/40 hover:text-brand"
                     >
                       {suggestion}
                     </button>
@@ -481,7 +481,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-ink">{payload.memberName}</span>
+                    <span className="block truncate text-[13px] font-bold text-ink">{payload.memberName}</span>
                     <span className="block truncate text-xs text-body">{title || defaultTitle}</span>
                   </span>
                 </p>
@@ -492,7 +492,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
           {/* Étape 3 — sécurité */}
           {step === 2 ? (
             <div className="space-y-4">
-              <p className="text-sm font-bold text-ink">③ Sécurité du compte</p>
+              <p className="text-[13px] font-bold text-ink">③ Sécurité du compte</p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <Label htmlFor="current-password" className="text-xs font-semibold text-ink">
@@ -506,7 +506,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="Votre mot de passe temporaire"
                     autoComplete="current-password"
-                      className="h-10 rounded-xl pr-10 text-sm"
+                      className="h-10 rounded-xl pr-10 text-[13px]"
                   />
                     <button
                       type="button"
@@ -531,7 +531,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="8 caractères min., lettres + chiffres"
                     autoComplete="new-password"
-                      className="h-10 rounded-xl pr-10 text-sm"
+                      className="h-10 rounded-xl pr-10 text-[13px]"
                   />
                     <button
                       type="button"
@@ -556,7 +556,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Répétez le nouveau mot de passe"
                     autoComplete="new-password"
-                      className="h-10 rounded-xl pr-10 text-sm"
+                      className="h-10 rounded-xl pr-10 text-[13px]"
                   />
                     <button
                       type="button"
@@ -570,7 +570,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
               </div>
               </div>
 
-              <p className="flex items-center gap-1.5 text-[11px] text-slate-400">
+              <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
                 <IconLock size={13} />
                 Hachage scrypt natif — votre mot de passe n&apos;est jamais stocké en clair.
               </p>
@@ -585,7 +585,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
               variant="ghost"
               onClick={() => setStep((s) => Math.max(0, s - 1))}
               disabled={step === 0 || saving}
-              className="h-9 rounded-xl text-xs font-semibold text-slate-500"
+              className="h-9 rounded-xl text-xs font-semibold text-slate-700"
             >
               Retour
             </Button>

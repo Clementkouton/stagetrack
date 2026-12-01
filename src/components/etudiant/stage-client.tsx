@@ -94,7 +94,7 @@ export interface StageData {
 }
 
 const TASK_BADGES: Record<string, string> = {
-  A_FAIRE: "border-slate-300 bg-slate-100 text-slate-600",
+  A_FAIRE: "border-slate-300 bg-slate-100 text-slate-800",
   EN_COURS: "border-gold/40 bg-gold-50 text-gold-dark",
   VALIDE: "border-emerald-300 bg-emerald-100 text-emerald-800",
 };
@@ -139,7 +139,7 @@ export function StageClient({ data }: { data: StageData | null }) {
         <Card className="border-slate-200/80 shadow-sm">
           <CardContent className="flex flex-col items-center py-12 text-center">
             <IconCalendarCheck size={30} className="text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-ink">Aucun stage actif pour le moment</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucun stage actif pour le moment</p>
             <p className="mt-1 max-w-sm text-xs leading-relaxed text-body">
               Dès qu&apos;une de vos candidatures est acceptée et convertie en stage, l&apos;espace « Mon stage actif »
               s&apos;activera automatiquement : missions du tuteur, présences et journal de bord.
@@ -320,11 +320,11 @@ export function StageClient({ data }: { data: StageData | null }) {
         <div className="bg-brand px-4 py-5 text-white sm:px-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
-              <Badge variant="outline" className="mb-2 border-white/25 bg-white/10 text-[10px] text-white">
+              <Badge variant="outline" className="mb-2 border-white/25 bg-white/10 text-[12px] text-white">
                 {intern.sector}
               </Badge>
               {isDirectHire ? (
-                <Badge variant="outline" className="ml-1.5 mb-2 border-gold bg-gold/20 text-[10px] font-bold text-gold">
+                <Badge variant="outline" className="ml-1.5 mb-2 border-gold bg-gold/20 text-[12px] font-bold text-gold">
                   Stage professionnel — Espace Stagiaire Entreprise
                 </Badge>
               ) : null}
@@ -340,7 +340,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                 <span className="text-white/70">{progression} %</span>
               </div>
               <Progress value={progression} className="mt-1.5 h-2 bg-white/15" aria-label={`Progression ${progression}%`} />
-              <div className="mt-2 flex items-center justify-between text-[11px] text-white/70">
+              <div className="mt-2 flex items-center justify-between text-[13.5px] text-white/70">
                 <span>Début : {formatDateFr(intern.startDateISO)}</span>
                 <span>Fin : {formatDateFr(intern.endDateISO)}</span>
               </div>
@@ -349,31 +349,31 @@ export function StageClient({ data }: { data: StageData | null }) {
         </div>
         <CardContent className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 sm:p-5">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Onboarding</p>
-            <p className="mt-0.5 text-sm font-bold text-ink">{onboardingDone}/{intern.onboarding.length} complétés</p>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Onboarding</p>
+            <p className="mt-0.5 text-[13px] font-bold text-ink">{onboardingDone}/{intern.onboarding.length} complétés</p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Tâches validées</p>
-            <p className="mt-0.5 text-sm font-bold text-ink">{tasks.filter((t) => t.status === "VALIDE").length}/{tasks.length}</p>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Tâches validées</p>
+            <p className="mt-0.5 text-[13px] font-bold text-ink">{tasks.filter((t) => t.status === "VALIDE").length}/{tasks.length}</p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Journaux soumis</p>
-            <p className="mt-0.5 text-sm font-bold text-ink">{journals.length}</p>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Journaux soumis</p>
+            <p className="mt-0.5 text-[13px] font-bold text-ink">{journals.length}</p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Convention</p>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Convention</p>
             {data.convention ? (
               data.convention.signedStudent ? (
-                <Badge variant="outline" className="mt-0.5 gap-1 border-emerald-300 bg-emerald-100 text-[10px] text-emerald-800">
+                <Badge variant="outline" className="mt-0.5 gap-1 border-emerald-300 bg-emerald-100 text-[12px] text-emerald-800">
                   <IconCheck size={11} /> Signée par vous
                 </Badge>
               ) : (
-                <Link href="/etudiant/documents" className="mt-0.5 inline-flex text-[11px] font-semibold text-gold-dark hover:underline">
+                <Link href="/etudiant/documents" className="mt-0.5 inline-flex text-[13.5px] font-semibold text-gold-dark hover:underline">
                   À signer →
                 </Link>
               )
             ) : (
-              <p className="mt-0.5 text-sm font-bold text-ink">—</p>
+                <p className="mt-0.5 text-[13px] font-bold text-ink">—</p>
             )}
           </div>
         </CardContent>
@@ -388,8 +388,8 @@ export function StageClient({ data }: { data: StageData | null }) {
                 <IconUser size={18} />
               </span>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Maître de Stage (entreprise)</p>
-                <p className="truncate text-sm font-bold text-ink">{intern.tutorName}</p>
+                <p className="text-[12px] font-bold uppercase tracking-wide text-slate-400">Maître de Stage (entreprise)</p>
+                <p className="truncate text-[13px] font-bold text-ink">{intern.tutorName}</p>
                 {intern.tutorEmail ? (
                   <a href={`mailto:${intern.tutorEmail}`} className="text-xs font-semibold text-brand hover:underline">
                     {intern.tutorEmail}
@@ -406,10 +406,10 @@ export function StageClient({ data }: { data: StageData | null }) {
                 <IconBuildingSkyscraper size={18} />
               </span>
               <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Admin RH — {intern.company}</p>
+                <p className="text-[12px] font-bold uppercase tracking-wide text-slate-400">Admin RH — {intern.company}</p>
                 {data.companyAdmin ? (
                   <>
-                    <p className="truncate text-sm font-bold text-ink">{data.companyAdmin.name}</p>
+                    <p className="truncate text-[13px] font-bold text-ink">{data.companyAdmin.name}</p>
                     <a href={`mailto:${data.companyAdmin.email}`} className="text-xs font-semibold text-brand hover:underline">
                       {data.companyAdmin.email}
                     </a>
@@ -430,18 +430,18 @@ export function StageClient({ data }: { data: StageData | null }) {
             isDirectHire && "sm:grid-cols-3",
           )}
         >
-          <TabsTrigger value="missions" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="missions" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconClipboardList size={14} /> Mes missions
           </TabsTrigger>
-          <TabsTrigger value="presences" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="presences" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconCalendarCheck size={14} /> Présences
           </TabsTrigger>
-          <TabsTrigger value="journal" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+          <TabsTrigger value="journal" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconPencil size={14} /> Journal de bord
           </TabsTrigger>
           {/* Onglet « Mon mémoire » : masqué pour un stage hors cursus universitaire */}
           {!isDirectHire ? (
-            <TabsTrigger value="memoire" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-sm">
+            <TabsTrigger value="memoire" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
               <IconFileText size={14} /> Mon mémoire
             </TabsTrigger>
           ) : null}
@@ -452,7 +452,7 @@ export function StageClient({ data }: { data: StageData | null }) {
           <Card className="border-slate-200/80 shadow-sm">
             <CardContent className="p-0">
               <div className="border-b border-slate-100 px-4 py-3 sm:px-5">
-                <h2 className="text-sm font-bold text-ink">Tâches assignées par {intern.tutorName}</h2>
+                <h2 className="text-[13px] font-bold text-ink">Tâches assignées par {intern.tutorName}</h2>
                 <p className="text-xs text-body">Faites évoluer vos tâches : À faire → En cours → Validée (visée du tuteur).</p>
               </div>
               <div className="overflow-x-auto">
@@ -467,22 +467,22 @@ export function StageClient({ data }: { data: StageData | null }) {
                   <TableBody>
                     {tasks.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={3} className="py-8 text-center text-sm text-body">
+                        <TableCell colSpan={3} className="py-8 text-center text-[13px] text-body">
                           Aucune tâche assignée pour le moment — votre tuteur prépare vos missions.
                         </TableCell>
                       </TableRow>
                     ) : (
                       tasks.map((task) => (
                         <TableRow key={task.id} className={cn(task.week === intern.currentWeek && "bg-gold-50/40")}>
-                          <TableCell className="text-xs font-bold text-slate-500">S{task.week}</TableCell>
+                          <TableCell className="text-xs font-bold text-slate-700">S{task.week}</TableCell>
                           <TableCell>
                             <div className="flex items-start gap-2">
                               <div className="min-w-0">
-                                <p className="text-sm font-semibold text-ink">{task.title}</p>
+                                <p className="text-[13px] font-semibold text-ink">{task.title}</p>
                                 {task.description ? <p className="mt-0.5 text-xs leading-snug text-body">{task.description}</p> : null}
                               </div>
                               {task.aiSuggested ? (
-                                <Badge variant="outline" className="shrink-0 gap-0.5 border-gold/40 bg-gold-50 text-[9px] text-gold-dark">
+                                <Badge variant="outline" className="shrink-0 gap-0.5 border-gold/40 bg-gold-50 text-[11px] text-gold-dark">
                                   <IconSparkles size={9} /> IA
                                 </Badge>
                               ) : null}
@@ -490,7 +490,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                           </TableCell>
                           <TableCell>
                             <div className="flex items-center gap-2">
-                              <Badge variant="outline" className={cn("text-[10px]", TASK_BADGES[task.status])}>
+                              <Badge variant="outline" className={cn("text-[12px]", TASK_BADGES[task.status])}>
                                 {task.status === "A_FAIRE" ? "À faire" : task.status === "EN_COURS" ? "En cours" : "Validée"}
                               </Badge>
                               <Select value={task.status} onValueChange={(value) => void changeTaskStatus(task.id, value)} disabled={taskBusy === task.id}>
@@ -521,7 +521,7 @@ export function StageClient({ data }: { data: StageData | null }) {
             <Card className="border-slate-200/80 shadow-sm lg:col-span-2">
               <CardContent className="space-y-4 p-4 sm:p-5">
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Déclarer ma semaine</h2>
+                  <h2 className="text-[13px] font-bold text-ink">Déclarer ma semaine</h2>
                   <p className="text-xs text-body">Pointage hebdomadaire — le tuteur valide ou rejette chaque feuille.</p>
                 </div>
                 <div>
@@ -530,7 +530,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                     id="presence-label"
                     value={presenceLabel}
                     onChange={(e) => setPresenceLabel(e.target.value)}
-                    className="mt-1 h-10 rounded-xl text-sm"
+                    className="mt-1 h-10 rounded-xl text-[13px]"
                     placeholder="Semaine 7 (24 – 28 nov.)"
                   />
                 </div>
@@ -544,19 +544,19 @@ export function StageClient({ data }: { data: StageData | null }) {
                         onClick={() => setPresenceDays(day)}
                         aria-pressed={presenceDays === day}
                         className={cn(
-                          "flex h-9 w-9 items-center justify-center rounded-lg border text-sm font-bold transition-colors",
+                          "flex h-9 w-9 items-center justify-center rounded-lg border text-[13px] font-bold transition-colors",
                           presenceDays === day
                             ? "border-brand bg-brand text-white"
-                            : "border-slate-200 bg-white text-slate-500 hover:border-brand/40",
+                            : "border-slate-200 bg-white text-slate-700 hover:border-brand/40",
                         )}
                       >
                         {day}
                       </button>
                     ))}
-                    <span className="ml-1 self-center text-[11px] text-slate-400">/ 5 jours</span>
+                    <span className="ml-1 self-center text-[13.5px] text-slate-400">/ 5 jours</span>
                   </div>
                   {Number(presenceDays) < 5 ? (
-                    <p className="mt-2 rounded-lg border border-gold/30 bg-gold-50 p-2 text-[11px] text-gold-dark">
+                    <p className="mt-2 rounded-lg border border-gold/30 bg-gold-50 p-2 text-[13.5px] text-gold-dark">
                       Absence(s) à justifier auprès du tuteur ({intern.tutorEmail ?? "tuteur"}).
                     </p>
                   ) : null}
@@ -575,30 +575,30 @@ export function StageClient({ data }: { data: StageData | null }) {
             <Card className="border-slate-200/80 shadow-sm lg:col-span-3">
               <CardContent className="p-0">
                 <div className="border-b border-slate-100 px-4 py-3 sm:px-5">
-                  <h2 className="text-sm font-bold text-ink">Historique des présences</h2>
+                  <h2 className="text-[13px] font-bold text-ink">Historique des présences</h2>
                   <p className="text-xs text-body">Statuts posés par le tuteur : validé, en attente ou rejeté.</p>
                 </div>
                 <div className="divide-y divide-slate-100">
                   {sheets.length === 0 ? (
-                    <p className="px-4 py-8 text-center text-sm text-body sm:px-5">Aucune feuille de présence soumise.</p>
+                    <p className="px-4 py-8 text-center text-[13px] text-body sm:px-5">Aucune feuille de présence soumise.</p>
                   ) : (
                     sheets.map((sheet) => (
                       <div key={sheet.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
                         <div className="flex min-w-0 items-center gap-3">
                           <span className={cn(
-                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold",
+                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[13px] font-bold",
                             sheet.daysPresent >= 4 ? "bg-brand-50 text-brand" : sheet.daysPresent >= 2 ? "bg-gold-50 text-gold-dark" : "bg-red-50 text-red-500",
                           )}>
                             {sheet.daysPresent}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-ink">{sheet.periodLabel}</p>
+                            <p className="truncate text-[13px] font-semibold text-ink">{sheet.periodLabel}</p>
                             <p className="text-xs text-body">
                               {sheet.daysPresent}/{sheet.totalDays} jours · soumis le {formatDateFr(sheet.submittedISO)}
                             </p>
                           </div>
                         </div>
-                        <Badge variant="outline" className={cn("shrink-0 text-[10px]", PRESENCE_BADGES[sheet.status])}>
+                        <Badge variant="outline" className={cn("shrink-0 text-[12px]", PRESENCE_BADGES[sheet.status])}>
                           {PRESENCE_LABELS[sheet.status]}
                         </Badge>
                       </div>
@@ -616,13 +616,13 @@ export function StageClient({ data }: { data: StageData | null }) {
             <Card className="border-slate-200/80 shadow-sm lg:col-span-2">
               <CardContent className="space-y-3.5 p-4 sm:p-5">
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Bilan de la semaine</h2>
+                  <h2 className="text-[13px] font-bold text-ink">Bilan de la semaine</h2>
                   <p className="text-xs text-body">Rédigez vos notes brutes, puis laissez l&apos;IA structurer le bilan.</p>
                 </div>
                 <div>
                   <label htmlFor="journal-week" className="text-xs font-semibold text-ink">Semaine</label>
                   <Select value={journalWeek} onValueChange={setJournalWeek}>
-                    <SelectTrigger id="journal-week" className="mt-1 h-10 rounded-xl text-sm">
+                    <SelectTrigger id="journal-week" className="mt-1 h-10 rounded-xl text-[13px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -642,7 +642,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                     onChange={(e) => setJournalContent(e.target.value)}
                     rows={7}
                     placeholder="Ex. : finalisé le webhook MTN, bug de doublons résolu avec clé d'idempotence, démo sprint vendredi, difficulté sur l'index SQL…"
-                    className="mt-1 resize-none text-sm"
+                    className="mt-1 resize-none text-[13px]"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
@@ -669,20 +669,20 @@ export function StageClient({ data }: { data: StageData | null }) {
             <Card className="border-slate-200/80 shadow-sm lg:col-span-3">
               <CardContent className="p-0">
                 <div className="border-b border-slate-100 px-4 py-3 sm:px-5">
-                  <h2 className="text-sm font-bold text-ink">Mes bilans hebdomadaires</h2>
+                  <h2 className="text-[13px] font-bold text-ink">Mes bilans hebdomadaires</h2>
                   <p className="text-xs text-body">Retours du tuteur : ses validations de présence et vos bilans archivés.</p>
                 </div>
                 <div className="max-h-[520px] space-y-3 overflow-y-auto px-4 py-3 sm:px-5">
                   {journals.length === 0 ? (
-                    <p className="py-8 text-center text-sm text-body">Aucun bilan soumis — commencez par la semaine 1.</p>
+                    <p className="py-8 text-center text-[13px] text-body">Aucun bilan soumis — commencez par la semaine 1.</p>
                   ) : (
                     journals.map((journal) => (
                       <div key={journal.id} className="rounded-xl border border-slate-200/80 p-3">
                         <div className="flex items-center justify-between">
-                          <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                          <Badge variant="outline" className="border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                             Semaine {journal.week}
                           </Badge>
-                          <span className="flex items-center gap-1 text-[11px] text-slate-400">
+                          <span className="flex items-center gap-1 text-[13.5px] text-slate-400">
                             <IconCalendarEvent size={12} /> {formatDateFr(journal.createdISO)}
                           </span>
                         </div>
@@ -695,7 +695,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                       <p className="text-xs font-bold text-ink">Retours du tuteur sur les présences</p>
                       <ul className="mt-1.5 space-y-1">
                         {sheets.slice(0, 4).map((sheet) => (
-                          <li key={`retour-${sheet.id}`} className="flex items-center justify-between text-[11px]">
+                          <li key={`retour-${sheet.id}`} className="flex items-center justify-between text-[13.5px]">
                             <span className="text-body">{sheet.periodLabel} — {sheet.daysPresent}/{sheet.totalDays} jours</span>
                             <span className={cn(
                               "font-semibold",
@@ -721,7 +721,7 @@ export function StageClient({ data }: { data: StageData | null }) {
             <Card className="border-slate-200/80 shadow-sm lg:col-span-3">
               <CardContent className="space-y-3.5 p-4 sm:p-5">
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Thème &amp; document du mémoire</h2>
+                    <h2 className="text-[13px] font-bold text-ink">Thème &amp; document du mémoire</h2>
                   <p className="text-xs text-body">
                     Soumettez votre problématique et votre PDF à votre Maître de Mémoire — il est notifié par e-mail à
                     chaque version.
@@ -734,7 +734,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                     value={thesisTitle}
                     onChange={(e) => setThesisTitle(e.target.value)}
                     placeholder="Ex. : Impact des paiements mobiles sur la trésorerie des PME béninoises"
-                    className="mt-1 h-10 rounded-xl text-sm"
+                      className="mt-1 h-10 rounded-xl text-[13px]"
                   />
                 </div>
                 <div>
@@ -745,7 +745,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                     onChange={(e) => setThesisTopic(e.target.value)}
                     rows={4}
                     placeholder="Décrivez la problématique, les questions de recherche et la méthodologie envisagée…"
-                    className="mt-1 resize-none text-sm"
+                      className="mt-1 resize-none text-[13px]"
                   />
                 </div>
                 <div>
@@ -756,7 +756,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                     onChange={(e) => setThesisPlan(e.target.value)}
                     rows={3}
                     placeholder={"Chapitre 1 : Cadre conceptuel\nChapitre 2 : Méthodologie\nChapitre 3 : Résultats & discussion"}
-                    className="mt-1 resize-none text-sm"
+                      className="mt-1 resize-none text-[13px]"
                   />
                 </div>
                 {/* PDF du mémoire — Vercel Blob */}
@@ -778,12 +778,12 @@ export function StageClient({ data }: { data: StageData | null }) {
                   </label>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-bold text-ink">Document PDF du mémoire</p>
-                    <p className="truncate text-[11px] text-body">
+                    <p className="truncate text-[13.5px] text-body">
                       {thesisFileUrl ? "PDF téléversé — prêt à être soumis." : "Aucun fichier — PDF uniquement, 10 Mo maximum."}
                     </p>
                   </div>
                   {thesisFileUrl ? (
-                    <Badge variant="outline" className="shrink-0 gap-1 border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                    <Badge variant="outline" className="shrink-0 gap-1 border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                       <IconCheck size={11} /> Déposé
                     </Badge>
                   ) : null}
@@ -802,22 +802,22 @@ export function StageClient({ data }: { data: StageData | null }) {
             <Card className="border-slate-200/80 shadow-sm lg:col-span-2">
               <CardContent className="space-y-3 p-4 sm:p-5">
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Suivi officiel du mémoire</h2>
+                    <h2 className="text-[13px] font-bold text-ink">Suivi officiel du mémoire</h2>
                   <p className="text-xs text-body">Circuit pédagogique : theme à valider, corrections, Bon à Soutenir.</p>
                 </div>
                 <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Statut actuel</p>
+                  <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-400">Statut actuel</p>
                   <Badge
                     variant="outline"
                     className={cn(
-                      "mt-1.5 text-[11px] font-bold",
+                      "mt-1.5 text-[13.5px] font-bold",
                       thesisStatus === "READY_TO_DEFEND"
                         ? "border-emerald-300 bg-emerald-100 text-emerald-800"
                         : thesisStatus === "TOPIC_APPROVED"
                           ? "border-brand/30 bg-brand-50 text-brand"
                           : thesisStatus === "REVISION_REQUESTED"
                             ? "border-gold/40 bg-gold-50 text-gold-dark"
-                            : "border-slate-300 bg-white text-slate-600",
+                            : "border-slate-300 bg-white text-slate-800",
                     )}
                   >
                     {thesisStatus === "READY_TO_DEFEND"
@@ -829,22 +829,22 @@ export function StageClient({ data }: { data: StageData | null }) {
                           : "En attente de validation"}
                   </Badge>
                   {data.thesis?.supervisorName ? (
-                    <p className="mt-2 text-[11px] text-body">
+                    <p className="mt-2 text-[13.5px] text-body">
                       Maître de Mémoire : <span className="font-semibold text-ink">{data.thesis.supervisorName}</span>
                     </p>
                   ) : (
-                    <p className="mt-2 text-[11px] italic text-body">
+                    <p className="mt-2 text-[13.5px] italic text-body">
                       Maître de Mémoire pas encore assigné — il apparaîtra dès la validation de votre rattachement.
                     </p>
                   )}
                 </div>
                 {data.thesis?.feedback ? (
                   <div className="rounded-xl border border-gold/30 bg-gold-50 p-3">
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-gold-dark">Retour du Maître de Mémoire</p>
+                    <p className="text-[13.5px] font-bold uppercase tracking-wide text-gold-dark">Retour du Maître de Mémoire</p>
                     <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-body">{data.thesis.feedback}</p>
                   </div>
                 ) : null}
-                <ul className="space-y-2 text-[11px] leading-relaxed text-body">
+                <ul className="space-y-2 text-[13.5px] leading-relaxed text-body">
                   <li className="flex items-start gap-1.5">
                     <IconCheck size={13} className="mt-0.5 shrink-0 text-brand" />
                     Thème validé puis corrections éventuelles demandées par votre encadrant.

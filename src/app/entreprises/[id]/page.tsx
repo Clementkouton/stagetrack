@@ -128,14 +128,14 @@ export default async function CompanyPublicProfilePage({ params }: PageProps) {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="group inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-[13px] font-semibold text-slate-600 transition-colors hover:border-brand/30 hover:text-brand"
+              className="group inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-[13px] font-semibold text-slate-800 transition-colors hover:border-brand/30 hover:text-brand"
             >
               <IconArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" />
               Accueil
             </Link>
             <Link
               href="/partenaires"
-              className="group inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-[13px] font-semibold text-slate-600 transition-colors hover:border-brand/30 hover:text-brand"
+              className="group inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3.5 py-2 text-[13px] font-semibold text-slate-800 transition-colors hover:border-brand/30 hover:text-brand"
             >
               <IconArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" />
               Entreprises partenaires
@@ -165,7 +165,7 @@ export default async function CompanyPublicProfilePage({ params }: PageProps) {
                   <h1 className="text-balance text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
                     {company.name}
                   </h1>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] font-medium text-slate-500">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] font-medium text-slate-700">
                     <span className="inline-flex items-center gap-1.5">
                       <IconBuildingSkyscraper size={15} className="text-brand/70" />
                       {company.sector}

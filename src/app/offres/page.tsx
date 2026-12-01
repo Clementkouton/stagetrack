@@ -30,7 +30,7 @@ export default async function OffresPage() {
     <div className="flex min-h-screen flex-col bg-slate-50">
       <NavbarWithSession />
       <main className="flex-1 pb-20 pt-28 lg:pt-32">
-        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge={
               <SectionBadge icon={<IconBriefcase size={14} />}>
@@ -46,7 +46,7 @@ export default async function OffresPage() {
           />
 
           {data.degraded && (
-            <p className="mx-auto mt-6 max-w-2xl rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-center text-sm font-semibold text-gold-dark">
+            <p className="mx-auto mt-6 max-w-2xl rounded-xl border border-gold/40 bg-gold/10 px-4 py-3 text-center text-[13px] font-semibold text-gold-dark">
               La base de données est momentanément indisponible : seules les opportunités
               externes peuvent être affichées. Revenez dans quelques instants.
             </p>

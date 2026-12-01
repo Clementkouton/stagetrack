@@ -61,7 +61,7 @@ export default function ContactPage() {
     <div className="flex min-h-screen flex-col bg-slate-50">
       <NavbarWithSession />
       <main className="flex-1 pb-20 pt-28 lg:pt-32">
-        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge={<SectionBadge icon={<IconMail size={14} />}>Nous écrire</SectionBadge>}
             title={
@@ -86,7 +86,7 @@ export default function ContactPage() {
                         <item.icon size={20} />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <p className="text-[13.5px] font-bold uppercase tracking-wider text-slate-400">
                           {item.label}
                         </p>
                         <p className="mt-0.5 break-words text-[14.5px] font-bold text-ink">
@@ -113,7 +113,7 @@ export default function ContactPage() {
                 href="/verifier"
                 className="flex items-start gap-4 rounded-2xl border border-gold/30 bg-gold/10 p-5 transition-colors hover:bg-gold/20"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold text-brand shadow-md shadow-gold/30">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold text-white shadow-md shadow-gold/30">
                   <IconQrcode size={20} />
                 </span>
                 <div>

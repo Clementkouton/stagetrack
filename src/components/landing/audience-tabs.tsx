@@ -46,7 +46,7 @@ function StudentVisual() {
           <span className={cn("h-8 w-1.5 rounded-full", row.tone)} />
           <div className="min-w-0">
             <p className="truncate text-xs font-bold text-ink">{row.title}</p>
-            <p className="truncate text-[11px] text-slate-400">{row.meta}</p>
+            <p className="truncate text-[13.5px] text-slate-400">{row.meta}</p>
           </div>
         </div>
       ))}
@@ -65,9 +65,9 @@ function CompanyVisual() {
         <div key={row.name} className="rounded-xl border border-slate-200/70 bg-white p-3 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-xs font-bold text-ink">{row.name}</p>
-            <span className="text-[10px] font-semibold text-slate-400">{row.progress} %</span>
+            <span className="text-[12px] font-semibold text-slate-400">{row.progress} %</span>
           </div>
-          <p className="mt-0.5 text-[11px] text-slate-400">{row.meta}</p>
+          <p className="mt-0.5 text-[13.5px] text-slate-400">{row.meta}</p>
           <div className="mt-2 h-1.5 rounded-full bg-slate-100">
             <div className={cn("h-full rounded-full", row.tone)} style={{ width: `${row.progress}%` }} />
           </div>
@@ -81,7 +81,7 @@ function SchoolVisual() {
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200/70 bg-white shadow-sm">
       <div className="flex items-center justify-between bg-slate-50 px-3.5 py-2.5">
-        <p className="text-[11px] font-bold text-slate-600">Licence 3 Informatique — 2026</p>
+        <p className="text-[13.5px] font-bold text-slate-800">Licence 3 Informatique — 2026</p>
         <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[9.5px] font-bold text-brand">128 étudiants</span>
       </div>
       {[
@@ -158,7 +158,7 @@ const AUDIENCES: AudienceTab[] = [
 export function AudienceTabs() {
   return (
     <section id="publics" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={<SectionBadge icon={<IconUsersGroup size={14} />}>Un écosystème connecté</SectionBadge>}
           title={
@@ -177,7 +177,7 @@ export function AudienceTabs() {
                 <TabsTrigger
                   key={tab.id}
                   value={tab.id}
-                  className="h-11 flex-1 gap-2 rounded-xl px-3 text-[13px] font-semibold data-[state=active]:bg-white data-[state=active]:text-brand data-[state=active]:shadow-sm sm:text-sm"
+                  className="h-11 flex-1 gap-2 rounded-xl px-3 text-[13px] font-semibold data-[state=active]:bg-white data-[state=active]:text-brand data-[state=active]:shadow-sm sm:text-[13px]"
                 >
                   <tab.icon size={16} />
                   {tab.label}
@@ -215,7 +215,7 @@ export function AudienceTabs() {
                     </ul>
                     <a
                       href={tab.ctaHref}
-                      className="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
+                      className="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
                     >
                       <IconSparkles size={16} />
                       {tab.cta}
@@ -228,7 +228,7 @@ export function AudienceTabs() {
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold/10 text-gold-dark">
                         <tab.icon size={15} />
                       </span>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
                         Aperçu de l&apos;espace
                       </p>
                     </div>

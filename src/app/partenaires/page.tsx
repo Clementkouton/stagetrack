@@ -107,18 +107,18 @@ export default async function PartenairesPage() {
       <main className="flex-1 pt-20 lg:pt-24">
         {/* ------------------------------ En-tête ------------------------------ */}
         <section className="border-b border-slate-200/70 bg-gradient-to-b from-brand-50/70 to-white">
-          <div className="mx-auto w-full max-w-screen-2xl px-4 py-12 sm:px-6 lg:px-8">
-            <Badge variant="outline" className="border-brand/25 bg-white text-[11px] font-bold text-brand">
+          <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-6 lg:px-8">
+            <Badge variant="outline" className="border-brand/25 bg-white text-[13.5px] font-bold text-brand">
               Réseau StageTrack
             </Badge>
             <h1 className="mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               Les entreprises qui recrutent avec StageTrack
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-body sm:text-base">
+            <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-body sm:text-base">
               Des entreprises béninoises et internationales publient leurs offres de stage sur StageTrack, suivent leurs
               stagiaires et délivrent des attestations vérifiables. Chaque logo est celui d&apos;une vitrine officielle.
             </p>
-            <div className="mt-6 flex flex-wrap gap-6 text-sm">
+            <div className="mt-6 flex flex-wrap gap-6 text-[13px]">
               <div className="flex items-center gap-2">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand">
                   <IconBuildingSkyscraper size={18} />
@@ -151,14 +151,14 @@ export default async function PartenairesPage() {
         </section>
 
         {/* ------------------------------ Catalogue ------------------------------ */}
-        <section className="mx-auto w-full max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
+        <section className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6 lg:px-8">
           {sectors.length > 0 ? (
             <div className="mb-6 flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 <IconSearch size={13} /> Secteurs :
               </span>
               {sectors.map((sector) => (
-                <Badge key={sector} variant="secondary" className="rounded-lg bg-slate-100 text-[11px] text-slate-600">
+                <Badge key={sector} variant="secondary" className="rounded-lg bg-slate-100 text-[13.5px] text-slate-800">
                   {sector}
                 </Badge>
               ))}
@@ -169,7 +169,7 @@ export default async function PartenairesPage() {
             <Card className="border-slate-200/80">
               <CardContent className="flex flex-col items-center gap-2 p-10 text-center">
                 <IconBuildingSkyscraper size={32} className="text-slate-300" />
-                <p className="text-sm font-semibold text-ink">Annuaire momentanément indisponible</p>
+                <p className="text-[13px] font-semibold text-ink">Annuaire momentanément indisponible</p>
                 <p className="text-xs text-body">{result.ok ? "" : result.error}</p>
               </CardContent>
             </Card>
@@ -177,7 +177,7 @@ export default async function PartenairesPage() {
             <Card className="border-slate-200/80">
               <CardContent className="flex flex-col items-center gap-2 p-10 text-center">
                 <IconBuildingSkyscraper size={32} className="text-slate-300" />
-                <p className="text-sm font-semibold text-ink">Aucune entreprise partenaire pour l&apos;instant</p>
+                  <p className="text-[13px] font-semibold text-ink">Aucune entreprise partenaire pour l&apos;instant</p>
                 <p className="text-xs text-body">
                   Votre entreprise recrute ? Créez votre compte et publiez votre première offre en quelques minutes.
                 </p>
@@ -200,7 +200,7 @@ export default async function PartenairesPage() {
                       <div className="min-w-0">
                         <Link
                           href={`/entreprises/${partner.id}`}
-                          className="truncate text-sm font-bold text-ink transition-colors hover:text-brand"
+                          className="truncate text-[13px] font-bold text-ink transition-colors hover:text-brand"
                         >
                           {partner.name}
                         </Link>
@@ -216,17 +216,17 @@ export default async function PartenairesPage() {
                     <p className="line-clamp-3 text-xs leading-relaxed text-body">{partner.description}</p>
                     <div className="mt-auto flex items-center justify-between gap-2 pt-1">
                       {partner.openOffers > 0 ? (
-                        <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[11px] font-bold text-brand">
+                        <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[13.5px] font-bold text-brand">
                           <IconBriefcase size={12} /> {partner.openOffers} offre{partner.openOffers > 1 ? "s" : ""} ouverte{partner.openOffers > 1 ? "s" : ""}
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="border-slate-200 text-[11px] text-slate-400">
+                        <Badge variant="outline" className="border-slate-200 text-[13.5px] text-slate-400">
                           Aucune offre active
                         </Badge>
                       )}
                       <Link
                         href={`/entreprises/${partner.id}`}
-                        className="flex items-center gap-1 text-[11px] font-bold text-brand transition-colors hover:text-brand-dark"
+                        className="flex items-center gap-1 text-[13.5px] font-bold text-brand transition-colors hover:text-brand-dark"
                       >
                         Profil public <IconArrowRight size={12} />
                       </Link>
@@ -239,23 +239,23 @@ export default async function PartenairesPage() {
         </section>
 
         {/* ------------------------------ Appel à action ------------------------------ */}
-        <section className="mx-auto w-full max-w-screen-2xl px-4 pb-14 sm:px-6 lg:px-8">
+        <section className="mx-auto w-full max-w-[1600px] px-4 pb-14 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-brand px-6 py-10 text-center text-white sm:px-10">
             <h2 className="text-xl font-extrabold sm:text-2xl">Votre entreprise recrute des stagiaires ?</h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/80">
+            <p className="mx-auto mt-2 max-w-xl text-[13px] leading-relaxed text-white/80">
               Publiez vos offres, sélectionnez les meilleurs candidats et pilotez vos stagiaires — gratuitement, comme
               toutes les fonctionnalités StageTrack.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link href="/auth">
-                <Button className="h-11 gap-2 rounded-xl bg-gold px-6 text-sm font-bold text-brand hover:bg-gold-dark">
+                <Button className="h-11 gap-2 rounded-xl bg-gold px-6 text-[13px] font-bold text-brand hover:bg-gold-dark">
                   Rejoindre le réseau <IconArrowRight size={16} />
                 </Button>
               </Link>
               <Link href="/etudiant/offres">
                 <Button
                   variant="outline"
-                  className="h-11 gap-2 rounded-xl border-white/30 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
+                  className="h-11 gap-2 rounded-xl border-white/30 bg-transparent px-6 text-[13px] font-semibold text-white hover:bg-white/10 hover:text-white"
                 >
                   Voir les offres de stage
                 </Button>

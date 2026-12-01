@@ -41,20 +41,20 @@ export interface PvJuryPayload {
 function TransferStatusBadge({ status }: { status: string }) {
   if (status === "APPROVED") {
     return (
-      <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-600">
+      <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[12px] font-bold text-white hover:bg-emerald-600">
         Transfert approuvé
       </Badge>
     );
   }
   if (status === "REJECTED") {
     return (
-      <Badge className="rounded-md bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-red-600">
+      <Badge className="rounded-md bg-red-600 px-2 py-0.5 text-[12px] font-bold text-white hover:bg-red-600">
         Transfert refusé
       </Badge>
     );
   }
   return (
-    <Badge className="rounded-md bg-gold px-2 py-0.5 text-[10px] font-bold text-white hover:bg-gold">
+    <Badge className="rounded-md bg-gold px-2 py-0.5 text-[12px] font-bold text-white hover:bg-gold">
       En attente d&apos;arbitrage
     </Badge>
   );
@@ -81,8 +81,8 @@ function TransferCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <IconIdBadge size={15} className="shrink-0 text-brand" />
-            <span className="text-sm font-bold text-ink">{transfer.studentName}</span>
-            <span className="text-[11px] font-medium text-slate-500">
+            <span className="text-[13px] font-bold text-ink">{transfer.studentName}</span>
+            <span className="text-[13.5px] font-medium text-slate-700">
               Matricule {transfer.studentMatricule}
               {transfer.studentLevel ? ` · ${transfer.studentLevel}` : ""}
             </span>
@@ -103,7 +103,7 @@ function TransferCard({
             <span className="font-semibold text-ink">Motif : </span>
             {transfer.reason}
           </p>
-          <p className="mt-1 text-[11px] text-slate-500">Demande envoyée le {transfer.createdAtLabel}</p>
+          <p className="mt-1 text-[13.5px] text-slate-700">Demande envoyée le {transfer.createdAtLabel}</p>
         </div>
 
         {!decided && (
@@ -141,7 +141,7 @@ function TransferCard({
 function GradeCell({ label, value, max }: { label: string; value: number | null; max: number }) {
   return (
     <div className="rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-center">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{label}</p>
+      <p className="text-[12px] font-bold uppercase tracking-wider text-slate-700">{label}</p>
       <p
         className={cn(
           "mt-0.5 text-lg font-bold",
@@ -172,31 +172,31 @@ function PvCard({ pv, isPending, onGrantVisa }: { pv: DefensePvRow; isPending: b
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <IconGavel size={15} className="shrink-0 text-brand" />
-            <span className="text-sm font-bold text-ink">{pv.studentName}</span>
-            <span className="text-[11px] font-medium text-slate-500">Matricule {pv.matricule}</span>
+            <span className="text-[13px] font-bold text-ink">{pv.studentName}</span>
+            <span className="text-[13.5px] font-medium text-slate-700">Matricule {pv.matricule}</span>
             {pv.departmentCode && (
-              <Badge variant="outline" className="rounded-md border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+              <Badge variant="outline" className="rounded-md border-slate-200 px-2 py-0.5 text-[12px] font-semibold text-slate-800">
                 Dépt. {pv.departmentCode}
               </Badge>
             )}
             {pv.isConfidentialThesis && (
-              <Badge className="gap-1 rounded-md bg-slate-700 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-slate-700">
+              <Badge className="gap-1 rounded-md bg-slate-700 px-2 py-0.5 text-[12px] font-bold text-white hover:bg-slate-700">
                 <IconEyeOff size={11} />
                 Soutenance à huis clos
               </Badge>
             )}
             {isVisaOk && (
-              <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white hover:bg-emerald-600">
+              <Badge className="rounded-md bg-emerald-600 px-2 py-0.5 text-[12px] font-bold text-white hover:bg-emerald-600">
                 Visa institutionnel accordé{pv.pvVisaAtLabel ? ` — ${pv.pvVisaAtLabel}` : ""}
               </Badge>
             )}
             {isSubmitted && (
-              <Badge className="rounded-md bg-gold px-2 py-0.5 text-[10px] font-bold text-white hover:bg-gold">
+              <Badge className="rounded-md bg-gold px-2 py-0.5 text-[12px] font-bold text-white hover:bg-gold">
                 PV transmis — visa à apposer
               </Badge>
             )}
             {isAwaitingChef && (
-              <Badge variant="outline" className="rounded-md border-slate-300 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-500">
+              <Badge variant="outline" className="rounded-md border-slate-300 bg-white px-2 py-0.5 text-[12px] font-semibold text-slate-700">
                 En attente de transmission par le Chef
               </Badge>
             )}
@@ -205,7 +205,7 @@ function PvCard({ pv, isPending, onGrantVisa }: { pv: DefensePvRow; isPending: b
           <p className="mt-2 text-xs text-body">
             {pv.thesisTitle ?? "Mémoire"} — {pv.companyName}
           </p>
-          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-slate-500">
+          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[13.5px] text-slate-700">
             {pv.defenseDateLabel && (
               <span className="inline-flex items-center gap-1">
                 <IconMapPin size={12} />
@@ -237,7 +237,7 @@ function PvCard({ pv, isPending, onGrantVisa }: { pv: DefensePvRow; isPending: b
         <GradeCell label="Note entreprise" value={pv.companyGrade} max={20} />
         <GradeCell label="Note Rapporteur" value={pv.rapporteurScore} max={15} />
         <div className="rounded-xl border border-brand/25 bg-brand-50 px-3 py-2 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-brand">
+          <p className="text-[12px] font-bold uppercase tracking-wider text-brand">
             Note finale /20 {pv.finalMention ? `· ${pv.finalMention}` : ""}
           </p>
           <p className={cn("mt-0.5 text-lg font-bold", pv.finalDefenseGrade === null ? "text-slate-400" : "text-brand")}>
@@ -247,7 +247,7 @@ function PvCard({ pv, isPending, onGrantVisa }: { pv: DefensePvRow; isPending: b
       </div>
 
       {isAwaitingChef && (
-        <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] leading-relaxed text-slate-500 ring-1 ring-slate-200">
+        <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-white px-3 py-2 text-[13.5px] leading-relaxed text-slate-700 ring-1 ring-slate-200">
           <IconAlertTriangle size={13} className="mt-0.5 shrink-0 text-slate-400" />
           Le Chef de Département n&apos;a pas encore transmis ce PV : le visa institutionnel sera disponible dès
           réception du procès-verbal consolidé.
@@ -300,7 +300,7 @@ export function PvJuryClient({ payload }: { payload: PvJuryPayload }) {
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Transferts &amp; PV Jury</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           Arbitrage institutionnel de la Direction des Stages {payload.universityAcronym} : transferts
           inter-départements demandés par les Chefs et visa final des procès-verbaux de soutenance.
         </p>
@@ -315,7 +315,7 @@ export function PvJuryClient({ payload }: { payload: PvJuryPayload }) {
             <IconArrowsExchange size={15} />
             Transferts inter-départements
             {pendingTransfers > 0 && (
-              <span className="rounded-full bg-gold px-1.5 text-[10px] font-bold text-white">{pendingTransfers}</span>
+              <span className="rounded-full bg-gold px-1.5 text-[12px] font-bold text-white">{pendingTransfers}</span>
             )}
           </TabsTrigger>
           <TabsTrigger
@@ -325,7 +325,7 @@ export function PvJuryClient({ payload }: { payload: PvJuryPayload }) {
             <IconShieldLock size={15} />
             Visa institutionnel des PV
             {submittedPvs > 0 && (
-              <span className="rounded-full bg-gold px-1.5 text-[10px] font-bold text-white">{submittedPvs}</span>
+              <span className="rounded-full bg-gold px-1.5 text-[12px] font-bold text-white">{submittedPvs}</span>
             )}
           </TabsTrigger>
         </TabsList>
@@ -337,7 +337,7 @@ export function PvJuryClient({ payload }: { payload: PvJuryPayload }) {
               {payload.transfers.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 py-12 text-center">
                   <IconArrowsExchange size={28} className="text-slate-400" />
-                  <p className="text-sm font-semibold text-ink">Aucune demande de transfert</p>
+                  <p className="text-[13px] font-semibold text-ink">Aucune demande de transfert</p>
                   <p className="max-w-md text-xs text-body">
                     Les demandes formulées par vos Chefs de Département apparaîtront ici pour arbitrage — l&apos;approbation
                     réassigne automatiquement le dossier pédagogique de l&apos;étudiant.
@@ -361,7 +361,7 @@ export function PvJuryClient({ payload }: { payload: PvJuryPayload }) {
               {payload.pvs.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-slate-300 py-12 text-center">
                   <IconGavel size={28} className="text-slate-400" />
-                  <p className="text-sm font-semibold text-ink">Aucune soutenance tenue</p>
+                  <p className="text-[13px] font-semibold text-ink">Aucune soutenance tenue</p>
                   <p className="max-w-md text-xs text-body">
                     Les PV de jury consolidés apparaissent ici dès qu&apos;une soutenance est tenue et notée — le visa
                     institutionnel rend le procès-verbal juridiquement définitif.

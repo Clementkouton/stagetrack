@@ -72,22 +72,22 @@ export function CalendrierAcademiqueClient({ data, yearOptions }: CalendrierAcad
         {/* Repères enregistrés */}
         <div className="grid gap-2 sm:grid-cols-3">
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Démarrage des stages</p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-slate-700">Démarrage des stages</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
               <IconClockExclamation size={15} className="shrink-0 text-gold-dark" />
               {data.internshipStartWindowLabel}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Limite des conventions</p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-slate-700">Limite des conventions</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
               <IconClockExclamation size={15} className="shrink-0 text-gold-dark" />
               {data.conventionDeadlineLabel}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Session de soutenance</p>
-            <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <p className="text-[12px] font-bold uppercase tracking-wider text-slate-700">Session de soutenance</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
               <IconClockExclamation size={15} className="shrink-0 text-gold-dark" />
               {data.defenseSessionDateLabel}
             </p>
@@ -100,7 +100,7 @@ export function CalendrierAcademiqueClient({ data, yearOptions }: CalendrierAcad
               Année académique en cours
             </Label>
             <Select value={year} onValueChange={setYear}>
-              <SelectTrigger id="calendar-year" className="h-10 rounded-xl text-sm">
+              <SelectTrigger id="calendar-year" className="h-10 rounded-xl text-[13px]">
                 <SelectValue placeholder="Année académique" />
               </SelectTrigger>
               <SelectContent>
@@ -121,7 +121,7 @@ export function CalendrierAcademiqueClient({ data, yearOptions }: CalendrierAcad
               type="datetime-local"
               value={internshipWindow}
               onChange={(event) => setInternshipWindow(event.target.value)}
-              className="h-10 rounded-xl text-sm"
+              className="h-10 rounded-xl text-[13px]"
             />
           </div>
           <div className="space-y-1.5">
@@ -133,7 +133,7 @@ export function CalendrierAcademiqueClient({ data, yearOptions }: CalendrierAcad
               type="datetime-local"
               value={conventionDeadline}
               onChange={(event) => setConventionDeadline(event.target.value)}
-              className="h-10 rounded-xl text-sm"
+              className="h-10 rounded-xl text-[13px]"
             />
           </div>
           <div className="space-y-1.5">
@@ -145,20 +145,20 @@ export function CalendrierAcademiqueClient({ data, yearOptions }: CalendrierAcad
               type="datetime-local"
               value={defenseSession}
               onChange={(event) => setDefenseSession(event.target.value)}
-              className="h-10 rounded-xl text-sm"
+              className="h-10 rounded-xl text-[13px]"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Badge variant="outline" className="rounded-lg border-brand/30 bg-brand-50 text-[11px] font-semibold text-brand">
+          <Badge variant="outline" className="rounded-lg border-brand/30 bg-brand-50 text-[13.5px] font-semibold text-brand">
             Année publiée : {data.currentAcademicYear}
           </Badge>
           <Button
             type="button"
             onClick={save}
             disabled={isPending}
-            className="h-10 gap-1.5 rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark"
+            className="h-10 gap-1.5 rounded-xl bg-brand px-5 text-[13px] font-semibold text-white hover:bg-brand-dark"
           >
             {isPending ? (
               "Enregistrement…"
@@ -170,7 +170,7 @@ export function CalendrierAcademiqueClient({ data, yearOptions }: CalendrierAcad
             )}
           </Button>
         </div>
-        <p className="text-[11px] leading-relaxed text-slate-500">
+        <p className="text-[13.5px] leading-relaxed text-slate-700">
           Laissez un champ vide pour retirer le repère correspondant. Les comptes à rebours des notes de service et
           l&apos;archivage par promotion utilisent l&apos;année académique en cours.
         </p>

@@ -139,7 +139,7 @@ export function MemorantsClient({
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Mes Mémorants</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {payload.memberTitle ?? "Maître de Mémoire"} — {actives.length} stage(s) en cours et{" "}
           {payload.stages.length - actives.length} terminé(s) sous votre encadrement à {payload.universityAcronym}.
         </p>
@@ -162,7 +162,7 @@ export function MemorantsClient({
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50">
               <IconBooks size={26} className="text-brand" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-ink">Aucun mémoire sous votre encadrement</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucun mémoire sous votre encadrement</p>
             <p className="mt-1 max-w-sm text-xs text-body">
               Le Chef de Département vous affectera les étudiants depuis « Étudiants de ma filière ». Ils apparaîtront
               ici avec leur problématique et leur suivi hebdomadaire.
@@ -179,7 +179,7 @@ export function MemorantsClient({
                 <CardContent className="space-y-3 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-ink">{s.studentName}</p>
+                      <p className="truncate text-[13px] font-bold text-ink">{s.studentName}</p>
                       <p className="truncate text-xs text-body">
                         {s.matricule} · {s.level ?? "Niveau —"} {s.specialty ? `· ${s.specialty}` : ""}
                       </p>
@@ -187,8 +187,8 @@ export function MemorantsClient({
                     <Badge
                       className={
                         s.status === "ACTIF"
-                          ? "shrink-0 rounded-lg bg-emerald-600 text-[10px] font-bold text-white hover:bg-emerald-700"
-                          : "shrink-0 rounded-lg bg-slate-500 text-[10px] font-bold text-white hover:bg-slate-600"
+                          ? "shrink-0 rounded-lg bg-emerald-600 text-[12px] font-bold text-white hover:bg-emerald-700"
+                          : "shrink-0 rounded-lg bg-slate-500 text-[12px] font-bold text-white hover:bg-slate-600"
                       }
                     >
                       {s.status === "ACTIF" ? "En cours" : "Terminé"}
@@ -198,11 +198,11 @@ export function MemorantsClient({
                   {/* Intitulé + statut mémoire + alerte doublon */}
                   <div className="rounded-xl border border-gold/25 bg-gold/5 p-3">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wide text-gold-dark">
+                      <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-gold-dark">
                         <IconBook2 size={13} />
                         Mémoire
                       </p>
-                      <Badge variant="outline" className={cn("text-[9px] font-bold", meta.cls)}>
+                      <Badge variant="outline" className={cn("text-[11px] font-bold", meta.cls)}>
                         {meta.label}
                       </Badge>
                     </div>
@@ -212,14 +212,14 @@ export function MemorantsClient({
                     {coordination[s.internId]?.isConfidentialThesis ? (
                       <Badge
                         variant="outline"
-                        className="mt-1.5 inline-flex rounded-md border-red-300 bg-red-50 text-[9px] font-bold text-red-700"
+                        className="mt-1.5 inline-flex rounded-md border-red-300 bg-red-50 text-[11px] font-bold text-red-700"
                       >
                         <IconLock size={10} className="mr-1" />
                         Soutenance à Huis Clos — Projet Confidentiel
                       </Badge>
                     ) : null}
                     {detail && detail.duplicateThemes.length > 0 ? (
-                      <p className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-orange-300 bg-orange-50 p-2 text-[11px] leading-relaxed text-orange-700">
+                      <p className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-orange-300 bg-orange-50 p-2 text-[13.5px] leading-relaxed text-orange-700">
                         <IconAlertTriangle size={12} className="mt-0.5 shrink-0" />
                         <span>
                           <strong>Thème similaire détecté</strong> dans le même département :{" "}
@@ -228,19 +228,19 @@ export function MemorantsClient({
                       </p>
                     ) : null}
                     {s.thesisStatus === "REVISION_REQUESTED" && s.supervisorFeedback ? (
-                      <p className="mt-1.5 rounded-lg bg-white/70 p-2 text-[11px] leading-relaxed text-body">
+                      <p className="mt-1.5 rounded-lg bg-white/70 p-2 text-[13.5px] leading-relaxed text-body">
                         <IconAlertTriangle size={11} className="mr-1 inline text-orange-600" />
                         {s.supervisorFeedback}
                       </p>
                     ) : null}
                     {s.thesisStatus === "READY_TO_DEFEND" && s.approvedToDefendAt ? (
-                      <p className="mt-1.5 text-[11px] font-semibold text-emerald-800">
+                      <p className="mt-1.5 text-[13.5px] font-semibold text-emerald-800">
                         Bon à Soutenir délivré le {formatDateFr(s.approvedToDefendAt)}
                       </p>
                     ) : null}
                   </div>
 
-                  <p className="flex items-center gap-1.5 text-[11px] text-body">
+                  <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                     <IconActivity size={13} className="text-slate-400" />
                     {s.position} · <strong className="text-ink">{s.companyName}</strong>
                     {s.departmentCode ? ` · Dépt. ${s.departmentCode}` : ""}
@@ -263,7 +263,7 @@ export function MemorantsClient({
                       />
                     </div>
                   ) : (
-                    <p className="flex items-center gap-1.5 text-[11px] text-body">
+                    <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                       <IconCalendarEvent size={13} className="text-slate-400" />
                       {formatDateFr(s.startDate)} → {formatDateFr(s.endDate)}
                     </p>
@@ -271,18 +271,18 @@ export function MemorantsClient({
 
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-xl bg-slate-50 p-2">
-                      <p className="text-sm font-bold text-ink">{detail?.revisions.length ?? 0}</p>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Versions</p>
+                      <p className="text-[13px] font-bold text-ink">{detail?.revisions.length ?? 0}</p>
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Versions</p>
                     </div>
                     <div className="rounded-xl bg-slate-50 p-2">
-                      <p className="text-sm font-bold text-ink">{detail?.sessions.length ?? 0}</p>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Séances</p>
+                      <p className="text-[13px] font-bold text-ink">{detail?.sessions.length ?? 0}</p>
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Séances</p>
                     </div>
                     <div className="rounded-xl bg-slate-50 p-2">
-                      <p className={`text-sm font-bold ${s.presenceRate >= 80 ? "text-emerald-700" : s.presenceRate >= 60 ? "text-gold-dark" : "text-red-600"}`}>
+                      <p className={`text-[13px] font-bold ${s.presenceRate >= 80 ? "text-emerald-700" : s.presenceRate >= 60 ? "text-gold-dark" : "text-red-600"}`}>
                         {s.presenceRate} %
                       </p>
-                      <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
                     </div>
                   </div>
 
@@ -293,18 +293,18 @@ export function MemorantsClient({
                         size="sm"
                         variant="outline"
                         onClick={() => setJournalTarget(s)}
-                        className="h-8 gap-1 rounded-lg border-gold/40 bg-gold/10 px-2.5 text-[11px] font-semibold text-gold-dark hover:bg-gold/20"
+                        className="h-8 gap-1 rounded-lg border-gold/40 bg-gold/10 px-2.5 text-[13.5px] font-semibold text-gold-dark hover:bg-gold/20"
                       >
                         <IconStar size={14} />
                         Évaluation {s.evaluation.average.toFixed(1)}/5
                       </Button>
                     ) : (
-                      <p className="text-[11px] text-slate-400">Évaluation finale à venir</p>
+                      <p className="text-[13.5px] text-slate-400">Évaluation finale à venir</p>
                     )}
                     <Button
                       size="sm"
                       onClick={() => setDrawerTarget(s)}
-                      className="h-8 gap-1 rounded-lg bg-brand px-2.5 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                      className="h-8 gap-1 rounded-lg bg-brand px-2.5 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                     >
                       <IconClipboardCheck size={14} />
                       Encadrer le mémoire
@@ -347,7 +347,7 @@ export function MemorantsClient({
           </DialogHeader>
           <div className="space-y-3">
             {journalTarget?.journals.length === 0 ? (
-              <p className="rounded-xl bg-slate-50 p-4 text-sm text-body">
+              <p className="rounded-xl bg-slate-50 p-4 text-[13px] text-body">
                 Aucun journal hebdomadaire saisi pour le moment.
               </p>
             ) : (
@@ -386,8 +386,8 @@ function ScopingBadge({ label, approved }: { label: string; approved: boolean })
       )}
     >
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">{label}</p>
-        <p className={cn("text-[11px] font-bold", approved ? "text-emerald-800" : "text-slate-500")}>
+        <p className="text-[12px] font-bold uppercase tracking-wide text-slate-700">{label}</p>
+        <p className={cn("text-[13.5px] font-bold", approved ? "text-emerald-800" : "text-slate-700")}>
           {approved ? "Cahier des charges validé" : "En attente de validation"}
         </p>
       </div>
@@ -585,11 +585,11 @@ function EncadrementDrawer({
           <IconLock size={16} className="text-gold" />
           Espace privé d&apos;encadrement — {target.studentName}
         </SheetTitle>
-        <SheetDescription className="text-[11px] text-white/70">
+        <SheetDescription className="text-[13.5px] text-white/70">
           Confidentiel Étudiant ↔ Maître de Mémoire — invisible pour l&apos;entreprise ({target.companyName}).
         </SheetDescription>
         {coord?.isConfidentialThesis ? (
-          <Badge className="mt-2 inline-flex w-fit rounded-lg border border-red-300 bg-red-50 text-[10px] font-bold text-red-700">
+          <Badge className="mt-2 inline-flex w-fit rounded-lg border border-red-300 bg-red-50 text-[12px] font-bold text-red-700">
             <IconLock size={11} className="mr-1" />
             Soutenance à Huis Clos — Projet Confidentiel
           </Badge>
@@ -598,16 +598,16 @@ function EncadrementDrawer({
 
       <Tabs defaultValue="theme" className="flex min-h-0 flex-1 flex-col">
         <TabsList className="mx-4 mt-4 grid h-auto w-[calc(100%-2rem)] grid-cols-4 gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
-          <TabsTrigger value="theme" className="gap-1 rounded-lg py-2 text-[11px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
+          <TabsTrigger value="theme" className="gap-1 rounded-lg py-2 text-[13.5px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
             <IconBook2 size={13} /> Thème &amp; versions
           </TabsTrigger>
-          <TabsTrigger value="seances" className="gap-1 rounded-lg py-2 text-[11px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
+          <TabsTrigger value="seances" className="gap-1 rounded-lg py-2 text-[13.5px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
             <IconCalendarEvent size={13} /> Séances ({detail?.sessions.length ?? 0})
           </TabsTrigger>
-          <TabsTrigger value="coordination" className="gap-1 rounded-lg py-2 text-[11px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
+          <TabsTrigger value="coordination" className="gap-1 rounded-lg py-2 text-[13.5px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
             <IconNotes size={13} /> Coordination
           </TabsTrigger>
-          <TabsTrigger value="chat" className="gap-1 rounded-lg py-2 text-[11px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
+          <TabsTrigger value="chat" className="gap-1 rounded-lg py-2 text-[13.5px] font-semibold data-[state=active]:bg-brand data-[state=active]:text-white">
             <IconLock size={13} /> Discussion
           </TabsTrigger>
         </TabsList>
@@ -620,10 +620,10 @@ function EncadrementDrawer({
               <div className="flex items-start gap-2 rounded-xl border border-orange-300 bg-orange-50 p-3">
                 <IconAlertTriangle size={15} className="mt-0.5 shrink-0 text-orange-600" />
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-orange-700">Alerte doublon de thème</p>
+                  <p className="text-[13.5px] font-bold uppercase tracking-wide text-orange-700">Alerte doublon de thème</p>
                   <ul className="mt-1 space-y-1">
                     {detail.duplicateThemes.map((d) => (
-                      <li key={`${d.studentName}-${d.thesisTitle}`} className="text-[11px] leading-relaxed text-orange-700">
+                      <li key={`${d.studentName}-${d.thesisTitle}`} className="text-[13.5px] leading-relaxed text-orange-700">
                         « {d.thesisTitle} » — déjà traité par <strong>{d.studentName}</strong> dans le même département.
                       </li>
                     ))}
@@ -635,18 +635,18 @@ function EncadrementDrawer({
             {/* Thème + actions officielles */}
             <div className="rounded-xl border border-gold/25 bg-gold/5 p-3.5">
               <p className="text-xs font-bold text-ink">{target.thesisTitle ?? "Intitulé à confirmer"}</p>
-              <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-body">
+              <p className="mt-1 whitespace-pre-line text-[13.5px] leading-relaxed text-body">
                 {target.thesisTopic ?? "Problématique non encore soumise."}
               </p>
               {target.thesisPlan ? (
-                <pre className="mt-1.5 whitespace-pre-wrap font-sans text-[11px] leading-relaxed text-body">{target.thesisPlan}</pre>
+                <pre className="mt-1.5 whitespace-pre-wrap font-sans text-[13.5px] leading-relaxed text-body">{target.thesisPlan}</pre>
               ) : null}
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button
                   size="sm"
                   onClick={() => act(() => approveThesisTopic(target.internId), "Thème validé", "Le statut TOPIC_APPROVED est notifié à l'étudiant.")}
                   disabled={pending || target.thesisStatus === "TOPIC_APPROVED" || target.thesisStatus === "READY_TO_DEFEND"}
-                  className="h-8 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                  className="h-8 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                 >
                   <IconCheck size={13} /> Valider le thème
                 </Button>
@@ -661,7 +661,7 @@ function EncadrementDrawer({
                     act(() => requestThesisCorrections(target.internId, correction.trim()), "Corrections demandées", "Statut REVISION_REQUESTED notifié à l'étudiant.");
                   }}
                   disabled={pending || target.thesisStatus === "READY_TO_DEFEND"}
-                  className="h-8 gap-1 rounded-lg border-gold/40 bg-white px-3 text-[11px] font-semibold text-gold-dark hover:bg-gold/10"
+                  className="h-8 gap-1 rounded-lg border-gold/40 bg-white px-3 text-[13.5px] font-semibold text-gold-dark hover:bg-gold/10"
                 >
                   <IconAlertTriangle size={13} /> Demander des corrections
                 </Button>
@@ -669,7 +669,7 @@ function EncadrementDrawer({
                   size="sm"
                   onClick={() => act(() => deliverReadyToDefend(target.internId), "« Bon à Soutenir » délivré", "Étudiant et Chef de Département notifiés par Gmail.")}
                   disabled={pending || target.thesisStatus !== "TOPIC_APPROVED"}
-                  className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                  className="h-8 gap-1 rounded-lg bg-emerald-600 px-3 text-[13.5px] font-semibold text-white hover:bg-emerald-700"
                 >
                   <IconClipboardCheck size={13} /> Délivrer le « Bon à Soutenir »
                 </Button>
@@ -679,7 +679,7 @@ function EncadrementDrawer({
                 onChange={(e) => setCorrection(e.target.value)}
                 rows={2}
                 placeholder="Commentaires d'encadrement / corrections attendues…"
-                className="mt-2 resize-none rounded-lg border-slate-200 text-[11px]"
+                className="mt-2 resize-none rounded-lg border-slate-200 text-[13.5px]"
                 maxLength={1200}
               />
             </div>
@@ -694,8 +694,8 @@ function EncadrementDrawer({
                     <label
                       key={label}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg border p-2 text-[11px] font-semibold",
-                        milestones[i] ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-slate-50 text-slate-500",
+                        "flex items-center gap-2.5 rounded-lg border p-2 text-[13.5px] font-semibold",
+                        milestones[i] ? "border-emerald-300 bg-emerald-50 text-emerald-800" : "border-slate-200 bg-slate-50 text-slate-700",
                         locked && "cursor-not-allowed opacity-70",
                       )}
                     >
@@ -721,12 +721,12 @@ function EncadrementDrawer({
                         className="h-4 w-4 accent-emerald-600"
                       />
                       {label}
-                      {locked ? <span className="ml-auto text-[9px] uppercase tracking-wide text-slate-400">circuit officiel</span> : null}
+                      {locked ? <span className="ml-auto text-[11px] uppercase tracking-wide text-slate-400">circuit officiel</span> : null}
                     </label>
                   );
                 })}
               </div>
-              <p className="mt-1.5 text-[10px] leading-relaxed text-slate-400">
+              <p className="mt-1.5 text-[12px] leading-relaxed text-slate-400">
                 Jalons « Thème validé » et « Bon à Soutenir » pilotés automatiquement par les boutons officiels ci-dessus.
               </p>
             </div>
@@ -741,7 +741,7 @@ function EncadrementDrawer({
                   size="sm"
                   onClick={() => void runAnalysis()}
                   disabled={analysisLoading}
-                  className="h-8 gap-1 rounded-lg bg-gold px-3 text-[11px] font-bold text-white hover:bg-gold-dark"
+                  className="h-8 gap-1 rounded-lg bg-gold px-3 text-[13.5px] font-bold text-white hover:bg-gold-dark"
                 >
                   {analysisLoading ? <IconLoader2 size={13} className="animate-spin" /> : <IconSparkles size={13} />}
                   Lancer l&apos;analyse Groq
@@ -749,17 +749,17 @@ function EncadrementDrawer({
               </div>
               {analysis ? (
                 <div className="mt-3 space-y-2 rounded-lg border border-gold/30 bg-gold-50/60 p-3">
-                  <p className="whitespace-pre-line text-[11px] leading-relaxed text-body">{analysis.avis}</p>
+                  <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-body">{analysis.avis}</p>
                   <ul className="space-y-1">
                     {analysis.questions.map((q) => (
-                      <li key={q} className="text-[11px] leading-relaxed text-body">• {q}</li>
+                      <li key={q} className="text-[13.5px] leading-relaxed text-body">• {q}</li>
                     ))}
                   </ul>
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={archiveAnalysis}
-                    className="h-7 gap-1 rounded-lg border-brand/30 px-2.5 text-[10px] font-semibold text-brand hover:bg-brand-50"
+                    className="h-7 gap-1 rounded-lg border-brand/30 px-2.5 text-[12px] font-semibold text-brand hover:bg-brand-50"
                   >
                     <IconFileText size={11} /> Archiver sur la dernière version
                   </Button>
@@ -772,30 +772,30 @@ function EncadrementDrawer({
               <p className="text-xs font-bold text-ink">Versions déposées ({detail?.revisions.length ?? 0})</p>
               <div className="mt-2 space-y-2">
                 {(detail?.revisions ?? []).length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-3 text-center text-[11px] text-body">Aucune version déposée.</p>
+                  <p className="rounded-lg bg-slate-50 p-3 text-center text-[13.5px] text-body">Aucune version déposée.</p>
                 ) : (
                   detail?.revisions.map((r) => (
                     <div key={r.id} className="rounded-lg border border-slate-200/80 p-3">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-[11px] font-bold text-ink">{r.versionLabel}</p>
-                        <span className="shrink-0 text-[10px] text-slate-400">{formatDateFr(r.createdAtISO)}</span>
+                        <p className="truncate text-[13.5px] font-bold text-ink">{r.versionLabel}</p>
+                        <span className="shrink-0 text-[12px] text-slate-400">{formatDateFr(r.createdAtISO)}</span>
                       </div>
-                      {r.studentNote ? <p className="mt-1 text-[11px] text-body">📝 {r.studentNote}</p> : null}
+                      {r.studentNote ? <p className="mt-1 text-[13.5px] text-body">📝 {r.studentNote}</p> : null}
                       {r.fileUrl ? (
-                        <a href={r.fileUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-brand hover:underline">
+                        <a href={r.fileUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-[13.5px] font-semibold text-brand hover:underline">
                           <IconExternalLink size={11} /> Ouvrir le PDF
                         </a>
                       ) : null}
                       {r.supervisorNote ? (
                         <div className="mt-1.5 rounded-lg bg-emerald-50 p-2">
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">Vos corrections</p>
-                          <p className="mt-0.5 text-[11px] leading-relaxed text-body">{r.supervisorNote}</p>
+                          <p className="text-[12px] font-bold uppercase tracking-wide text-emerald-700">Vos corrections</p>
+                          <p className="mt-0.5 text-[13.5px] leading-relaxed text-body">{r.supervisorNote}</p>
                         </div>
                       ) : null}
                       {r.aiAnalysis ? (
                         <details className="mt-1.5">
-                          <summary className="cursor-pointer text-[11px] font-semibold text-gold-dark">Analyse IA archivée</summary>
-                          <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-body">{r.aiAnalysis}</p>
+                          <summary className="cursor-pointer text-[13.5px] font-semibold text-gold-dark">Analyse IA archivée</summary>
+                          <p className="mt-1 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{r.aiAnalysis}</p>
                         </details>
                       ) : null}
                       <div className="mt-2 flex items-end gap-2">
@@ -804,14 +804,14 @@ function EncadrementDrawer({
                           onChange={(e) => setNotes((prev) => ({ ...prev, [r.id]: e.target.value }))}
                           rows={2}
                           placeholder="Corrections ciblées sur cette version…"
-                          className="min-h-0 resize-none rounded-lg border-slate-200 text-[11px]"
+                          className="min-h-0 resize-none rounded-lg border-slate-200 text-[13.5px]"
                           maxLength={1200}
                         />
                         <Button
                           size="sm"
                           onClick={() => saveNote(r.id)}
                           disabled={pending}
-                          className="h-9 shrink-0 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                          className="h-9 shrink-0 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                         >
                           <IconCheck size={12} /> Enregistrer
                         </Button>
@@ -841,8 +841,8 @@ function EncadrementDrawer({
                     type="button"
                     onClick={() => setSessionMode("PRESENTIEL")}
                     className={cn(
-                      "h-9 flex-1 rounded-lg text-[11px] font-semibold",
-                      sessionMode === "PRESENTIEL" ? "bg-brand text-white hover:bg-brand-dark" : "border border-slate-200 bg-white text-slate-500",
+                      "h-9 flex-1 rounded-lg text-[13.5px] font-semibold",
+                      sessionMode === "PRESENTIEL" ? "bg-brand text-white hover:bg-brand-dark" : "border border-slate-200 bg-white text-slate-700",
                     )}
                   >
                     Présentiel
@@ -851,8 +851,8 @@ function EncadrementDrawer({
                     type="button"
                     onClick={() => setSessionMode("VISIO")}
                     className={cn(
-                      "h-9 flex-1 rounded-lg text-[11px] font-semibold",
-                      sessionMode === "VISIO" ? "bg-brand text-white hover:bg-brand-dark" : "border border-slate-200 bg-white text-slate-500",
+                      "h-9 flex-1 rounded-lg text-[13.5px] font-semibold",
+                      sessionMode === "VISIO" ? "bg-brand text-white hover:bg-brand-dark" : "border border-slate-200 bg-white text-slate-700",
                     )}
                   >
                     Visio
@@ -876,7 +876,7 @@ function EncadrementDrawer({
               <Button
                 onClick={() => void planSession()}
                 disabled={sessionBusy}
-                className="mt-2 h-9 w-full gap-1.5 rounded-lg bg-brand text-[11px] font-semibold text-white hover:bg-brand-dark"
+                className="mt-2 h-9 w-full gap-1.5 rounded-lg bg-brand text-[13.5px] font-semibold text-white hover:bg-brand-dark"
               >
                 {sessionBusy ? <IconLoader2 size={13} className="animate-spin" /> : <IconCalendarEvent size={13} />}
                 Planifier la séance
@@ -885,22 +885,22 @@ function EncadrementDrawer({
 
             <div className="space-y-2">
               {(detail?.sessions ?? []).length === 0 ? (
-                <p className="rounded-lg bg-slate-50 p-3 text-center text-[11px] text-body">Aucune séance planifiée.</p>
+                <p className="rounded-lg bg-slate-50 p-3 text-center text-[13.5px] text-body">Aucune séance planifiée.</p>
               ) : (
                 detail?.sessions.map((s) => (
                   <div key={s.id} className={cn("rounded-lg border p-3", s.completed ? "border-slate-200 bg-slate-50" : "border-gold/40 bg-gold-50/60")}>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-bold text-ink">{formatDateTimeFr(s.scheduledAtISO)}</p>
-                      <Badge variant="outline" className={cn("shrink-0 text-[9px] font-bold", s.mode === "VISIO" ? "border-brand/30 bg-white text-brand" : "border-gold/40 bg-white text-gold-dark")}>
+                      <p className="text-[13.5px] font-bold text-ink">{formatDateTimeFr(s.scheduledAtISO)}</p>
+                      <Badge variant="outline" className={cn("shrink-0 text-[11px] font-bold", s.mode === "VISIO" ? "border-brand/30 bg-white text-brand" : "border-gold/40 bg-white text-gold-dark")}>
                         {s.mode === "VISIO" ? "Visio" : "Présentiel"}
                       </Badge>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-body">
+                    <p className="mt-0.5 text-[13.5px] text-body">
                       {s.mode === "VISIO" ? "Lien" : "Salle"} : <strong className="break-all text-ink">{s.locationOrUrl}</strong>
                     </p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-body">Ordre du jour : {s.agenda}</p>
+                    <p className="mt-0.5 text-[13.5px] leading-relaxed text-body">Ordre du jour : {s.agenda}</p>
                     {s.minutes ? (
-                      <p className="mt-1.5 whitespace-pre-line rounded-lg bg-white p-2 text-[11px] leading-relaxed text-body">
+                      <p className="mt-1.5 whitespace-pre-line rounded-lg bg-white p-2 text-[13.5px] leading-relaxed text-body">
                         <span className="font-bold uppercase tracking-wide text-slate-400">Compte-rendu : </span>
                         {s.minutes}
                       </p>
@@ -912,20 +912,20 @@ function EncadrementDrawer({
                           onChange={(e) => setMinutes((prev) => ({ ...prev, [s.id]: e.target.value }))}
                           rows={2}
                           placeholder="Compte-rendu de la séance…"
-                          className="min-h-0 resize-none rounded-lg border-slate-200 bg-white text-[11px]"
+                          className="min-h-0 resize-none rounded-lg border-slate-200 bg-white text-[13.5px]"
                           maxLength={1500}
                         />
                         <div className="flex shrink-0 flex-col gap-1">
-                          <Button size="sm" onClick={() => saveMinutes(s.id, false)} disabled={pending} variant="outline" className="h-7 rounded-lg border border-slate-200 px-2.5 text-[10px] font-semibold text-slate-600">
+                          <Button size="sm" onClick={() => saveMinutes(s.id, false)} disabled={pending} variant="outline" className="h-7 rounded-lg border border-slate-200 px-2.5 text-[12px] font-semibold text-slate-800">
                             Enregistrer
                           </Button>
-                          <Button size="sm" onClick={() => saveMinutes(s.id, true)} disabled={pending} className="h-7 gap-1 rounded-lg bg-emerald-600 px-2.5 text-[10px] font-semibold text-white hover:bg-emerald-700">
+                          <Button size="sm" onClick={() => saveMinutes(s.id, true)} disabled={pending} className="h-7 gap-1 rounded-lg bg-emerald-600 px-2.5 text-[12px] font-semibold text-white hover:bg-emerald-700">
                             <IconCheck size={11} /> Clôturer
                           </Button>
                         </div>
                       </div>
                     ) : (
-                      <p className="mt-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                      <p className="mt-1.5 flex items-center gap-1 text-[12px] font-bold uppercase tracking-wide text-emerald-700">
                         <IconCheck size={11} /> Séance effectuée
                       </p>
                     )}
@@ -943,14 +943,14 @@ function EncadrementDrawer({
                 <IconNotes size={14} className="text-brand" />
                 Concertation pédagogique (privé Chef ↔ Maître de Mémoire)
               </p>
-              <p className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-gold/30 bg-gold-50/70 p-2 text-[10px] font-semibold leading-relaxed text-gold-dark">
+              <p className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-gold/30 bg-gold-50/70 p-2 text-[12px] font-semibold leading-relaxed text-gold-dark">
                 <IconLock size={11} className="mt-0.5 shrink-0" />
                 Strictement invisible pour l&apos;étudiant et l&apos;entreprise — canal réservé à l&apos;encadrement
                 académique.
               </p>
               <div className="mt-2 space-y-2">
                 {(coord?.notes ?? []).length === 0 ? (
-                  <p className="rounded-lg bg-white p-3 text-center text-[11px] text-body">
+                  <p className="rounded-lg bg-white p-3 text-center text-[13.5px] text-body">
                     Aucune note de concertation — échangez ici avec le Chef de Département sur les cas délicats
                     (retards, difficultés de l&apos;étudiant, orientation à prendre…).
                   </p>
@@ -964,12 +964,12 @@ function EncadrementDrawer({
                       )}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <p className="flex items-center gap-1.5 text-[11px] font-bold text-ink">
+                        <p className="flex items-center gap-1.5 text-[13.5px] font-bold text-ink">
                           {n.senderName}
                           <Badge
                             variant="outline"
                             className={cn(
-                              "rounded-md text-[9px] font-bold",
+                              "rounded-md text-[11px] font-bold",
                               n.senderRoleLabel === "Maître de Mémoire"
                                 ? "border-gold/40 bg-gold-50 text-gold-dark"
                                 : "border-brand/25 bg-brand-50 text-brand",
@@ -978,9 +978,9 @@ function EncadrementDrawer({
                             {n.senderRoleLabel}
                           </Badge>
                         </p>
-                        <span className="text-[10px] text-slate-400">{formatDateTimeFr(n.createdAtISO)}</span>
+                        <span className="text-[12px] text-slate-400">{formatDateTimeFr(n.createdAtISO)}</span>
                       </div>
-                      <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-body">{n.content}</p>
+                      <p className="mt-1 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{n.content}</p>
                     </div>
                   ))
                 )}
@@ -991,14 +991,14 @@ function EncadrementDrawer({
                   onChange={(e) => setPedaNote(e.target.value)}
                   rows={2}
                   placeholder="Note privée à l'attention du Chef de Département (cas délicat, orientation à prendre…)…"
-                  className="min-h-0 resize-none rounded-lg border-slate-200 bg-white text-[11px]"
+                  className="min-h-0 resize-none rounded-lg border-slate-200 bg-white text-[13.5px]"
                   maxLength={1500}
                 />
                 <Button
                   size="sm"
                   onClick={() => void addPedaNote()}
                   disabled={pedaBusy}
-                  className="h-9 shrink-0 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                  className="h-9 shrink-0 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                 >
                   {pedaBusy ? <IconLoader2 size={12} className="animate-spin" /> : <IconPlus size={12} />}
                   Ajouter
@@ -1012,7 +1012,7 @@ function EncadrementDrawer({
                 <IconCheckupList size={14} className="text-gold-dark" />
                 Co-validation du cahier des charges
               </p>
-              <p className="mt-0.5 text-[10px] leading-relaxed text-slate-400">
+              <p className="mt-0.5 text-[12px] leading-relaxed text-slate-400">
                 Double visa encadrement : faisabilité validée par le Maître de Stage (entreprise) et par vous
                 (académique) avant le lancement effectif des travaux.
               </p>
@@ -1031,12 +1031,12 @@ function EncadrementDrawer({
                     )
                   }
                   disabled={pending}
-                  className="mt-2 h-8 w-full gap-1 rounded-lg bg-brand text-[11px] font-semibold text-white hover:bg-brand-dark"
+                  className="mt-2 h-8 w-full gap-1 rounded-lg bg-brand text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                 >
                   <IconCheck size={13} /> Valider la faisabilité technique &amp; scientifique
                 </Button>
               ) : (
-                <p className="mt-2 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                <p className="mt-2 flex items-center gap-1 text-[12px] font-bold uppercase tracking-wide text-emerald-700">
                   <IconCheck size={12} /> Faisabilité technique &amp; scientifique validée par vos soins
                 </p>
               )}
@@ -1050,8 +1050,8 @@ function EncadrementDrawer({
               </p>
               {coord?.midtermReviewNote ? (
                 <div className="mt-1.5 rounded-lg border border-brand/25 bg-brand-50/60 p-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-brand">Bilan enregistré</p>
-                  <p className="mt-0.5 whitespace-pre-line text-[11px] leading-relaxed text-body">
+                  <p className="text-[12px] font-bold uppercase tracking-wide text-brand">Bilan enregistré</p>
+                  <p className="mt-0.5 whitespace-pre-line text-[13.5px] leading-relaxed text-body">
                     {coord.midtermReviewNote}
                   </p>
                 </div>
@@ -1062,19 +1062,19 @@ function EncadrementDrawer({
                   onChange={(e) => setMidterm(e.target.value)}
                   rows={3}
                   placeholder="Rédigez le bilan mi-parcours (avancement des travaux, points de vigilance, orientation de la suite)…"
-                  className="min-h-0 resize-none rounded-lg border-slate-200 text-[11px]"
+                  className="min-h-0 resize-none rounded-lg border-slate-200 text-[13.5px]"
                   maxLength={2500}
                 />
                 <Button
                   size="sm"
                   onClick={saveMidterm}
                   disabled={pending}
-                  className="h-9 shrink-0 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                  className="h-9 shrink-0 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                 >
                   <IconCheck size={12} /> Enregistrer
                 </Button>
               </div>
-              <p className="mt-1 text-[10px] text-slate-400">
+              <p className="mt-1 text-[12px] text-slate-400">
                 Partagé avec le Maître de Stage et le Chef de Département — invisible pour l&apos;étudiant et
                 l&apos;entreprise.
               </p>
@@ -1090,10 +1090,10 @@ function EncadrementDrawer({
                 <Badge
                   variant="outline"
                   className={cn(
-                    "rounded-md text-[10px] font-bold",
+                    "rounded-md text-[12px] font-bold",
                     coord?.tutorInvitedToJury
                       ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                      : "border-slate-300 bg-slate-50 text-slate-500",
+                      : "border-slate-300 bg-slate-50 text-slate-700",
                   )}
                 >
                   {coord?.tutorInvitedToJury
@@ -1103,13 +1103,13 @@ function EncadrementDrawer({
                 {coord?.isConfidentialThesis ? (
                   <Badge
                     variant="outline"
-                    className="rounded-md border-red-300 bg-red-50 text-[10px] font-bold text-red-700"
+                    className="rounded-md border-red-300 bg-red-50 text-[12px] font-bold text-red-700"
                   >
                     <IconLock size={10} className="mr-1" /> Soutenance à huis clos
                   </Badge>
                 ) : null}
               </div>
-              <div className="mt-2 rounded-lg bg-slate-50 p-2.5 text-[11px] leading-relaxed text-body">
+              <div className="mt-2 rounded-lg bg-slate-50 p-2.5 text-[13.5px] leading-relaxed text-body">
                 {coord?.defenseDateISO ? (
                   <>
                     Date de soutenance programmée :{" "}
@@ -1124,7 +1124,7 @@ function EncadrementDrawer({
                 ) : (
                   "Aucune date de soutenance programmée pour le moment."
                 )}
-                <p className="mt-1 text-[10px] text-slate-400">
+                <p className="mt-1 text-[12px] text-slate-400">
                   Programmation assurée par le Chef de Département (lecture seule).
                 </p>
               </div>

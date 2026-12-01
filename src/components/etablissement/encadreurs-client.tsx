@@ -178,7 +178,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Maîtres de Mémoire</h1>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Encadrement académique du département {payload.departmentCode ?? "—"} · {payload.supervisors.length} encadreur(s) ·{" "}
             {totalLoad} mémoire(s) encadré(s)
           </p>
@@ -211,7 +211,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                   <IconWand size={18} />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-ink">
+                  <h2 className="text-[13px] font-bold text-ink">
                     Affectations équilibrées — {payload.coordination.unassigned.length} mémorant(s) sans encadreur
                   </h2>
                   <p className="text-xs text-body">
@@ -242,12 +242,12 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                       <p className="min-w-0 truncate text-xs font-bold text-ink">
                         {s.studentName} <span className="font-normal text-body">→</span> {s.supervisorName}
                       </p>
-                      <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                      <Badge variant="outline" className="shrink-0 border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                         <IconUserPlus size={11} className="mr-1" />
                         Affectation suggérée
                       </Badge>
                     </div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-body">{s.rationale}</p>
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-body">{s.rationale}</p>
                   </div>
                 ))}
                 <Button
@@ -273,7 +273,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                 <IconAlertTriangle size={18} />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-ink">
+                <h2 className="text-[13px] font-bold text-ink">
                   Thèmes non validés — {payload.coordination.delayed.length} relance(s) possible(s)
                 </h2>
                 <p className="text-xs text-body">
@@ -288,11 +288,11 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="truncate text-xs font-bold text-ink">{d.studentName}</p>
-                      <Badge variant="outline" className="border-orange-300 bg-orange-50 text-[10px] font-bold text-orange-700">
+                      <Badge variant="outline" className="border-orange-300 bg-orange-50 text-[12px] font-bold text-orange-700">
                         Thème non validé (J+{d.daysLate})
                       </Badge>
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-body">
+                    <p className="mt-0.5 truncate text-[13.5px] text-body">
                       {d.matricule} · Rapporteur attendu : {d.supervisorName ?? "à assigner"}
                       {d.lastReminderISO ? ` · Relance envoyée le ${formatDateFr(d.lastReminderISO)}` : ""}
                     </p>
@@ -302,7 +302,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                     variant="outline"
                     onClick={() => remindSupervisor(d.internId, d.studentName)}
                     disabled={pending}
-                    className="h-8 shrink-0 gap-1.5 rounded-lg border-brand/30 px-3 text-[11px] font-semibold text-brand hover:bg-brand-50"
+                    className="h-8 shrink-0 gap-1.5 rounded-lg border-brand/30 px-3 text-[13.5px] font-semibold text-brand hover:bg-brand-50"
                   >
                     {pending ? <IconLoader2 size={13} className="animate-spin" /> : <IconMailForward size={13} />}
                     Envoyer un rappel (Gmail)
@@ -320,7 +320,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50">
               <IconBooks size={26} className="text-brand" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-ink">Aucun Maître de Mémoire</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucun Maître de Mémoire</p>
             <p className="mt-1 max-w-sm text-xs text-body">
               Créez le premier encadreur académique de votre département — il pourra valider les thèmes de mémoire et
               délivrer les Bons à Soutenir.
@@ -339,36 +339,36 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                     <div className="flex min-w-0 items-center gap-3">
                       <span
                         className={cn(
-                          "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white",
+                          "flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white",
                           colorFor(s.fullName),
                         )}
                       >
                         {initialsOf(s.fullName)}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-ink">{s.fullName}</p>
+                        <p className="truncate text-[13px] font-bold text-ink">{s.fullName}</p>
                         <p className="truncate text-xs text-body">{s.grade ?? s.title ?? "Maître de Mémoire"}</p>
                       </div>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
                       {s.profileCompleted ? (
-                        <Badge variant="outline" className="gap-1 border-emerald-700/30 bg-emerald-700/10 text-[10px] font-bold text-emerald-800">
+                        <Badge variant="outline" className="gap-1 border-emerald-700/30 bg-emerald-700/10 text-[12px] font-bold text-emerald-800">
                           <IconCircleCheck size={11} />
                           Actif
                         </Badge>
                       ) : (
-                        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[10px] font-bold text-gold-dark">
+                        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[12px] font-bold text-gold-dark">
                           Onboarding en attente
                         </Badge>
                       )}
-                      <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[10px] font-bold text-brand">
+                      <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[12px] font-bold text-brand">
                         <IconIdBadge size={11} />
                         {s.grade ?? "Maître"}
                       </Badge>
                     </div>
                   </div>
 
-                  <p className="flex items-center gap-1.5 text-[11px] text-body">
+                  <p className="flex items-center gap-1.5 text-[13.5px] text-body">
                     <IconMail size={12} className="shrink-0 text-slate-400" />
                     <span className="truncate">{s.email}</span>
                   </p>
@@ -389,7 +389,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                       className="mt-1.5 h-2 bg-slate-100 [&_[data-slot=progress-indicator]]:bg-brand"
                     />
                     {overloaded ? (
-                      <p className="mt-1 text-[11px] font-semibold text-red-600">
+                      <p className="mt-1 text-[13.5px] font-semibold text-red-600">
                         Charge supérieure au plafond conseillé ({s.maxWorkload}) — réaffectez des mémoires.
                       </p>
                     ) : null}
@@ -399,18 +399,18 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                     <div className="space-y-1.5">
                       {s.students.slice(0, 4).map((st) => (
                         <div key={st.matricule} className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5">
-                          <p className="truncate text-[11px] font-semibold text-ink">
+                          <p className="truncate text-[13.5px] font-semibold text-ink">
                             {st.name} · {st.matricule}
                           </p>
-                          <p className="shrink-0 text-[10px] text-slate-400">{st.level ?? "—"}</p>
+                          <p className="shrink-0 text-[12px] text-slate-400">{st.level ?? "—"}</p>
                         </div>
                       ))}
                       {s.students.length > 4 ? (
-                        <p className="text-[10px] text-slate-400">+ {s.students.length - 4} autre(s) mémoire(s)…</p>
+                        <p className="text-[12px] text-slate-400">+ {s.students.length - 4} autre(s) mémoire(s)…</p>
                       ) : null}
                     </div>
                   ) : (
-                    <p className="rounded-lg border border-dashed border-slate-200 px-3 py-2 text-center text-[11px] text-body">
+                    <p className="rounded-lg border border-dashed border-slate-200 px-3 py-2 text-center text-[13.5px] text-body">
                       Aucun mémoire affecté — utilisez « Étudiants de ma filière » pour assigner des stagiaires.
                     </p>
                   )}
@@ -420,7 +420,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
                     variant="outline"
                     onClick={() => resetPassword(s.memberId, s.fullName)}
                     disabled={pending}
-                    className="h-8 gap-1.5 rounded-lg border-slate-200/80 text-[11px] font-semibold text-ink hover:bg-slate-50"
+                    className="h-8 gap-1.5 rounded-lg border-slate-200/80 text-[13.5px] font-semibold text-ink hover:bg-slate-50"
                   >
                     <IconRefresh size={13} />
                     Réinitialiser le mot de passe
@@ -455,14 +455,14 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
           </DialogHeader>
           {credentials ? (
             <div className="space-y-3">
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 text-sm">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Email institutionnel</p>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 text-[13px]">
+                <p className="text-[12px] font-bold uppercase tracking-wide text-slate-400">Email institutionnel</p>
                 <p className="mt-0.5 font-semibold text-ink">{credentials.email}</p>
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                <p className="mt-2 text-[12px] font-bold uppercase tracking-wide text-slate-400">
                   Mot de passe temporaire
                 </p>
                 <div className="mt-0.5 flex items-center justify-between gap-2">
-                  <code className="rounded-lg bg-white px-2.5 py-1.5 font-mono text-sm font-bold text-brand shadow-sm">
+                  <code className="rounded-lg bg-white px-2.5 py-1.5 font-mono text-[13px] font-bold text-brand shadow-sm">
                     {credentials.tempPassword}
                   </code>
                   <Button
@@ -557,10 +557,10 @@ function CreateSupervisorDialog({
                   type="button"
                   onClick={() => setGrade(g)}
                   className={cn(
-                    "rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors",
+                    "rounded-full border px-2.5 py-0.5 text-[13.5px] font-semibold transition-colors",
                     grade === g
                       ? "border-brand bg-brand-50 text-brand"
-                      : "border-slate-200 bg-white text-slate-500 hover:border-brand/40",
+                      : "border-slate-200 bg-white text-slate-700 hover:border-brand/40",
                   )}
                 >
                   {g}

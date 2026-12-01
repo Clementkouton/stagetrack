@@ -77,7 +77,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
     >
       <nav
         aria-label="Navigation principale"
-        className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8"
+        className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8"
       >
         {/* Logo */}
         <Link href="/" aria-label="StageTrack — Accueil" className="flex shrink-0 items-center">
@@ -98,10 +98,10 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center rounded-lg px-3.5 py-2 text-sm transition-colors duration-200",
+                    "inline-flex items-center rounded-lg px-3.5 py-2 text-[15px] transition-colors duration-200",
                     active
                       ? "bg-gold/15 font-bold text-brand"
-                      : "font-medium text-slate-600 hover:bg-brand/5 hover:text-brand",
+                      : "font-medium text-slate-800 hover:bg-brand/5 hover:text-brand",
                   )}
                 >
                   {link.label}
@@ -117,7 +117,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
             <>
               <Link
                 href={dashboardRouteFor(user)}
-                className="group inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
+                className="group inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
               >
                 <IconDashboard size={16} stroke={2.2} />
                 Mon Dashboard
@@ -133,7 +133,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                 disabled={loggingOut}
                 aria-label="Se déconnecter de StageTrack"
                 title="Déconnexion"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-500 shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-800 shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
               >
                 <IconLogout size={18} />
               </button>
@@ -142,13 +142,13 @@ export function Navbar({ user }: { user: SessionUser | null }) {
             <>
               <Link
                 href="/auth"
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-brand transition-colors duration-200 hover:bg-brand/5"
+                  className="rounded-lg px-4 py-2 text-[15px] font-semibold text-brand transition-colors duration-200 hover:bg-brand/5"
               >
                 Se connecter
               </Link>
               <Link
                 href="/auth?mode=inscription"
-                className="group inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
               >
                 Rejoindre gratuitement
                 <IconArrowRight
@@ -209,7 +209,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                     <Link
                       href={dashboardRouteFor(user)}
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark"
                     >
                       <IconDashboard size={17} />
                       Mon Dashboard
@@ -218,7 +218,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                       type="button"
                       onClick={() => void handleLogout()}
                       disabled={loggingOut}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 px-4 py-3 text-[15px] font-semibold text-slate-800 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
                     >
                       <IconLogout size={17} />
                       Déconnexion
@@ -229,14 +229,14 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                     <Link
                       href="/auth"
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center justify-center rounded-xl border border-brand/20 px-4 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand/5"
+                        className="inline-flex items-center justify-center rounded-xl border border-brand/20 px-4 py-3 text-[15px] font-semibold text-brand transition-colors hover:bg-brand/5"
                     >
                       Se connecter
                     </Link>
                     <Link
                       href="/auth?mode=inscription"
                       onClick={() => setMobileOpen(false)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark"
                     >
                       Rejoindre gratuitement
                       <IconArrowRight size={16} />

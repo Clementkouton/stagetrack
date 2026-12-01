@@ -112,20 +112,20 @@ const STATUSES = [
 function StatusBadge({ status }: { status: EtabStudentRow["stageStatus"] }) {
   if (status === "ACTIF") {
     return (
-      <Badge className="gap-1 rounded-lg bg-brand px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-brand-dark">
+      <Badge className="gap-1 rounded-lg bg-brand px-2 py-0.5 text-[12px] font-semibold text-white hover:bg-brand-dark">
         <IconCircleCheck size={11} /> En stage
       </Badge>
     );
   }
   if (status === "TERMINE") {
     return (
-      <Badge variant="outline" className="gap-1 rounded-lg border-slate-300 bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+      <Badge variant="outline" className="gap-1 rounded-lg border-slate-300 bg-slate-100 px-2 py-0.5 text-[12px] font-semibold text-slate-800">
         Terminé
       </Badge>
     );
   }
   return (
-    <Badge variant="outline" className="gap-1 rounded-lg border-gold/40 bg-gold-50 px-2 py-0.5 text-[10px] font-semibold text-gold-dark">
+    <Badge variant="outline" className="gap-1 rounded-lg border-gold/40 bg-gold-50 px-2 py-0.5 text-[12px] font-semibold text-gold-dark">
       En recherche
     </Badge>
   );
@@ -178,7 +178,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Étudiants rattachés</h1>
-        <p className="text-sm text-body">
+        <p className="text-[13px] text-body">
           {payload.students.length} étudiant(s) {payload.isChef ? `du département ${payload.departmentFilter}` : `de ${payload.universityAcronym}`} —
           cliquez sur une ligne pour la fiche complète.
         </p>
@@ -194,7 +194,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                   <IconFileDescription size={18} />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-ink">Pré-inscriptions — matricules autorisés</h2>
+                  <h2 className="text-[13px] font-bold text-ink">Pré-inscriptions — matricules autorisés</h2>
                   <p className="text-xs text-body">
                     Importez un CSV « matricule, nom complet, niveau (L1–M2) » : seuls ces matricules pourront créer un
                     compte sur {payload.universityAcronym}.
@@ -253,13 +253,13 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
             {csvResult ? (
               <div className="rounded-xl border border-slate-200/80 bg-white p-3">
                 <p className="text-xs font-bold text-ink">Résultat du dernier import</p>
-                <p className="mt-1 text-[11px] text-body">
+                <p className="mt-1 text-[13.5px] text-body">
                   {csvResult.imported} ligne(s) créée(s) · {csvResult.updated} mise(s) à jour · {csvResult.skipped} ignorée(s)
                 </p>
                 {csvResult.errors.length > 0 ? (
                   <ul className="mt-1.5 space-y-0.5">
                     {csvResult.errors.map((err) => (
-                      <li key={err} className="text-[11px] text-gold-dark">• {err}</li>
+                      <li key={err} className="text-[13.5px] text-gold-dark">• {err}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -279,7 +279,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Rechercher par nom ou numéro matricule…"
               aria-label="Rechercher un étudiant"
-              className="h-10 rounded-xl pl-9 text-sm"
+              className="h-10 rounded-xl pl-9 text-[13px]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -339,7 +339,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
               </SelectContent>
             </Select>
           </div>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[13.5px] text-slate-400">
             {filtered.length} résultat(s) sur {payload.students.length}
           </p>
         </CardContent>
@@ -352,17 +352,17 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
             <Table>
               <TableHeader className="sticky top-0 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="text-xs font-semibold text-slate-500">Étudiant</TableHead>
-                  <TableHead className="text-xs font-semibold text-slate-500">Département</TableHead>
-                  <TableHead className="hidden text-xs font-semibold text-slate-500 sm:table-cell">Chef assigné</TableHead>
-                  <TableHead className="hidden text-xs font-semibold text-slate-500 md:table-cell">Entreprise d'accueil</TableHead>
-                  <TableHead className="text-right text-xs font-semibold text-slate-500">Statut</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Étudiant</TableHead>
+                  <TableHead className="text-xs font-semibold text-slate-700">Département</TableHead>
+                  <TableHead className="hidden text-xs font-semibold text-slate-700 sm:table-cell">Chef assigné</TableHead>
+                  <TableHead className="hidden text-xs font-semibold text-slate-700 md:table-cell">Entreprise d'accueil</TableHead>
+                  <TableHead className="text-right text-xs font-semibold text-slate-700">Statut</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filtered.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="py-8 text-center text-sm text-body">
+                    <TableCell colSpan={5} className="py-8 text-center text-[13px] text-body">
                       Aucun étudiant ne correspond à ces critères.
                     </TableCell>
                   </TableRow>
@@ -376,19 +376,19 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                     >
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white", colorFor(s.fullName))}>
+                          <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold text-white", colorFor(s.fullName))}>
                             {initialsOf(s.fullName)}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-ink">{s.fullName}</p>
-                            <p className="truncate text-[11px] text-body">
+                            <p className="truncate text-[13px] font-semibold text-ink">{s.fullName}</p>
+                            <p className="truncate text-[13.5px] text-body">
                               {s.matricule} · {s.level ?? "—"} {s.specialty ? `· ${s.specialty}` : ""}
                             </p>
                           </div>
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="rounded-lg border-brand/25 bg-brand-50 text-[11px] font-semibold text-brand">
+                        <Badge variant="outline" className="rounded-lg border-brand/25 bg-brand-50 text-[13.5px] font-semibold text-brand">
                           {s.departmentCode ?? "—"}
                         </Badge>
                       </TableCell>
@@ -399,7 +399,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                         {s.companyName ? (
                           <div>
                             <p className="truncate text-xs font-semibold text-ink">{s.companyName}</p>
-                            <p className="truncate text-[11px] text-body">{s.position}</p>
+                            <p className="truncate text-[13.5px] text-body">{s.position}</p>
                           </div>
                         ) : (
                           <span className="text-xs text-body">—</span>
@@ -424,7 +424,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
             <>
               <SheetHeader className="border-b border-slate-200/80 bg-brand px-5 py-5 text-white">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-sm font-bold text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[13px] font-bold text-white">
                     {initialsOf(selected.fullName)}
                   </span>
                   <div className="min-w-0">
@@ -441,8 +441,8 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
 
               <div className="space-y-4 px-5 py-4">
                 <section>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Parcours académique</p>
-                  <div className="mt-2 space-y-2 text-sm">
+                  <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Parcours académique</p>
+                  <div className="mt-2 space-y-2 text-[13px]">
                     <p className="flex items-start gap-2 text-ink">
                       <IconSchool size={15} className="mt-0.5 shrink-0 text-brand" />
                       <span>
@@ -461,8 +461,8 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                 </section>
                 <Separator />
                 <section>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Contact</p>
-                  <div className="mt-2 space-y-1.5 text-sm">
+                  <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Contact</p>
+                  <div className="mt-2 space-y-1.5 text-[13px]">
                     <p className="flex items-center gap-2 text-ink"><IconMail size={14} className="shrink-0 text-slate-400" /> {selected.email}</p>
                     <p className="flex items-center gap-2 text-ink"><IconPhone size={14} className="shrink-0 text-slate-400" /> {selected.phone ?? "—"}</p>
                     {selected.cvUrl ? (
@@ -470,7 +470,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                         href={selected.cvUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-2 text-sm font-semibold text-brand underline-offset-2 hover:underline"
+                        className="flex items-center gap-2 text-[13px] font-semibold text-brand underline-offset-2 hover:underline"
                       >
                         <IconExternalLink size={14} /> Voir le CV en ligne
                       </a>
@@ -479,9 +479,9 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                 </section>
                 <Separator />
                 <section>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Stage</p>
+                  <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Stage</p>
                   {selected.companyName ? (
-                    <div className="mt-2 space-y-1.5 text-sm">
+                    <div className="mt-2 space-y-1.5 text-[13px]">
                       <p className="flex items-center gap-2 text-ink">
                         <IconBuildingSkyscraper size={14} className="shrink-0 text-slate-400" /> {selected.companyName} — {selected.position}
                       </p>
@@ -500,15 +500,15 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                       ) : null}
                     </div>
                   ) : (
-                    <p className="mt-2 text-sm italic text-body">Aucun stage pour le moment — l&apos;étudiant est en recherche.</p>
+                      <p className="mt-2 text-[13px] italic text-body">Aucun stage pour le moment — l&apos;étudiant est en recherche.</p>
                   )}
                 </section>
                 <Separator />
                 {payload.isChef && selected.internId ? (
                   <section>
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Encadrement du mémoire</p>
+                    <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Encadrement du mémoire</p>
                     <div className="mt-2 space-y-2">
-                      <p className="text-sm text-ink">
+                      <p className="text-[13px] text-ink">
                         Maître de Mémoire :{" "}
                         <strong>{selected.thesisSupervisorName ?? "non affecté"}</strong>
                       </p>
@@ -554,7 +554,7 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                         </SelectContent>
                       </Select>
                       {payload.supervisors.length === 0 ? (
-                        <p className="text-[11px] text-gold-dark">
+                        <p className="text-[13.5px] text-gold-dark">
                           Aucun Maître de Mémoire dans votre département — créez-en depuis « Maîtres de Mémoire ».
                         </p>
                       ) : null}
@@ -571,13 +571,13 @@ export function EtudiantsClient({ payload }: { payload: EtudiantsPayload }) {
                   />
                 ) : null}
                 <section>
-                  <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Compétences</p>
+                  <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Compétences</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {selected.skills.length === 0 ? (
                       <p className="text-xs italic text-body">Non renseignées.</p>
                     ) : (
                       selected.skills.map((skill) => (
-                        <Badge key={skill} variant="outline" className="rounded-lg border-brand/25 bg-brand-50 text-[11px] text-brand">
+                        <Badge key={skill} variant="outline" className="rounded-lg border-brand/25 bg-brand-50 text-[13.5px] text-brand">
                           {skill}
                         </Badge>
                       ))
@@ -717,7 +717,7 @@ function ChefCoordinationBlock({
           <IconLock size={16} className="mt-0.5 shrink-0 text-red-600" />
           <div>
             <p className="text-xs font-bold text-red-700">Soutenance à Huis Clos — Projet Confidentiel</p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-red-600">
+            <p className="mt-0.5 text-[13.5px] leading-relaxed text-red-600">
               Clause de confidentialité active : le rapport final n&apos;est pas diffusé dans la bibliothèque des mémoires.
             </p>
           </div>
@@ -728,15 +728,15 @@ function ChefCoordinationBlock({
 
       {/* ------- Co-validation du cahier des charges ------- */}
       <section>
-        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Cahier des charges (co-validation)</p>
+        <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Cahier des charges (co-validation)</p>
         <div className="mt-2 flex flex-wrap gap-2">
           <Badge
             variant="outline"
             className={cn(
-              "gap-1 rounded-lg text-[10px] font-bold",
+              "gap-1 rounded-lg text-[12px] font-bold",
               detail.scopingApprovedByTutor
                 ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                : "border-slate-300 bg-slate-100 text-slate-500",
+                : "border-slate-300 bg-slate-100 text-slate-700",
             )}
           >
             <IconCircleCheck size={11} />
@@ -745,10 +745,10 @@ function ChefCoordinationBlock({
           <Badge
             variant="outline"
             className={cn(
-              "gap-1 rounded-lg text-[10px] font-bold",
+              "gap-1 rounded-lg text-[12px] font-bold",
               detail.scopingApprovedBySupervisor
                 ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                : "border-slate-300 bg-slate-100 text-slate-500",
+                : "border-slate-300 bg-slate-100 text-slate-700",
             )}
           >
             <IconCircleCheck size={11} />
@@ -761,25 +761,25 @@ function ChefCoordinationBlock({
 
       {/* ------- PV de jury : notes entreprise + rapporteur + visa ------- */}
       <section>
-        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">PV de jury — pièces de notation</p>
+        <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">PV de jury — pièces de notation</p>
         <div className="mt-2 space-y-2.5">
           {/* Note entreprise */}
           <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3">
             <p className="text-xs font-bold text-ink">Note entreprise</p>
             {detail.companyEvaluation ? (
               <>
-                <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-[11px]">
+                <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-[13.5px]">
                   <span className="text-body">Technique : <strong className="text-ink">{detail.companyEvaluation.technique}/5</strong></span>
                   <span className="text-body">Ponctualité : <strong className="text-ink">{detail.companyEvaluation.ponctualite}/5</strong></span>
                   <span className="text-body">Autonomie : <strong className="text-ink">{detail.companyEvaluation.autonomie}/5</strong></span>
                   <span className="text-body">Esprit d&apos;équipe : <strong className="text-ink">{detail.companyEvaluation.espritEquipe}/5</strong></span>
                 </div>
-                <p className="mt-1.5 text-[11px] font-bold text-brand">
+                <p className="mt-1.5 text-[13.5px] font-bold text-brand">
                   Total : {companyTotal?.toFixed(2)}/20 {detail.companyEvaluation.finalized ? "· avis finalisé" : "· avis en cours"}
                 </p>
               </>
             ) : (
-              <p className="mt-1 text-[11px] italic text-body">Aucune évaluation entreprise pour le moment.</p>
+              <p className="mt-1 text-[13.5px] italic text-body">Aucune évaluation entreprise pour le moment.</p>
             )}
           </div>
 
@@ -788,7 +788,7 @@ function ChefCoordinationBlock({
             <p className="text-xs font-bold text-ink">Grille Rapporteur (Maître de Mémoire)</p>
             {detail.rapporteur ? (
               <>
-                <div className="mt-1.5 grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                <div className="mt-1.5 grid grid-cols-3 gap-1.5 text-center text-[13.5px]">
                   <span className="rounded-lg bg-white px-1.5 py-1 text-body">
                     Rédaction<br /><strong className="text-ink">{detail.rapporteur.writing ?? "—"}/5</strong>
                   </span>
@@ -799,27 +799,27 @@ function ChefCoordinationBlock({
                     Résultats<br /><strong className="text-ink">{detail.rapporteur.results ?? "—"}/5</strong>
                   </span>
                 </div>
-                <p className="mt-1.5 text-[11px] font-bold text-brand">Total : {rapporteurTotal !== null ? `${rapporteurTotal}/15` : "grille incomplète"}</p>
+                <p className="mt-1.5 text-[13.5px] font-bold text-brand">Total : {rapporteurTotal !== null ? `${rapporteurTotal}/15` : "grille incomplète"}</p>
                 {detail.rapporteur.report ? (
-                  <div className="mt-2 max-h-32 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200/80 bg-white p-2 text-[11px] leading-relaxed text-body">
+                  <div className="mt-2 max-h-32 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200/80 bg-white p-2 text-[13.5px] leading-relaxed text-body">
                     {detail.rapporteur.report}
                   </div>
                 ) : null}
               </>
             ) : (
-              <p className="mt-1 text-[11px] italic text-body">Le Rapporteur n&apos;a pas encore déposé sa grille de lecture.</p>
+              <p className="mt-1 text-[13.5px] italic text-body">Le Rapporteur n&apos;a pas encore déposé sa grille de lecture.</p>
             )}
           </div>
 
           {/* Invitation du Maître de Stage au jury */}
           {detail.defenseDateISO ? (
             <div className="rounded-xl border border-brand/25 bg-brand-50 p-3">
-              <p className="text-[11px] font-bold text-brand">
+              <p className="text-[13.5px] font-bold text-brand">
                 Soutenance : {formatDateTimeFr(detail.defenseDateISO)}
                 {detail.defenseRoom ? ` — ${detail.defenseRoom}` : ""}
               </p>
               {detail.tutorInvitedToJury ? (
-                <p className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                <p className="mt-1.5 flex items-center gap-1 text-[13.5px] font-semibold text-emerald-700">
                   <IconCircleCheck size={12} />
                   Maître de Stage ({detail.tutorName ?? "tuteur"}) invité au jury
                 </p>
@@ -829,13 +829,13 @@ function ChefCoordinationBlock({
                     size="sm"
                     onClick={inviteTutor}
                     disabled={pending}
-                    className="mt-2 h-8 gap-1.5 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+                    className="mt-2 h-8 gap-1.5 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
                   >
                     {pending ? <IconLoader2 size={13} className="animate-spin" /> : <IconMailForward size={13} />}
                     Inviter le Maître de Stage au Jury
                   </Button>
                   {!detail.tutorName ? (
-                    <p className="mt-1 text-[10px] font-semibold text-orange-700">
+                    <p className="mt-1 text-[12px] font-semibold text-orange-700">
                       Aucun Maître de Stage rattaché à ce stage — invitation impossible.
                     </p>
                   ) : null}
@@ -848,29 +848,29 @@ function ChefCoordinationBlock({
           <div className="rounded-xl border border-slate-200/80 bg-white p-3">
             <p className="text-xs font-bold text-ink">Visa institutionnel du PV</p>
             {detail.pvVisaStatus === "VISA_OK" ? (
-              <p className="mt-1.5 flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+              <p className="mt-1.5 flex items-center gap-1 text-[13.5px] font-bold text-emerald-700">
                 <IconCircleCheck size={12} />
                 PV visé par la Direction{detail.pvVisaAtISO ? ` — ${formatDateFr(detail.pvVisaAtISO)}` : ""}
               </p>
             ) : detail.pvVisaStatus === "SUBMITTED" ? (
-              <p className="mt-1.5 text-[11px] font-semibold text-gold-dark">
+              <p className="mt-1.5 text-[13.5px] font-semibold text-gold-dark">
                 PV transmis — attente du visa de la Direction des Stages.
               </p>
             ) : detail.defenseStatus === "DEFENDED" ? (
               <>
-                <p className="mt-1 text-[11px] text-body">Soutenance effectuée — PV non encore transmis.</p>
+                <p className="mt-1 text-[13.5px] text-body">Soutenance effectuée — PV non encore transmis.</p>
                 <Button
                   size="sm"
                   onClick={transmitPv}
                   disabled={pending}
-                  className="mt-2 h-8 gap-1.5 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                  className="mt-2 h-8 gap-1.5 rounded-lg bg-emerald-600 px-3 text-[13.5px] font-semibold text-white hover:bg-emerald-700"
                 >
                   {pending ? <IconLoader2 size={13} className="animate-spin" /> : <IconGavel size={13} />}
                   Transmettre le PV à la Direction des Stages
                 </Button>
               </>
             ) : (
-              <p className="mt-1 text-[11px] italic text-body">Disponible après la soutenance (note finale publiée).</p>
+              <p className="mt-1 text-[13.5px] italic text-body">Disponible après la soutenance (note finale publiée).</p>
             )}
           </div>
         </div>
@@ -880,25 +880,25 @@ function ChefCoordinationBlock({
 
       {/* ------- Concertation pédagogique (privée) ------- */}
       <section>
-        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+        <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">
           Concertation pédagogique (privé Chef ↔ Maître de Mémoire)
         </p>
-        <p className="mt-1 flex items-start gap-1.5 rounded-lg border border-red-200 bg-red-50 p-2 text-[10px] font-semibold leading-relaxed text-red-700">
+        <p className="mt-1 flex items-start gap-1.5 rounded-lg border border-red-200 bg-red-50 p-2 text-[12px] font-semibold leading-relaxed text-red-700">
           <IconLock size={12} className="mt-0.5 shrink-0" />
           Strictement invisible pour l&apos;étudiant et l&apos;entreprise — échange confidentiel entre vous et l&apos;encadreur
           académique.
         </p>
         <div className="mt-2 space-y-2">
           {detail.pedagogicalNotes.length === 0 ? (
-            <p className="text-[11px] italic text-body">Aucune note de concertation pour ce dossier.</p>
+            <p className="text-[13.5px] italic text-body">Aucune note de concertation pour ce dossier.</p>
           ) : (
             <div className="max-h-48 space-y-2 overflow-y-auto pr-1">
               {detail.pedagogicalNotes.map((note) => (
                 <div key={note.id} className="rounded-xl border border-slate-200/80 bg-slate-50 p-2.5">
-                  <p className="text-[10px] font-bold text-brand">
+                  <p className="text-[12px] font-bold text-brand">
                     {note.senderName} · {note.senderRoleLabel} — {formatDateTimeFr(note.createdAtISO)}
                   </p>
-                  <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-body">{note.content}</p>
+                  <p className="mt-1 whitespace-pre-line text-[13.5px] leading-relaxed text-body">{note.content}</p>
                 </div>
               ))}
             </div>
@@ -915,7 +915,7 @@ function ChefCoordinationBlock({
             size="sm"
             onClick={publishNote}
             disabled={pending || noteDraft.trim().length < 5}
-            className="h-8 gap-1.5 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+            className="h-8 gap-1.5 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
           >
             {pending ? <IconLoader2 size={13} className="animate-spin" /> : <IconSend size={13} />}
             Publier la note (privée)
@@ -928,8 +928,8 @@ function ChefCoordinationBlock({
         <>
           <Separator />
           <section>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Transfert vers un autre département</p>
-            <p className="mt-1 text-[11px] text-body">
+            <p className="text-[13.5px] font-bold uppercase tracking-wide text-slate-400">Transfert vers un autre département</p>
+            <p className="mt-1 text-[13.5px] text-body">
               La demande est arbitrée par la Direction des Stages (validation en un clic → réassignation du dossier
               pédagogique).
             </p>
@@ -960,7 +960,7 @@ function ChefCoordinationBlock({
                 variant="outline"
                 onClick={submitTransfer}
                 disabled={pending || transferDept === "none" || transferReason.trim().length < 15}
-                className="h-8 gap-1.5 rounded-lg border-brand/30 px-3 text-[11px] font-semibold text-brand hover:bg-brand-50"
+                className="h-8 gap-1.5 rounded-lg border-brand/30 px-3 text-[13.5px] font-semibold text-brand hover:bg-brand-50"
               >
                 {pending ? <IconLoader2 size={13} className="animate-spin" /> : <IconArrowsLeftRight size={13} />}
                 Demander le transfert

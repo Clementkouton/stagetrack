@@ -47,7 +47,7 @@ function ScoreField({
 }) {
   return (
     <label className="block">
-      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500">{label} /5</span>
+      <span className="text-[12px] font-bold uppercase tracking-wide text-slate-700">{label} /5</span>
       <Input
         type="number"
         min={0}
@@ -58,7 +58,7 @@ function ScoreField({
         onChange={(e) => onChange(e.target.value)}
         aria-label={`${label} sur 5`}
         className={cn(
-          "h-9 rounded-lg text-center text-sm font-bold",
+          "h-9 rounded-lg text-center text-[13px] font-bold",
           invalid ? "border-red-400 bg-red-50 text-red-700" : "border-slate-200 bg-white",
         )}
       />
@@ -125,26 +125,26 @@ function RapporteurCard({ row }: { row: RapporteurRow }) {
       <CardContent className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-ink">{row.studentName}</p>
+            <p className="truncate text-[13px] font-bold text-ink">{row.studentName}</p>
             <p className="truncate text-xs text-body">
               {row.matricule} · {row.level ?? "Niveau —"}
               {row.specialty ? ` · ${row.specialty}` : ""} · {row.position} — {row.companyName}
             </p>
-            <p className="mt-0.5 truncate text-[11px] font-semibold text-gold-dark">
+            <p className="mt-0.5 truncate text-[13.5px] font-semibold text-gold-dark">
               {row.thesisTitle ?? "Sujet du mémoire à confirmer"}
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-            <Badge variant="outline" className="rounded-md border-brand/25 bg-brand-50 text-[9px] font-bold text-brand">
+            <Badge variant="outline" className="rounded-md border-brand/25 bg-brand-50 text-[11px] font-bold text-brand">
               {row.thesisStatusLabel}
             </Badge>
             <Badge
               variant="outline"
               className={cn(
-                "rounded-md text-[9px] font-bold",
+                "rounded-md text-[11px] font-bold",
                 row.internStatusLabel === "En cours"
                   ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-                  : "border-slate-300 bg-slate-50 text-slate-500",
+                  : "border-slate-300 bg-slate-50 text-slate-700",
               )}
             >
               {row.internStatusLabel}
@@ -152,7 +152,7 @@ function RapporteurCard({ row }: { row: RapporteurRow }) {
             {row.isConfidentialThesis ? (
               <Badge
                 variant="outline"
-                className="rounded-md border-red-300 bg-red-50 text-[9px] font-bold text-red-700"
+                className="rounded-md border-red-300 bg-red-50 text-[11px] font-bold text-red-700"
               >
                 <IconLock size={10} className="mr-1" /> Huis clos
               </Badge>
@@ -167,7 +167,7 @@ function RapporteurCard({ row }: { row: RapporteurRow }) {
         </div>
 
         <div className="flex items-center justify-between gap-2 rounded-lg border border-gold/30 bg-gold-50/70 px-3 py-2">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-gold-dark">
+          <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-gold-dark">
             <IconReportAnalytics size={13} />
             Total de la grille Rapporteur
           </p>
@@ -177,19 +177,19 @@ function RapporteurCard({ row }: { row: RapporteurRow }) {
         </div>
 
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wide text-slate-500">Rapport de lecture</span>
+          <span className="text-[12px] font-bold uppercase tracking-wide text-slate-700">Rapport de lecture</span>
           <Textarea
             value={report}
             onChange={(e) => setReport(e.target.value)}
             rows={3}
             placeholder="Appréciation générale du mémoire : qualité rédactionnelle, rigueur méthodologique, apport des résultats, recommandations…"
-            className="mt-0.5 resize-none rounded-lg border-slate-200 text-[11px]"
+            className="mt-0.5 resize-none rounded-lg border-slate-200 text-[13.5px]"
             maxLength={2500}
           />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 text-[10px] leading-relaxed text-slate-400">
+          <p className="flex items-center gap-1.5 text-[12px] leading-relaxed text-slate-400">
             <IconCheckupList size={12} className="shrink-0 text-gold-dark" />
             Cette grille remonte automatiquement dans le PV de Jury du Chef de Département.
           </p>
@@ -197,7 +197,7 @@ function RapporteurCard({ row }: { row: RapporteurRow }) {
             size="sm"
             onClick={() => void save()}
             disabled={busy}
-            className="h-8 gap-1 rounded-lg bg-brand px-3 text-[11px] font-semibold text-white hover:bg-brand-dark"
+            className="h-8 gap-1 rounded-lg bg-brand px-3 text-[13.5px] font-semibold text-white hover:bg-brand-dark"
           >
             {busy ? <IconLoader2 size={12} className="animate-spin" /> : <IconCheck size={12} />}
             {row.writing !== null || row.method !== null || row.results !== null || row.report
@@ -221,12 +221,12 @@ export function RapporteurGrid({ rows }: { rows: RapporteurRow[] }) {
             <IconCheckupList size={18} className="text-gold-dark" />
             Grille d&apos;évaluation du Rapporteur
           </h2>
-          <p className="text-sm text-body">
+          <p className="text-[13px] text-body">
             Votre avis de Rapporteur par mémorant : rédaction /5, méthodologie /5, résultats &amp; discussion /5
             (total /15) — {evaluated.length} grille(s) déjà enregistrée(s) sur {rows.length} mémorant(s).
           </p>
         </div>
-        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[11px] font-semibold text-gold-dark">
+        <Badge variant="outline" className="border-gold/40 bg-gold-50 text-[13.5px] font-semibold text-gold-dark">
           Transmise au PV de Jury (Chef de Département)
         </Badge>
       </div>
@@ -237,7 +237,7 @@ export function RapporteurGrid({ rows }: { rows: RapporteurRow[] }) {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/15">
               <IconCheckupList size={22} className="text-gold-dark" />
             </span>
-            <p className="mt-3 text-sm font-semibold text-ink">Aucun mémorant à évaluer</p>
+            <p className="mt-3 text-[13px] font-semibold text-ink">Aucun mémorant à évaluer</p>
             <p className="mt-1 max-w-sm text-xs text-body">
               La grille du Rapporteur apparaîtra ici pour chaque mémoire placé sous votre encadrement.
             </p>

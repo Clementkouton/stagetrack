@@ -70,7 +70,7 @@ export function SpacePlaceholder({ role }: { role: Role }) {
           <Link
             href="/"
             className={cn(
-              "group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark sm:w-auto",
+              "group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 text-[13px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark sm:w-auto",
             )}
           >
             <IconArrowLeft size={16} className="transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -78,7 +78,7 @@ export function SpacePlaceholder({ role }: { role: Role }) {
           </Link>
           <Link
             href="/auth"
-            className="inline-flex w-full items-center justify-center rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-sm font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-xl border-2 border-brand/20 bg-white px-6 py-3 text-[13px] font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5 sm:w-auto"
           >
             Changer de profil
           </Link>
