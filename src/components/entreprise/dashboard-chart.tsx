@@ -31,7 +31,7 @@ export interface MonthlyPoint {
 }
 
 const chartConfig = {
-  candidatures: { label: "Candidatures reçues", color: "#0B393C" },
+  candidatures: { label: "Candidatures reçues", color: "#0B3B70" },
   stages: { label: "Stages validés", color: "#B8A02E" },
 } satisfies ChartConfig;
 
@@ -80,9 +80,9 @@ export function DashboardChart({ data }: { data: MonthlyPoint[] }) {
             <Area
               dataKey="candidatures"
               type="monotone"
-              fill="#0B393C"
+              fill="#0B3B70"
               fillOpacity={0.18}
-              stroke="#0B393C"
+              stroke="#0B3B70"
               strokeWidth={2}
               stackId="a"
             />
@@ -103,7 +103,7 @@ export function DashboardChart({ data }: { data: MonthlyPoint[] }) {
             <YAxis tickLine={false} axisLine={false} fontSize={12} allowDecimals={false} />
             <ChartTooltip content={<ChartTooltipContent />} />
             <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="candidatures" fill="#0B393C" radius={[4, 4, 0, 0]} maxBarSize={28} />
+              <Bar dataKey="candidatures" fill="#0B3B70" radius={[4, 4, 0, 0]} maxBarSize={28} />
             <Bar dataKey="stages" fill="#B8A02E" radius={[4, 4, 0, 0]} maxBarSize={28} />
           </BarChart>
         )}

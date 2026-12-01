@@ -3,14 +3,14 @@
  * ---------------------------------------------------------------
  * « Valider l'avatar automatique » de l'onboarding : produit une image
  * SVG encodée en data URL (stockable dans User.avatarUrl) avec les initiales
- * sur fond dégradé vert académique #0B393C → #1D5A50 et liseré or #B8A02E.
+ * sur fond dégradé vert académique #0B3B70 → #1D5A50 et liseré or #B8A02E.
  */
 
 const PALETTES: Array<{ from: string; to: string; accent: string }> = [
-  { from: "#0B393C", to: "#1D5A50", accent: "#B8A02E" },
-  { from: "#134E4A", to: "#0B393C", accent: "#D9B83E" },
-  { from: "#1D5A50", to: "#0B393C", accent: "#B8A02E" },
-  { from: "#0B393C", to: "#255F5A", accent: "#E3C85A" },
+  { from: "#0B3B70", to: "#1D5A50", accent: "#B8A02E" },
+  { from: "#134E4A", to: "#0B3B70", accent: "#D9B83E" },
+  { from: "#1D5A50", to: "#0B3B70", accent: "#B8A02E" },
+  { from: "#0B3B70", to: "#255F5A", accent: "#E3C85A" },
 ];
 
 function hashString(value: string): number {

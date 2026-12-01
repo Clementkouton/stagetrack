@@ -29,7 +29,7 @@
  *                                                          sendInternshipIncidentAlert /
  *                                                          sendSupervisorReminder.
  *
- * Templates HTML responsive aux couleurs StageTrack : Vert Sapin #0B393C,
+ * Templates HTML responsive aux couleurs StageTrack : Vert Sapin #0B3B70,
  * Or Académique #B8A02E, bouton d'action direct vers la page concernée
  * (préfixé par NEXT_PUBLIC_APP_URL).
  */
@@ -51,7 +51,7 @@ function absoluteUrl(path: string): string {
 }
 
 /** Couleurs de marque pour les templates HTML. */
-const BRAND = "#0B393C";
+const BRAND = "#0B3B70";
 const GOLD = "#B8A02E";
 
 interface MailPayload {

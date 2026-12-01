@@ -73,7 +73,7 @@ export interface DashboardData {
 }
 
 const chartConfig = {
-  envoyees: { label: "Candidatures envoyées", color: "#0B393C" },
+  envoyees: { label: "Candidatures envoyées", color: "#0B3B70" },
   reponses: { label: "Réponses reçues", color: "#B8A02E" },
 } satisfies ChartConfig;
 
@@ -209,8 +209,8 @@ export function DashboardClient({ data }: { data: DashboardData }) {
               <AreaChart data={chart} margin={{ top: 6, right: 8, left: -18, bottom: 0 }}>
                 <defs>
                   <linearGradient id="fillEnvoyees" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0B393C" stopOpacity={0.32} />
-                    <stop offset="95%" stopColor="#0B393C" stopOpacity={0.03} />
+                    <stop offset="5%" stopColor="#0B3B70" stopOpacity={0.32} />
+                    <stop offset="95%" stopColor="#0B3B70" stopOpacity={0.03} />
                   </linearGradient>
                   <linearGradient id="fillReponses" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#B8A02E" stopOpacity={0.34} />
@@ -225,7 +225,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
                 <Area
                   type="monotone"
                   dataKey="envoyees"
-                  stroke="#0B393C"
+                  stroke="#0B3B70"
                   strokeWidth={2}
                   fill="url(#fillEnvoyees)"
                 />

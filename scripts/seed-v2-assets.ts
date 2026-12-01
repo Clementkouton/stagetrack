@@ -11,7 +11,7 @@
  *  - Logo entreprise : unavatar.io (agrégateur : vrais logos) →
  *    favicon Google 128px → blason SVG de marque généré localement.
  *  - Logo université : mêmes sources sur plusieurs domaines candidats →
- *    blason académique SVG (vert #0B393C / or #B8A02E) en dernier recours.
+ *    blason académique SVG (vert #0B3B70 / or #B8A02E) en dernier recours.
  *  - Avatar humain   : portraits photographiques randomuser.me
  *    (hommes/femmes) → avatar d'initiales SVG en dernier recours.
  *
@@ -76,7 +76,7 @@ function escapeXml(value: string): string {
 
 /* Palette sectorielle déterministe pour les monogrammes d'entreprises. */
 const LOGO_COLORS: Array<{ bg: string; fg: string }> = [
-  { bg: "#0B393C", fg: "#B8A02E" },
+  { bg: "#0B3B70", fg: "#B8A02E" },
   { bg: "#134E4A", fg: "#F3D57A" },
   { bg: "#1D5A50", fg: "#FFFFFF" },
   { bg: "#173F45", fg: "#E3C85A" },
@@ -122,7 +122,7 @@ function writeCompanySvg(slug: string, name: string, sector: string): string {
 function writeUniversityCrest(acronym: string, city: string): string {
   const label = acronym.length <= 6 ? acronym : acronym.slice(0, 6);
   const fontSize = label.length <= 4 ? 64 : label.length === 5 ? 54 : 46;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B393C"/><stop offset="1" stop-color="#1D5A50"/></linearGradient></defs><path d="M128 10 L236 46 V134 C236 198 188 234 128 250 C68 234 20 198 20 134 V46 Z" fill="url(#g)" stroke="#B8A02E" stroke-width="7"/><path d="M128 26 L222 56 V132 C222 188 180 220 128 236 C76 220 34 188 34 132 V56 Z" fill="none" stroke="#D9C46A" stroke-width="2" opacity="0.6"/><text x="128" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${fontSize}" font-weight="700" fill="#FFFFFF" letter-spacing="2">${escapeXml(label)}</text><text x="128" y="164" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#D9C46A" letter-spacing="1">${escapeXml(city.slice(0, 18))}</text><path d="M84 190 L172 190" stroke="#B8A02E" stroke-width="4"/><circle cx="128" cy="204" r="6" fill="#B8A02E"/></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B3B70"/><stop offset="1" stop-color="#1D5A50"/></linearGradient></defs><path d="M128 10 L236 46 V134 C236 198 188 234 128 250 C68 234 20 198 20 134 V46 Z" fill="url(#g)" stroke="#B8A02E" stroke-width="7"/><path d="M128 26 L222 56 V132 C222 188 180 220 128 236 C76 220 34 188 34 132 V56 Z" fill="none" stroke="#D9C46A" stroke-width="2" opacity="0.6"/><text x="128" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${fontSize}" font-weight="700" fill="#FFFFFF" letter-spacing="2">${escapeXml(label)}</text><text x="128" y="164" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#D9C46A" letter-spacing="1">${escapeXml(city.slice(0, 18))}</text><path d="M84 190 L172 190" stroke="#B8A02E" stroke-width="4"/><circle cx="128" cy="204" r="6" fill="#B8A02E"/></svg>`;
   const path = join(LOGOS_DIR, `uni-${acronym.toLowerCase()}.svg`);
   writeFileSync(path, svg, "utf8");
   generatedLogos += 1;

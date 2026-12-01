@@ -1,0 +1,1222 @@
+[
+ {
+  "name": "Orange Bénin",
+  "sector": "Télécoms & Internet",
+  "city": "Cotonou",
+  "domain": "orange.com",
+  "accroche": "Premier opérateur de téléphonie mobile et d'Internet du Bénin : réseaux mobiles, fibre, Orange Money et services numériques.",
+  "logoUrl": "https://www.orange.com/themes/theme_boosted/Small_Logo_RGB.png",
+  "logoKind": "site",
+  "website": "https://orange.com"
+ },
+ {
+  "name": "MTN Bénin",
+  "sector": "Télécoms & Internet",
+  "city": "Cotonou",
+  "domain": "mtn.bj",
+  "accroche": "Opérateur de télécommunications majeur au Bénin : voix, data, Mobile Money (MoMo) et solutions d'entreprise sur tout le territoire.",
+  "logoUrl": "https://www.mtn.bj/wp-content/uploads/2026/05/MTN_2022_Logo_Black.png",
+  "logoKind": "site",
+  "website": "https://mtn.bj"
+ },
+ {
+  "name": "Huawei Bénin",
+  "sector": "Télécoms & Internet",
+  "city": "Cotonou",
+  "domain": "huawei.com",
+  "accroche": "Équipementier mondial des réseaux : infrastructures télécoms, cloud et technologies numériques.",
+  "logoUrl": "https://www.huawei.com/-/media/htemplate-home/1.0.1.20251205144752/components/assets/img/apple-touch-icon-precomposed-180.png",
+  "logoKind": "site",
+  "website": "https://huawei.com"
+ },
+ {
+  "name": "ASIN",
+  "sector": "Administration numérique",
+  "city": "Cotonou",
+  "domain": "asin.bj",
+  "accroche": "Agence des Systèmes d'Information et du Numérique du Bénin : infrastructures de l'État, interopérabilité et identité numérique.",
+  "logoUrl": "https://asin.bj/favicon.ico",
+  "logoKind": "site",
+  "website": "https://asin.bj"
+ },
+ {
+  "name": "ANPT Bénin",
+  "sector": "Administration numérique",
+  "city": "Porto-Novo",
+  "domain": "anpt.bj",
+  "accroche": "Agence Nationale des Plateformes Technologiques : datacenters souverains, e-gouvernement et systèmes d'information de l'État.",
+  "logoUrl": "http://anpt.bj/images/086290768923001681408781.png?v=001",
+  "logoKind": "site",
+  "website": "https://anpt.bj"
+ },
+ {
+  "name": "Wave Mobile Money",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "wave.com",
+  "accroche": "Fintech ouest-africaine : transferts d'argent mobile à frais réduits et réseau d'agents de quartier.",
+  "logoUrl": "https://www.wave.com/img/favicon.png",
+  "logoKind": "site",
+  "website": "https://wave.com"
+ },
+ {
+  "name": "FedaPay",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "www.fedapay.com",
+  "accroche": "Startup fintech béninoise : API de paiement mobile money et carte bancaire pour développeurs et PME.",
+  "logoUrl": "https://www.fedapay.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://www.fedapay.com"
+ },
+ {
+  "name": "CinetPay",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "cinetpay.com",
+  "accroche": "Agrégateur de paiements mobiles ouest-africain : MTN, Moov, Orange Money et cartes bancaires.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=cinetpay.com&sz=256",
+  "logoKind": "google",
+  "website": "https://cinetpay.com"
+ },
+ {
+  "name": "KKiaPay",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "kkiapay.me",
+  "accroche": "Solution béninoise de paiement mobile intégrée : API, widgets marchands et agences physiques.",
+  "logoUrl": "https://kkiapay.me/wp-content/uploads/2024/04/cropped-favicon-kkiapay-180x180.png",
+  "logoKind": "site",
+  "website": "https://kkiapay.me"
+ },
+ {
+  "name": "Flutterwave",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "flutterwave.com",
+  "accroche": "Infrastructure de paiement panafricaine : API marchands, transferts transfrontaliers et cartes virtuelles.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=flutterwave.com&sz=256",
+  "logoKind": "google",
+  "website": "https://flutterwave.com"
+ },
+ {
+  "name": "PayDunya",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "paydunya.com",
+  "accroche": "Plateforme de paiement en ligne ouest-africaine : encaissement mobile money et intégrations e-commerce.",
+  "logoUrl": "https://paydunya.com/refont/images/favicon/apple-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://paydunya.com"
+ },
+ {
+  "name": "Bizao",
+  "sector": "Fintech & Paiements",
+  "city": "Abidjan",
+  "domain": "bizao.com",
+  "accroche": "Agrégateur de paiements mobiles multi-pays : API unique vers les opérateurs d'Afrique de l'Ouest.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=bizao.com&sz=256",
+  "logoKind": "google",
+  "website": "https://bizao.com"
+ },
+ {
+  "name": "pawapay",
+  "sector": "Fintech & Paiements",
+  "city": "Cotonou",
+  "domain": "pawapay.com",
+  "accroche": "Infrastructure de paiements mobiles transfrontaliers : vérification KYC et collecte multi-opérateurs.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=pawapay.com&sz=256",
+  "logoKind": "google",
+  "website": "https://pawapay.com"
+ },
+ {
+  "name": "Gozem",
+  "sector": "Mobilité & Super App",
+  "city": "Cotonou",
+  "domain": "gozem.co",
+  "accroche": "Super app ouest-africaine : VTC, livraison, transport et services financiers au Bénin et dans la sous-région.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=gozem.co&sz=256",
+  "logoKind": "google",
+  "website": "https://gozem.co"
+ },
+ {
+  "name": "ANKA",
+  "sector": "Commerce & Distribution",
+  "city": "Cotonou",
+  "domain": "thenka.com",
+  "accroche": "Plateforme afro-e-commerce : boutique en ligne, paiement international et logistique pour créateurs africains.",
+  "logoUrl": "https://www.hugedomains.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://thenka.com"
+ },
+ {
+  "name": "BLÖLAB",
+  "sector": "Informatique & IA",
+  "city": "Cotonou",
+  "domain": "blolab.org",
+  "accroche": "Laboratoire citoyen d'innovation numérique : fablab, formation aux métiers du numérique et projets communautaires.",
+  "logoUrl": "https://blolab.bj/favicon.png",
+  "logoKind": "site",
+  "website": "https://blolab.org"
+ },
+ {
+  "name": "EtriLabs",
+  "sector": "Informatique & IA",
+  "city": "Cotonou",
+  "domain": "etrilabs.com",
+  "accroche": "Accélérateur et incubateur technologique : programmes startup, coworking et écosystème numérique ouest-africain.",
+  "logoUrl": "https://etrilabs.com/wp-content/themes/etrilabs-2019/images/favicons/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://etrilabs.com"
+ },
+ {
+  "name": "Ecobank Bénin",
+  "sector": "Banque",
+  "city": "Cotonou",
+  "domain": "ecobank.com",
+  "accroche": "Banque panafricaine présente dans 33 pays : comptes, crédits, change et banque digitale.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=ecobank.com&sz=256",
+  "logoKind": "google",
+  "website": "https://ecobank.com"
+ },
+ {
+  "name": "UBA Bénin",
+  "sector": "Banque",
+  "city": "Cotonou",
+  "domain": "ubagroup.com",
+  "accroche": "United Bank for Africa : banque de détail, corporate et assistant bancaire digital LEO.",
+  "logoUrl": "https://www.ubagroup.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://ubagroup.com"
+ },
+ {
+  "name": "Bank Of Africa Bénin",
+  "sector": "Banque",
+  "city": "Cotonou",
+  "domain": "boagroup.com",
+  "accroche": "Groupe bancaire panafricain BOA : banque universelle au service des particuliers, PME et grandes entreprises.",
+  "logoUrl": "https://www.boagroup.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://boagroup.com"
+ },
+ {
+  "name": "NSIA Banque Bénin",
+  "sector": "Banque & Assurance",
+  "city": "Cotonou",
+  "domain": "nsiagroup.com",
+  "accroche": "Filiale béninoise du groupe NSIA : banque universelle, assurances dommages et vie.",
+  "logoUrl": "https://www.nsiagroup.com/assets/nsia-group-logo-transparent-web.png",
+  "logoKind": "site",
+  "website": "https://nsiagroup.com"
+ },
+ {
+  "name": "NSIA Assurances Bénin",
+  "sector": "Banque & Assurance",
+  "city": "Cotonou",
+  "domain": "nsiagroup.com",
+  "accroche": "Compagnie d'assurances du groupe NSIA : IARD, vie, santé collective et prévoyance des entreprises.",
+  "logoUrl": "https://www.nsiagroup.com/assets/nsia-group-logo-transparent-web.png",
+  "logoKind": "site",
+  "website": "https://nsiagroup.com"
+ },
+ {
+  "name": "PADME",
+  "sector": "Finance & Microfinance",
+  "city": "Cotonou",
+  "domain": "padme.bj",
+  "accroche": "Projet d'Appui au Développement des Microentreprises : microcrédit, épargne et accompagnement des PME.",
+  "logoUrl": "https://padme.bj/favicon.ico",
+  "logoKind": "site",
+  "website": "https://padme.bj"
+ },
+ {
+  "name": "UEMOA",
+  "sector": "Coopération financière",
+  "city": "Ouagadougou",
+  "domain": "www.uemoa.int",
+  "accroche": "Union Économique et Monétaire Ouest-Africaine : union douanière, franc CFA et politiques régionales.",
+  "logoUrl": "https://www.uemoa.int/sites/default/files/favicon_0.ico",
+  "logoKind": "site",
+  "website": "https://www.uemoa.int"
+ },
+ {
+  "name": "BOAD",
+  "sector": "Finance de développement",
+  "city": "Lomé",
+  "domain": "boad.org",
+  "accroche": "Banque Ouest-Africaine de Développement : financement des grands projets d'infrastructures de l'UEMOA.",
+  "logoUrl": "https://boad.org/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://boad.org"
+ },
+ {
+  "name": "EBID",
+  "sector": "Finance de développement",
+  "city": "Lomé",
+  "domain": "ebid.org",
+  "accroche": "Banque d'Investissement et de Développement de la CEDEAO : appui au secteur privé régional.",
+  "logoUrl": "https://www.unternehmensverzeichnis.org/apple-touch-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://ebid.org"
+ },
+ {
+  "name": "Banque Mondiale Bénin",
+  "sector": "Coopération financière",
+  "city": "Cotonou",
+  "domain": "worldbank.org",
+  "accroche": "Groupe de la Banque Mondiale au Bénin : financements et expertise pour le développement humain et numérique.",
+  "logoUrl": "https://www.worldbank.org/content/dam/wbr-redesign/logos/wbg-favicon.png",
+  "logoKind": "site",
+  "website": "https://worldbank.org"
+ },
+ {
+  "name": "BAD Bénin",
+  "sector": "Coopération financière",
+  "city": "Cotonou",
+  "domain": "afdb.org",
+  "accroche": "Banque Africaine de Développement : « High 5 » pour transformer l'Afrique.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=afdb.org&sz=256",
+  "logoKind": "google",
+  "website": "https://afdb.org"
+ },
+ {
+  "name": "FIDA Bénin",
+  "sector": "Coopération financière",
+  "city": "Cotonou",
+  "domain": "ifad.org",
+  "accroche": "Fonds International de Développement Agricole : investissements ruraux et chaînes de valeur agricoles.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=ifad.org&sz=256",
+  "logoKind": "google",
+  "website": "https://ifad.org"
+ },
+ {
+  "name": "AFD Bénin",
+  "sector": "Coopération financière",
+  "city": "Cotonou",
+  "domain": "afd.fr",
+  "accroche": "Agence Française de Développement : financements publics, transition écologique et projets d'infrastructures.",
+  "logoUrl": "https://afd.fr/themes/custom/afd_theme/favicon.ico",
+  "logoKind": "site",
+  "website": "https://afd.fr"
+ },
+ {
+  "name": "CEDEAO (ECOWAS)",
+  "sector": "Coopération internationale",
+  "city": "Abuja",
+  "domain": "ecowas.int",
+  "accroche": "Communauté Économique des États de l'Afrique de l'Ouest : intégration régionale, libre circulation et paix.",
+  "logoUrl": "https://www.ecowas.int/wp-content/uploads/2022/08/cropped-eicon2-1-180x180.png",
+  "logoKind": "site",
+  "website": "https://ecowas.int"
+ },
+ {
+  "name": "PNUD Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "undp.org",
+  "accroche": "Programme des Nations Unies pour le développement : gouvernance, environnement et croissance inclusive.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=undp.org&sz=256",
+  "logoKind": "google",
+  "website": "https://undp.org"
+ },
+ {
+  "name": "UNICEF Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "unicef.org",
+  "accroche": "Fonds des Nations Unies pour l'enfance : santé, nutrition, éducation, eau et protection de l'enfant.",
+  "logoUrl": "https://www.unicef.org/themes/custom/unicef_base/assets/images/icons/favicon.ico",
+  "logoKind": "site",
+  "website": "https://unicef.org"
+ },
+ {
+  "name": "OMS Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "who.int",
+  "accroche": "Bureau pays de l'Organisation Mondiale de la Santé : vaccination, surveillance épidémiologique et systèmes de santé.",
+  "logoUrl": "https://www.who.int/apple-touch-icon-precomposed.png",
+  "logoKind": "site",
+  "website": "https://who.int"
+ },
+ {
+  "name": "FAO Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "fao.org",
+  "accroche": "Organisation des Nations Unies pour l'alimentation et l'agriculture : sécurité alimentaire et agriculture durable.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=fao.org&sz=256",
+  "logoKind": "google",
+  "website": "https://fao.org"
+ },
+ {
+  "name": "PAM Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "wfp.org",
+  "accroche": "Programme Alimentaire Mondial : assistance alimentaire, cantines scolaires et chaînes logistiques humanitaires.",
+  "logoUrl": "https://cdn.wfp.org/guides/ui/assets/v0.0.1/favicons/apple-touch-icon-180-precomposed.png",
+  "logoKind": "site",
+  "website": "https://wfp.org"
+ },
+ {
+  "name": "UNFPA Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "unfpa.org",
+  "accroche": "Fonds des Nations Unies pour la population : santé maternelle, planning familial et données démographiques.",
+  "logoUrl": "https://www.unfpa.org/themes/custom/unfpa_global_redesign/favicon.ico",
+  "logoKind": "site",
+  "website": "https://unfpa.org"
+ },
+ {
+  "name": "HCR Bénin",
+  "sector": "Humanitaire",
+  "city": "Cotonou",
+  "domain": "unhcr.org",
+  "accroche": "Agence des Nations Unies pour les réfugiés : protection, assistance et solutions durables.",
+  "logoUrl": "https://services.unhcr.org/assets/img/favicon.ico",
+  "logoKind": "site",
+  "website": "https://unhcr.org"
+ },
+ {
+  "name": "ONU Femmes Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "unwomen.org",
+  "accroche": "Entité des Nations Unies pour l'égalité des sexes et l'autonomisation des femmes.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=unwomen.org&sz=256",
+  "logoKind": "google",
+  "website": "https://unwomen.org"
+ },
+ {
+  "name": "BIT Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "ilo.org",
+  "accroche": "Bureau International du Travail : normes du travail, emploi des jeunes et protection sociale.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=ilo.org&sz=256",
+  "logoKind": "google",
+  "website": "https://ilo.org"
+ },
+ {
+  "name": "ONUSIDA Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "unaids.org",
+  "accroche": "Programme commun des Nations Unies sur le VIH/sida : prévention, traitement et droits humains.",
+  "logoUrl": "https://www.unaids.org/favicon.ico",
+  "logoKind": "site",
+  "website": "https://unaids.org"
+ },
+ {
+  "name": "GAVI Alliance",
+  "sector": "Santé publique",
+  "city": "Genève",
+  "domain": "gavi.org",
+  "accroche": "Alliance mondiale pour la vaccination : renforcement des chaînes de froid et immunisation des enfants.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=gavi.org&sz=256",
+  "logoKind": "google",
+  "website": "https://gavi.org"
+ },
+ {
+  "name": "Fonds Mondial",
+  "sector": "Santé publique",
+  "city": "Genève",
+  "domain": "theglobalfund.org",
+  "accroche": "Fonds Mondial de lutte contre le sida, la tuberculose et le paludisme : financement des programmes nationaux.",
+  "logoUrl": "https://www.theglobalfund.org/favicon.ico",
+  "logoKind": "site",
+  "website": "https://theglobalfund.org"
+ },
+ {
+  "name": "JICA Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "www.jica.go.jp",
+  "accroche": "Agence japonaise de coopération internationale : infrastructure, santé et formation technique.",
+  "logoUrl": "https://www.jica.go.jp/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://www.jica.go.jp"
+ },
+ {
+  "name": "USAID Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "usaid.gov",
+  "accroche": "Agence américaine pour le développement international : santé, éducation, agriculture et gouvernance.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=usaid.gov&sz=256",
+  "logoKind": "google",
+  "website": "https://usaid.gov"
+ },
+ {
+  "name": "LuxDev Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "luxdev.lu",
+  "accroche": "Agence luxembourgeoise pour la coopération au développement : formation professionnelle et santé.",
+  "logoUrl": "https://luxdev.lu/themes/luxdev/src/img/favicon/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://luxdev.lu"
+ },
+ {
+  "name": "Enabel Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "enabel.be",
+  "accroche": "Agence belge de développement : éducation, santé et villes durables au Bénin.",
+  "logoUrl": "https://www.enabel.be/app/uploads/2022/06/enabel-favicon-180x180.png",
+  "logoKind": "site",
+  "website": "https://enabel.be"
+ },
+ {
+  "name": "GIZ Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "giz.de",
+  "accroche": "Agence allemande de coopération technique : énergie, formation professionnelle et gouvernance locale.",
+  "logoUrl": "https://www.giz.de/themes/custom/dreist/build/assets/images/favicon/apple-touch-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://giz.de"
+ },
+ {
+  "name": "Plan International Bénin",
+  "sector": "ONG enfance & développement",
+  "city": "Cotonou",
+  "domain": "plan-international.org",
+  "accroche": "ONG de développement : droits des enfants et jeunes filles, éducation et autonomisation économique.",
+  "logoUrl": "https://plan-international.org/tachyon/2022/01/cropped-favicon.jpg?fit=180%2C180",
+  "logoKind": "site",
+  "website": "https://plan-international.org"
+ },
+ {
+  "name": "CARE International Bénin",
+  "sector": "ONG humanitaire",
+  "city": "Cotonou",
+  "domain": "care-international.org",
+  "accroche": "ONG de lutte contre la pauvreté : sécurité alimentaire, microfinance villageoise et résilience climatique.",
+  "logoUrl": "https://care-international.org/themes/custom/hc/assets/images/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://care-international.org"
+ },
+ {
+  "name": "SNV Bénin",
+  "sector": "ONG développement",
+  "city": "Cotonou",
+  "domain": "snv.org",
+  "accroche": "Organisation de développement néerlandaise : agriculture durable, énergie renouvelable et services WASH.",
+  "logoUrl": "https://www.snv.org/assets/favicons/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://snv.org"
+ },
+ {
+  "name": "Médecins Sans Frontières Bénin",
+  "sector": "ONG médicale",
+  "city": "Cotonou",
+  "domain": "msf.org",
+  "accroche": "ONG médicale internationale : soins d'urgence, pédiatrie et lutte contre les épidémies.",
+  "logoUrl": "https://www.msf.org/themes/custom/msf_theme/apple-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://msf.org"
+ },
+ {
+  "name": "Oxfam Bénin",
+  "sector": "ONG développement",
+  "city": "Cotonou",
+  "domain": "oxfam.org",
+  "accroche": "Confédération d'ONG : agriculture familiale, genre, plaidoyer foncier et réponse aux crises.",
+  "logoUrl": "https://www.oxfam.org/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://oxfam.org"
+ },
+ {
+  "name": "Save the Children Bénin",
+  "sector": "ONG enfance",
+  "city": "Cotonou",
+  "domain": "savethechildren.net",
+  "accroche": "Leader mondial pour les droits des enfants : éducation d'urgence, nutrition et protection.",
+  "logoUrl": "https://www.savethechildren.net/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://savethechildren.net"
+ },
+ {
+  "name": "CICR Bénin",
+  "sector": "Humanitaire",
+  "city": "Cotonou",
+  "domain": "icrc.org",
+  "accroche": "Comité International de la Croix-Rouge : droit humanitaire, assistance aux personnes vulnérables et liens familiaux.",
+  "logoUrl": "https://www.icrc.org/themes/custom/icrc_theme/html/images/favicon/apple-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://icrc.org"
+ },
+ {
+  "name": "World Vision Bénin",
+  "sector": "ONG enfance & développement",
+  "city": "Cotonou",
+  "domain": "worldvision.org",
+  "accroche": "ONG chrétienne humanitaire : parrainage d'enfants, eau, éducation et nutrition dans les zones rurales.",
+  "logoUrl": "https://www.worldvision.org/wp-content/themes/slimtastic/assets/favicons/apple-touch-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://worldvision.org"
+ },
+ {
+  "name": "CRS Bénin",
+  "sector": "ONG humanitaire",
+  "city": "Cotonou",
+  "domain": "crs.org",
+  "accroche": "Catholic Relief Services : sécurité alimentaire, microfinance et réponse aux urgences.",
+  "logoUrl": "https://www.crs.org/themes/custom/crs_theme/assets/favicon/favicon-256x256.png",
+  "logoKind": "site",
+  "website": "https://crs.org"
+ },
+ {
+  "name": "Action Contre la Faim Bénin",
+  "sector": "ONG humanitaire",
+  "city": "Cotonou",
+  "domain": "actioncontrelafaim.org",
+  "accroche": "ONG de lutte contre la malnutrition : nutrition, santé, eau et sécurité alimentaire.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=actioncontrelafaim.org&sz=256",
+  "logoKind": "google",
+  "website": "https://actioncontrelafaim.org"
+ },
+ {
+  "name": "Humanité & Inclusion Bénin",
+  "sector": "ONG développement",
+  "city": "Cotonou",
+  "domain": "hi.org",
+  "accroche": "ONG de solidarité handicap : réadaptation, inclusion scolaire et action contre les armes explosives.",
+  "logoUrl": "https://www.hi.org/sn_uploads/fck/LOGO_PAPILLON_EN-OK.png",
+  "logoKind": "site",
+  "website": "https://hi.org"
+ },
+ {
+  "name": "PSI Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "psi.org",
+  "accroche": "Population Services International : santé reproductive, paludisme et produits de prévention subventionnés.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=psi.org&sz=256",
+  "logoKind": "google",
+  "website": "https://psi.org"
+ },
+ {
+  "name": "FHI 360 Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "fhi360.org",
+  "accroche": "Organisation de développement humain : santé publique, VIH et systèmes de données de santé.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=fhi360.org&sz=256",
+  "logoKind": "google",
+  "website": "https://fhi360.org"
+ },
+ {
+  "name": "Heifer International Bénin",
+  "sector": "ONG développement",
+  "city": "Cotonou",
+  "domain": "heifer.org",
+  "accroche": "ONG de développement agricole : dons d'animaux, coopératives et chaînes de valeur paysannes.",
+  "logoUrl": "https://media-refresh.heifer.org/wp-content/uploads/farmers-in-field-e1738701868199.jpg",
+  "logoKind": "site",
+  "website": "https://heifer.org"
+ },
+ {
+  "name": "TechnoServe Bénin",
+  "sector": "ONG développement",
+  "city": "Cotonou",
+  "domain": "technoserve.org",
+  "accroche": "ONG d'entrepreneuriat rural : accompagnement des coopératives et chaînes de valeur agricoles.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=technoserve.org&sz=256",
+  "logoKind": "google",
+  "website": "https://technoserve.org"
+ },
+ {
+  "name": "WaterAid Bénin",
+  "sector": "ONG développement",
+  "city": "Cotonou",
+  "domain": "wateraid.org",
+  "accroche": "ONG spécialisée eau-hygiène-assainissement : accès à l'eau potable et plaidoyer sectoriel.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=wateraid.org&sz=256",
+  "logoKind": "google",
+  "website": "https://wateraid.org"
+ },
+ {
+  "name": "SOS Villages d'Enfants Bénin",
+  "sector": "ONG enfance",
+  "city": "Abomey-Calavi",
+  "domain": "sos-childrensvillages.org",
+  "accroche": "ONG de protection de l'enfance : familles d'accueil, éducation et insertion des jeunes.",
+  "logoUrl": "https://www.sos-childrensvillages.org/App_Themes/Default/Images/favicon.ico",
+  "logoKind": "site",
+  "website": "https://sos-childrensvillages.org"
+ },
+ {
+  "name": "SBEE",
+  "sector": "Énergie électrique",
+  "city": "Cotonou",
+  "domain": "sbee.bj",
+  "accroche": "Société Béninoise d'Énergie Électrique : transport et distribution de l'électricité, compteurs prépayés.",
+  "logoUrl": "https://sbee.bj/wp-content/uploads/2024/02/cropped-Version-symbole-sur-fond-couleur-SVG-180x180.png",
+  "logoKind": "site",
+  "website": "https://sbee.bj"
+ },
+ {
+  "name": "SONEB",
+  "sector": "Eau potable",
+  "city": "Cotonou",
+  "domain": "soneb.bj",
+  "accroche": "Société Nationale des Eaux du Bénin : production et distribution d'eau potable urbaine.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=soneb.bj&sz=256",
+  "logoKind": "google",
+  "website": "https://soneb.bj"
+ },
+ {
+  "name": "SOBEBRA",
+  "sector": "Industrie & Maintenance",
+  "city": "Cotonou",
+  "domain": "sobebra.bj",
+  "accroche": "Société Béninoise des Boissons : production et distribution de boissons gazeuses et eaux minérales.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=sobebra.bj&sz=256",
+  "logoKind": "google",
+  "website": "https://sobebra.bj"
+ },
+ {
+  "name": "OLAM Bénin",
+  "sector": "Agro-industrie",
+  "city": "Cotonou",
+  "domain": "olamgroup.com",
+  "accroche": "Agro-groupe international : cacao, coton, caoutchouc et noix de cajou, transformation et export.",
+  "logoUrl": "https://www.olamgroup.com/content/dam/olamgroup/icons/favicon.ico",
+  "logoKind": "site",
+  "website": "https://olamgroup.com"
+ },
+ {
+  "name": "Dansa Foods",
+  "sector": "Agro-industrie",
+  "city": "Cotonou",
+  "domain": "dansafoods.com",
+  "accroche": "Producteur béninois de jus de fruits, eau minérale et boissons naturelles.",
+  "logoUrl": "https://www.hugedomains.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://dansafoods.com"
+ },
+ {
+  "name": "SODECO",
+  "sector": "Agro-industrie",
+  "city": "Cotonou",
+  "domain": "sodeco.bj",
+  "accroche": "Société de Développement du Coton : organisation de la filière coton et intrants agricoles.",
+  "logoUrl": "https://sodeco.bj/wp-content/uploads/2025/01/cropped-favicon-180x180.png",
+  "logoKind": "site",
+  "website": "https://sodeco.bj"
+ },
+ {
+  "name": "Port Autonome de Cotonou",
+  "sector": "Logistique portuaire",
+  "city": "Cotonou",
+  "domain": "portdecotonou.bj",
+  "accroche": "Poumon économique du Bénin : manutention conteneurs et vrac, corridor vers le Niger.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=portdecotonou.bj&sz=256",
+  "logoKind": "google",
+  "website": "https://portdecotonou.bj"
+ },
+ {
+  "name": "Bolloré Logistics Bénin",
+  "sector": "Transport & Logistique",
+  "city": "Cotonou",
+  "domain": "bollore-logistics.com",
+  "accroche": "Chaussée du corridor Cotonou–Niamey : transit, entreposage et chaîne logistique complète.",
+  "logoUrl": "https://www.cevalogistics.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://bollore-logistics.com"
+ },
+ {
+  "name": "MAERSK Bénin",
+  "sector": "Transport maritime",
+  "city": "Cotonou",
+  "domain": "maersk.com",
+  "accroche": "Premier armateur mondial de porte-conteneurs : lignes régulières sur Cotonou et logistique intégrée.",
+  "logoUrl": "https://www.maersk.com/Assets_sc9/Maersk/favicon.ico?v=1",
+  "logoKind": "site",
+  "website": "https://maersk.com"
+ },
+ {
+  "name": "CMA CGM Bénin",
+  "sector": "Transport maritime",
+  "city": "Cotonou",
+  "domain": "cmacgm.com",
+  "accroche": "Groupe français de transport maritime : agence de Cotonou et solutions douanières.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=cmacgm.com&sz=256",
+  "logoKind": "google",
+  "website": null
+ },
+ {
+  "name": "MSC Bénin",
+  "sector": "Transport maritime",
+  "city": "Cotonou",
+  "domain": "msc.com",
+  "accroche": "Deuxième armateur mondial : lignes conteneurisées, agence maritime et documentation commerciale.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=msc.com&sz=256",
+  "logoKind": "google",
+  "website": "https://msc.com"
+ },
+ {
+  "name": "SOBEMAP",
+  "sector": "Logistique portuaire",
+  "city": "Cotonou",
+  "domain": "sobemap.com",
+  "accroche": "Consignation et acconage : représentation d'armateurs et gestion documentaire portuaire.",
+  "logoUrl": "https://www.sobemap.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://sobemap.com"
+ },
+ {
+  "name": "La Poste du Bénin",
+  "sector": "Logistique & Transport",
+  "city": "Cotonou",
+  "domain": "laposte.bj",
+  "accroche": "Opérateur postal national : courrier, colis, services financiers et transferts d'argent.",
+  "logoUrl": "https://laposte.bj/favicon.ico",
+  "logoKind": "site",
+  "website": "https://laposte.bj"
+ },
+ {
+  "name": "DHL Express Bénin",
+  "sector": "Transport & Logistique",
+  "city": "Cotonou",
+  "domain": "dhl.com",
+  "accroche": "Leader mondial de l'express international : envois documentaires et logistique d'entreprise.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=dhl.com&sz=256",
+  "logoKind": "google",
+  "website": "https://dhl.com"
+ },
+ {
+  "name": "Air Côte d'Ivoire — Agence Cotonou",
+  "sector": "Aviation",
+  "city": "Cotonou",
+  "domain": "aircotedivoire.com",
+  "accroche": "Compagnie aérienne régionale : liaison Abidjan–Cotonou et exploitation aéroportuaire.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=aircotedivoire.com&sz=256",
+  "logoKind": "google",
+  "website": "https://aircotedivoire.com"
+ },
+ {
+  "name": "ASKY Airlines",
+  "sector": "Aviation",
+  "city": "Lomé",
+  "domain": "askyairlines.com",
+  "accroche": "Compagnie panafricaine basée à Lomé : réseau ouest et centre-africain au départ de Cotonou.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=askyairlines.com&sz=256",
+  "logoKind": "google",
+  "website": "https://askyairlines.com"
+ },
+ {
+  "name": "Ethiopian Airlines",
+  "sector": "Aviation",
+  "city": "Addis-Abeba",
+  "domain": "ethiopianairlines.com",
+  "accroche": "Compagnie panafricaine de référence : liaisons long-courrier et cargo.",
+  "logoUrl": "https://ethiopianairlines.com/favicon.ico",
+  "logoKind": "site",
+  "website": "https://ethiopianairlines.com"
+ },
+ {
+  "name": "Turkish Airlines",
+  "sector": "Aviation",
+  "city": "Istanbul",
+  "domain": "turkishairlines.com",
+  "accroche": "Compagnie nationale turque : liaisons internationales depuis Cotonou.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=turkishairlines.com&sz=256",
+  "logoKind": "google",
+  "website": "https://turkishairlines.com"
+ },
+ {
+  "name": "Air France Bénin",
+  "sector": "Aviation",
+  "city": "Cotonou",
+  "domain": "airfrance.com",
+  "accroche": "Compagnie française : liaison Cotonou–Paris et services de fret aérien.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=airfrance.com&sz=256",
+  "logoKind": "google",
+  "website": "https://airfrance.com"
+ },
+ {
+  "name": "Royal Air Maroc",
+  "sector": "Aviation",
+  "city": "Casablanca",
+  "domain": "royalairmaroc.com",
+  "accroche": "Compagnie marocaine : correspondances vers l'Europe, l'Amérique et l'Asie.",
+  "logoUrl": "https://www.royalairmaroc.com/documents/31824/0/favicon.ico/a24318ac-7ec0-3c0f-581d-930009528883",
+  "logoKind": "site",
+  "website": "https://royalairmaroc.com"
+ },
+ {
+  "name": "Songhaï Bénin",
+  "sector": "Agro-écologie",
+  "city": "Porto-Novo",
+  "domain": "songhai.org",
+  "accroche": "Centre de formation en agriculture durable : élevage, pisciculture et énergies renouvelables en circuit fermé.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=songhai.org&sz=256",
+  "logoKind": "google",
+  "website": null
+ },
+ {
+  "name": "IITA Bénin",
+  "sector": "Recherche agronomique",
+  "city": "Abomey-Calavi",
+  "domain": "iita.org",
+  "accroche": "Institut International d'Agriculture Tropicale : recherche sur le manioc, l'igname et les systèmes agricoles.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=iita.org&sz=256",
+  "logoKind": "google",
+  "website": "https://iita.org"
+ },
+ {
+  "name": "Sèmè City",
+  "sector": "Innovation & Recherche",
+  "city": "Sèmè-Podji",
+  "domain": "semecity.bj",
+  "accroche": "Cité internationale de l'innovation et du savoir : incubation, R&D et campus universitaires.",
+  "logoUrl": "https://semecity.bj/favicons/apple-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://semecity.bj"
+ },
+ {
+  "name": "Sogea-Satom Bénin",
+  "sector": "BTP & Travaux publics",
+  "city": "Cotonou",
+  "domain": "sogea-satom.com",
+  "accroche": "Groupe VINCI Construction en Afrique : grands chantiers routiers, hydrauliques et bâtiments.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=sogea-satom.com&sz=256",
+  "logoKind": "google",
+  "website": null
+ },
+ {
+  "name": "Colas Bénin",
+  "sector": "Routes & Travaux publics",
+  "city": "Cotonou",
+  "domain": "colas.com",
+  "accroche": "Leader mondial de la construction et de l'entretien des routes au Bénin.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=colas.com&sz=256",
+  "logoKind": "google",
+  "website": "https://colas.com"
+ },
+ {
+  "name": "TotalEnergies Bénin",
+  "sector": "Énergie & Distribution",
+  "city": "Cotonou",
+  "domain": "totalenergies.com",
+  "accroche": "Distribution de carburants et lubrifiants : réseau de stations et logistique pétrolière.",
+  "logoUrl": "https://totalenergies.com/themes/custom/totalenergies_com/dist/img/favicon.png",
+  "logoKind": "site",
+  "website": "https://totalenergies.com"
+ },
+ {
+  "name": "Vivo Energy Bénin",
+  "sector": "Distribution carburants",
+  "city": "Cotonou",
+  "domain": "vivoenergy.com",
+  "accroche": "Distributeur des produits Shell au Bénin : stations-service et programmes de sécurité HSE.",
+  "logoUrl": "https://www.vivoenergy.com/sites/vivo-energy-corp/files/Favicon.svg",
+  "logoKind": "site",
+  "website": "https://vivoenergy.com"
+ },
+ {
+  "name": "WaChap",
+  "sector": "Communication & Marketing digital",
+  "city": "Cotonou",
+  "domain": "wachap.com",
+  "accroche": "Agence béninoise de communication digitale : community management et outils WhatsApp Business.",
+  "logoUrl": "https://wachap.com/logo.png",
+  "logoKind": "site",
+  "website": "https://wachap.com"
+ },
+ {
+  "name": "Swinmo",
+  "sector": "Tech & Services numériques",
+  "city": "Abomey-Calavi",
+  "domain": "swinmo.com",
+  "accroche": "Entreprise technologique béninoise : plateformes de paiement et services numériques pour la sous-région.",
+  "logoUrl": "https://swinmo.com/swinmo-shop.png",
+  "logoKind": "site",
+  "website": "https://swinmo.com"
+ },
+ {
+  "name": "Axazara",
+  "sector": "Informatique & IA",
+  "city": "Cotonou",
+  "domain": "axazara.com",
+  "accroche": "Studio technologique : intelligence artificielle, data et développement d'applications.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=axazara.com&sz=256",
+  "logoKind": "google",
+  "website": "https://axazara.com"
+ },
+ {
+  "name": "Bénin Web TV",
+  "sector": "Médias",
+  "city": "Cotonou",
+  "domain": "beninwebtv.com",
+  "accroche": "Premier média en ligne béninois : rédaction web, production vidéo et infographie.",
+  "logoUrl": "https://beninwebtv.com/wp-content/uploads/2025/04/cropped-favicon-1-180x180.png",
+  "logoKind": "site",
+  "website": "https://beninwebtv.com"
+ },
+ {
+  "name": "Canal+ Bénin",
+  "sector": "Médias & Divertissement",
+  "city": "Cotonou",
+  "domain": "canalplus.com",
+  "accroche": "Groupe de télévision par satellite : bouquets TV, contenus locaux et distribution.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=canalplus.com&sz=256",
+  "logoKind": "google",
+  "website": "https://canalplus.com"
+ },
+ {
+  "name": "Matin Libre",
+  "sector": "Médias",
+  "city": "Cotonou",
+  "domain": "matinlibre.com",
+  "accroche": "Quotidien d'information générale béninois : rédaction, reportages et édition numérique.",
+  "logoUrl": "https://matinlibre.com/wp-content/uploads/2026/06/cropped-favicon-180x180.jpg",
+  "logoKind": "site",
+  "website": "https://matinlibre.com"
+ },
+ {
+  "name": "Fraternité",
+  "sector": "Médias",
+  "city": "Cotonou",
+  "domain": "fraternitebj.info",
+  "accroche": "Quotidien national béninois : presse écrite et édition en ligne.",
+  "logoUrl": "https://www.fraternitebj.info/wp-content/uploads/2025/04/cropped-Fraternite-BJ-1-180x180.png",
+  "logoKind": "site",
+  "website": "https://fraternitebj.info"
+ },
+ {
+  "name": "La Nouvelle Tribune",
+  "sector": "Médias",
+  "city": "Cotonou",
+  "domain": "lanouvelletribune.info",
+  "accroche": "Média numérique béninois : actualité politique, économique et société.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=lanouvelletribune.info&sz=256",
+  "logoKind": "google",
+  "website": null
+ },
+ {
+  "name": "APIEx",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "apiex.bj",
+  "accroche": "Agence de Promotion des Investissements et des Exportations : guichet unique des investisseurs.",
+  "logoUrl": "https://investbenin.bj/assets/images/favicon.png",
+  "logoKind": "site",
+  "website": "https://apiex.bj"
+ },
+ {
+  "name": "CCI Bénin",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "ccib.bj",
+  "accroche": "Chambre de Commerce et d'Industrie du Bénin : appui aux entreprises, registre du commerce et formation.",
+  "logoUrl": "https://ccib.bj/favicon.ico",
+  "logoKind": "site",
+  "website": "https://ccib.bj"
+ },
+ {
+  "name": "Deloitte Bénin",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "deloitte.com",
+  "accroche": "Cabinet international d'audit et de conseil : audit financier, fiscalité et consulting.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=deloitte.com&sz=256",
+  "logoKind": "google",
+  "website": "https://deloitte.com"
+ },
+ {
+  "name": "Université d'Abomey-Calavi",
+  "sector": "Enseignement supérieur",
+  "city": "Abomey-Calavi",
+  "domain": "uac.bj",
+  "accroche": "Première université publique du Bénin : formations scientifiques et partenariats industriels.",
+  "logoUrl": "https://www.uac.bj/wp-content/uploads/2020/02/faviconsite2-270x270.png",
+  "logoKind": "site",
+  "website": "https://uac.bj"
+ },
+ {
+  "name": "Bureau Veritas Bénin",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "bureauveritas.com",
+  "accroche": "Leader mondial du contrôle, de la vérification et de l'inspection : conformité qualité-sécurité-environnement des projets industriels et portuaires.",
+  "logoUrl": "https://cdn3-group.bureauveritas.com/themes/custom/bureauveritasbase/favicon/apple-touch-icon-180x180.png",
+  "logoKind": "site",
+  "website": "https://bureauveritas.com"
+ },
+ {
+  "name": "SGS Bénin",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "sgs.com",
+  "accroche": "Société Générale de Surveillance : inspection, essais, certification et vérification technique au Port de Cotonou.",
+  "logoUrl": "https://www.sgs.com/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://sgs.com"
+ },
+ {
+  "name": "IHS Towers Bénin",
+  "sector": "Télécoms & Internet",
+  "city": "Cotonou",
+  "domain": "ihstowers.com",
+  "accroche": "Premier propriétaire d'infrastructures de tours télécoms en Afrique : hébergement d'antennes et services réseau.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=ihstowers.com&sz=256",
+  "logoKind": "google",
+  "website": "https://ihstowers.com"
+ },
+ {
+  "name": "UIT Bénin",
+  "sector": "Télécoms & Internet",
+  "city": "Télécoms & Internet",
+  "domain": "Cotonou",
+  "accroche": "itu.int",
+  "logoUrl": "https://itu.int/PublishingImages/masterpage/logos/itu-favicon.ico",
+  "logoKind": "site",
+  "website": null
+ },
+ {
+  "name": "OIM Bénin",
+  "sector": "Humanitaire",
+  "city": "Cotonou",
+  "domain": "iom.int",
+  "accroche": "Organisation Internationale pour les Migrations : assistance aux migrants, plaidoyer et gestion des frontières.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=iom.int&sz=256",
+  "logoKind": "google",
+  "website": "https://iom.int"
+ },
+ {
+  "name": "UNODC Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "unodc.org",
+  "accroche": "Office des Nations Unies contre la drogue et le crime : lutte contre la traite, la criminalité organisée et la corruption.",
+  "logoUrl": "https://www.unodc.org/cdn/favicon/standard/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": "https://unodc.org"
+ },
+ {
+  "name": "OOAS (WAHO)",
+  "sector": "Santé publique",
+  "city": "Bobo-Dioulasso",
+  "domain": "waho.org",
+  "accroche": "Organisation Ouest-Africaine de la Santé : harmonisation des normes sanitaires dans l'espace CEDEAO.",
+  "logoUrl": "https://www.waho.org/wp-content/uploads/2022/11/cropped-wahologo-11-180x180.jpg",
+  "logoKind": "site",
+  "website": "https://waho.org"
+ },
+ {
+  "name": "OHADA",
+  "sector": "Conseil & Services",
+  "city": "Yaoundé",
+  "domain": "ohada.org",
+  "accroche": "Organisation pour l'Harmonisation en Afrique du Droit des Affaires : droit uniforme des contrats, des sociétés et des sûretés.",
+  "logoUrl": "https://www.ohada.org/wp-content/uploads/2020/10/cropped-logo-ohada-2-180x180.png",
+  "logoKind": "site",
+  "website": "https://ohada.org"
+ },
+ {
+  "name": "RTI International Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "rti.org",
+  "accroche": "Institut de recherche appliquée : systèmes de santé, éducation, gouvernance locale et données de développement.",
+  "logoUrl": "https://www.rti.org/sites/default/files/favicon_0_0_0.png",
+  "logoKind": "site",
+  "website": "https://rti.org"
+ },
+ {
+  "name": "DAI Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "dai.com",
+  "accroche": "Société de conseil en développement : mise en œuvre de projets financés par les bailleurs internationaux.",
+  "logoUrl": "https://www.dai.com/assets/favicon.png",
+  "logoKind": "site",
+  "website": "https://dai.com"
+ },
+ {
+  "name": "Jhpiego Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "jhpiego.org",
+  "accroche": "Affilié à l'université Johns Hopkins : santé maternelle, vaccination et renforcement des systèmes de santé.",
+  "logoUrl": "https://jhpiego.org/favicon.png",
+  "logoKind": "site",
+  "website": "https://jhpiego.org"
+ },
+ {
+  "name": "Helen Keller Intl Bénin",
+  "sector": "Santé publique",
+  "city": "Santé publique",
+  "domain": "Cotonou",
+  "accroche": "helenkellerintl.org",
+  "logoUrl": "https://helenkellerintl.org/favicon.ico",
+  "logoKind": "site",
+  "website": null
+ },
+ {
+  "name": "Sightsavers Bénin",
+  "sector": "Santé publique",
+  "city": "Santé publique",
+  "domain": "Cotonou",
+  "accroche": "sightsavers.org",
+  "logoUrl": "https://sightsavers.org/wp-content/themes/theme/assets/images/favicon/apple-touch-icon.png",
+  "logoKind": "site",
+  "website": null
+ },
+ {
+  "name": "Eiffage Bénin",
+  "sector": "BTP & Travaux publics",
+  "city": "BTP & Travaux publics",
+  "domain": "Cotonou",
+  "accroche": "eiffage.com",
+  "logoUrl": "https://eiffage.com/modules/EIFFAGEUXDesignTemplates/images/favicon/favicon-57x57.png",
+  "logoKind": "site",
+  "website": null
+ },
+ {
+  "name": "Expertise France Bénin",
+  "sector": "Coopération internationale",
+  "city": "Cotonou",
+  "domain": "expertisefrance.fr",
+  "accroche": "Agence publique d'expertise technique française : gouvernance, sécurité, santé et formation.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=expertisefrance.fr&sz=256",
+  "logoKind": "google",
+  "website": "https://expertisefrance.fr"
+ },
+ {
+  "name": "Management Sciences for Health Bénin",
+  "sector": "Santé publique",
+  "city": "Cotonou",
+  "domain": "msh.org",
+  "accroche": "Organisation de renforcement des systèmes de santé : chaînes d'approvisionnement pharmaceutique et leadership sanitaire.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=msh.org&sz=256",
+  "logoKind": "google",
+  "website": "https://msh.org"
+ },
+ {
+  "name": "Tetra Tech Bénin",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "tetratech.com",
+  "accroche": "Cabinet d'ingénierie et de conseil : eau, environnement, infrastructures et projets financés par les bailleurs.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=tetratech.com&sz=256",
+  "logoKind": "google",
+  "website": "https://tetratech.com"
+ },
+ {
+  "name": "Abt Associates Bénin",
+  "sector": "Conseil & Services",
+  "city": "Cotonou",
+  "domain": "abtglobal.com",
+  "accroche": "Cabinet international de recherche et de mise en œuvre de programmes de santé et de développement.",
+  "logoUrl": "https://www.google.com/s2/favicons?domain=abtglobal.com&sz=256",
+  "logoKind": "google",
+  "website": "https://abtglobal.com"
+ }
+]

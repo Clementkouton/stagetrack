@@ -1,48 +1,46 @@
 {
-  "name": "StageTrack — Plateforme de gestion des stages",
-  "short_name": "StageTrack",
-  "description": "StageTrack connecte étudiants, entreprises recruteuses et établissements : offres vérifiées, candidatures, conventions, suivi des stagiaires et documents officiels. 100 % gratuit, Bénin.",
-  "lang": "fr",
-  "dir": "ltr",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#F8FAFC",
-  "theme_color": "#0B393C",
-  "categories": ["education", "business", "productivity"],
-  "icons": [
-    {
-      "src": "/logo-icon.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/logo-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/logo-full.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Mes candidatures",
-      "short_name": "Candidatures",
-      "description": "Suivi des candidatures étudiantes",
-      "url": "/etudiant/candidatures"
-    },
-    {
-      "name": "Offres de stage",
-      "short_name": "Offres",
-      "description": "Offres officielles et externes",
-      "url": "/etudiant/offres"
-    }
-  ]
+    "name": "StageTrack — Plateforme de gestion des stages",
+    "short_name": "StageTrack",
+    "description": "StageTrack connecte étudiants, entreprises recruteuses et établissements : offres vérifiées, candidatures, conventions, suivi des stagiaires et documents officiels. 100 % gratuit, Bénin.",
+    "lang": "fr",
+    "dir": "ltr",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#F8FAFC",
+    "theme_color": "#0B3B70",
+    "categories": ["education", "business", "productivity"],
+    "icons": [{
+            "src": "/logo-icon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/logo-icon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/logo-full.png",
+            "sizes": "1200x630",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ],
+    "shortcuts": [{
+            "name": "Mes candidatures",
+            "short_name": "Candidatures",
+            "description": "Suivi des candidatures étudiantes",
+            "url": "/etudiant/candidatures"
+        },
+        {
+            "name": "Offres de stage",
+            "short_name": "Offres",
+            "description": "Offres officielles et externes",
+            "url": "/etudiant/offres"
+        }
+    ]
 }

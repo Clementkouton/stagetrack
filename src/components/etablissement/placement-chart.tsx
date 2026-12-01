@@ -29,7 +29,7 @@ export function PlacementChart({ rows }: { rows: PlacementRow[] }) {
             contentStyle={{ borderRadius: 12, border: "1px solid #e2e8f0", fontSize: 12 }}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="placed" name="Placés en stage" fill="#0B393C" radius={[6, 6, 0, 0]} maxBarSize={42} />
+          <Bar dataKey="placed" name="Placés en stage" fill="#0B3B70" radius={[6, 6, 0, 0]} maxBarSize={42} />
           <Bar dataKey="searching" name="En recherche" fill="#B8A02E" radius={[6, 6, 0, 0]} maxBarSize={42} />
         </BarChart>
       </ResponsiveContainer>

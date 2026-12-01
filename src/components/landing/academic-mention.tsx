@@ -11,7 +11,7 @@ import { Reveal } from "./shared";
 /**
  * Section « Origine Académique & Projet de Soutenance » — mention officielle
  * du projet de fin d'études à l'origine de StageTrack, aux couleurs Vert
- * Sapin #0B393C et Or Académique #B8A02E. Rendue avant le Footer.
+ * Sapin #0B3B70 et Or Académique #B8A02E. Rendue avant le Footer.
  */
 export function AcademicMention() {
   return (

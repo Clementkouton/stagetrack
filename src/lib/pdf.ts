@@ -11,7 +11,7 @@
  */
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 
-export const BRAND = rgb(0.043, 0.224, 0.235); // #0B393C
+export const BRAND = rgb(0.043, 0.224, 0.235); // #0B3B70
 export const GOLD = rgb(0.722, 0.627, 0.18); // #B8A02E
 export const INK = rgb(0.1, 0.16, 0.22);
 export const MUTED = rgb(0.42, 0.47, 0.55);
@@ -177,7 +177,7 @@ export async function buildQrPng(baseUrl: string, code: string): Promise<Buffer 
     const dataUrl = await QRCode.toDataURL(`${baseUrl}/verifier/${code}`, {
       width: 240,
       margin: 1,
-      color: { dark: "#0B393C", light: "#FFFFFF" },
+      color: { dark: "#0B3B70", light: "#FFFFFF" },
     });
     return Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ""), "base64");
   } catch {

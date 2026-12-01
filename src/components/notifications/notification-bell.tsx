@@ -9,7 +9,7 @@
  *   à l'ouverture du popover et toutes les 30 secondes ;
  * - Clic sur une alerte : marquage lu (PATCH) + redirection vers le lien
  *   métier associé (router.push) ;
- * - Bouton « Tout marquer comme lu ». Charte Vert Sapin #0B393C / Or #B8A02E.
+ * - Bouton « Tout marquer comme lu ». Charte Vert Sapin #0B3B70 / Or #B8A02E.
  */
 import {
   IconBell,
@@ -207,7 +207,7 @@ export function NotificationBell() {
           aria-label="Notifications récentes"
           className="absolute right-0 top-11 z-50 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-brand/10"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 bg-[#0B393C] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-slate-100 bg-[#0B3B70] px-4 py-3">
             <span className="text-sm font-bold text-white">Notifications</span>
             {unread > 0 && (
               <span className="rounded-full bg-[#B8A02E] px-2 py-0.5 text-[11px] font-bold text-white">

@@ -132,7 +132,7 @@ export function AdminEtabShell({
       <style
         dangerouslySetInnerHTML={{
           __html:
-            'div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"]{background-color:#0B393C;color:#fff;border:none}',
+            'div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"]{background-color:#0B3B70;color:#fff;border:none}',
         }}
       />
       <Sidebar

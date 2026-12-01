@@ -63,7 +63,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"/>
         {/* PWA — thème Vert Sapin StageTrack */}
-        <meta name="theme-color" content="#0B393C" />
+        <meta name="theme-color" content="#0B3B70" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="min-h-full bg-white font-sans text-ink antialiased">

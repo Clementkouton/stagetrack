@@ -512,7 +512,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                       type="button"
                       onClick={() => setShowCurrentPassword((prev) => !prev)}
                       aria-label={showCurrentPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 transition-colors hover:text-[#0B393C]"
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 transition-colors hover:text-[#0B3B70]"
                     >
                       {showCurrentPassword ? <IconEyeOff size={16} /> : <IconEye size={16} />}
                     </button>
@@ -537,7 +537,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                       type="button"
                       onClick={() => setShowNewPassword((prev) => !prev)}
                       aria-label={showNewPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 transition-colors hover:text-[#0B393C]"
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 transition-colors hover:text-[#0B3B70]"
                     >
                       {showNewPassword ? <IconEyeOff size={16} /> : <IconEye size={16} />}
                     </button>
@@ -562,7 +562,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                       type="button"
                       onClick={() => setShowConfirmPassword((prev) => !prev)}
                       aria-label={showConfirmPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 transition-colors hover:text-[#0B393C]"
+                      className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 transition-colors hover:text-[#0B3B70]"
                     >
                       {showConfirmPassword ? <IconEyeOff size={16} /> : <IconEye size={16} />}
                     </button>
