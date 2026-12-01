@@ -180,9 +180,6 @@ export function MemberShell({
               )}
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="inline-flex w-fit rounded-md bg-white px-2 py-1">
-                <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto" />
-              </span>
               <span className="mt-1 truncate text-[11px] font-medium text-white/60">
                 {entityName}
               </span>

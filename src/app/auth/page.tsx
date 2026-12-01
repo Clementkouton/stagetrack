@@ -66,9 +66,9 @@ export default function AuthPage() {
 
         <Link
           href="/"
-          className="relative inline-flex w-fit items-center rounded-2xl bg-white px-4 py-2.5 shadow-xl shadow-black/20 transition-transform duration-200 hover:scale-[1.02]"
+          className="relative inline-flex w-fit items-center rounded-2xl bg-white px-2 py-1 shadow-xl shadow-black/20 transition-transform duration-200 hover:scale-[1.02]"
         >
-          <img src="/logo-full.png" alt="StageTrack — Accueil" className="h-8 w-auto" />
+          <img src="/logo-full.png" alt="StageTrack — Accueil" className="h-10 w-auto" />
         </Link>
 
         <div className="relative">

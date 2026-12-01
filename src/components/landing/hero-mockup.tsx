@@ -25,7 +25,7 @@ type MockupView = "etudiant" | "entreprise";
 function WindowChrome({ url, children }: { url: string; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-brand/15">
-      <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/90 px-4 py-2.5">
+      <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/90 px-2 py-1">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
@@ -197,7 +197,7 @@ function StudentKanbanMockup() {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 border-t border-slate-100 bg-brand-50/60 px-4 py-2.5 sm:px-5">
+      <div className="flex items-center gap-2 border-t border-slate-100 bg-brand-50/60 px-2 py-1 sm:px-5">
         <IconSparkles size={13} className="shrink-0 text-gold" />
         <p className="text-[10px] font-medium text-brand sm:text-[11px]">
           IA — Lettre de motivation adaptée à l&apos;offre KKiaPay, prête à relire.
@@ -311,7 +311,7 @@ function CompanyDashboardMockup() {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-2.5 sm:px-5">
+      <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50/80 px-2 py-1 sm:px-5">
         <IconFileText size={13} className="shrink-0 text-brand" />
         <p className="text-[10px] font-medium text-slate-500 sm:text-[11px]">
           Bilan d&apos;évaluation de <span className="font-bold text-brand">Yacine K.</span> prêt à être signé.

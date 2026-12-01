@@ -183,7 +183,7 @@ export default async function OfferDetailPage({ params }: PageProps) {
                   </div>
                   <Link
                     href={`/entreprises/${offer.company.id}`}
-                    className="group inline-flex items-center gap-1.5 rounded-xl border border-brand/25 bg-white px-4 py-2.5 text-[13px] font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/5"
+                    className="group inline-flex items-center gap-1.5 rounded-xl border border-brand/25 bg-white px-2 py-1 text-[13px] font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/5"
                   >
                     <IconBuildingSkyscraper size={15} />
                     Voir la fiche publique de l&apos;entreprise

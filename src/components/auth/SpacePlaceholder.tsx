@@ -49,7 +49,7 @@ export function SpacePlaceholder({ role }: { role: Role }) {
       </div>
 
       <div className="relative w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white p-8 text-center shadow-xl shadow-slate-200/60 sm:p-10">
-        <img src="/logo-full.png" alt="StageTrack" className="mx-auto h-10 w-auto" />
+        <img src="/logo-full.png" alt="StageTrack" className="mx-auto h-12 w-auto" />
 
         <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand/5 px-3.5 py-1.5 text-xs font-semibold text-brand">
           <IconCircleCheck size={14} className="text-gold" />

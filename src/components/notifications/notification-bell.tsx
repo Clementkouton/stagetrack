@@ -276,7 +276,7 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-4 py-2.5">
+          <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-2 py-1">
             <button
               type="button"
               onClick={() => void markAll()}
