@@ -88,8 +88,8 @@ export function Navbar({ user }: { user: SessionUser | null }) {
           />
         </Link>
 
-        {/* Liens centraux (desktop) — 5 liens épurés avec état actif */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        {/* Liens centraux (desktop >= 1280px) — 5 liens épurés sur une seule ligne */}
+        <ul className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = isActiveLink(pathname, link.href);
             return (
@@ -98,7 +98,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex items-center rounded-lg px-3.5 py-2 text-[15px] transition-colors duration-200",
+                    "inline-flex items-center whitespace-nowrap rounded-lg px-3.5 py-2 text-[15px] transition-colors duration-200",
                     active
                       ? "bg-gold/15 font-bold text-brand"
                       : "font-medium text-slate-800 hover:bg-brand/5 hover:text-brand",
@@ -111,13 +111,13 @@ export function Navbar({ user }: { user: SessionUser | null }) {
           })}
         </ul>
 
-        {/* Actions (desktop) : dynamiques selon la session */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        {/* Actions (desktop >= 1280px) : dynamiques selon la session */}
+        <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
           {authed ? (
             <>
               <Link
                 href={dashboardRouteFor(user)}
-                className="group inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-brand px-4.5 py-2.5 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
               >
                 <IconDashboard size={16} stroke={2.2} />
                 Mon Dashboard
@@ -133,7 +133,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                 disabled={loggingOut}
                 aria-label="Se déconnecter de StageTrack"
                 title="Déconnexion"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-800 shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-800 shadow-sm transition-all duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-wait disabled:opacity-60"
               >
                 <IconLogout size={18} />
               </button>
@@ -142,13 +142,13 @@ export function Navbar({ user }: { user: SessionUser | null }) {
             <>
               <Link
                 href="/auth"
-                  className="rounded-lg px-4 py-2 text-[15px] font-semibold text-brand transition-colors duration-200 hover:bg-brand/5"
+                className="whitespace-nowrap rounded-lg px-4 py-2 text-[15px] font-semibold text-brand transition-colors duration-200 hover:bg-brand/5"
               >
                 Se connecter
               </Link>
               <Link
                 href="/auth?mode=inscription"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-brand px-4.5 py-2.5 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-brand px-4.5 py-2.5 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-200 hover:bg-brand-dark hover:shadow-brand/35"
               >
                 Rejoindre gratuitement
                 <IconArrowRight
@@ -161,27 +161,27 @@ export function Navbar({ user }: { user: SessionUser | null }) {
           )}
         </div>
 
-        {/* Burger (mobile) */}
+        {/* Burger (< 1280px) */}
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-brand shadow-sm transition-colors hover:bg-slate-50 lg:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-brand shadow-sm transition-colors hover:bg-slate-50 xl:hidden"
         >
           {mobileOpen ? <IconX size={20} /> : <IconMenu size={20} />}
         </button>
       </nav>
 
-      {/* Menu mobile */}
+      {/* Menu mobile / tablette (< 1280px) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-b border-slate-200/80 bg-white/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-b border-slate-200/80 bg-white/95 backdrop-blur-xl xl:hidden"
           >
             <div className="space-y-1 px-4 pb-5 pt-2">
               {NAV_LINKS.map((link) => {
@@ -228,13 +228,6 @@ export function Navbar({ user }: { user: SessionUser | null }) {
                   <>
                     <Link
                       href="/auth"
-                      onClick={() => setMobileOpen(false)}
-                        className="inline-flex items-center justify-center rounded-xl border border-brand/20 px-4 py-3 text-[15px] font-semibold text-brand transition-colors hover:bg-brand/5"
-                    >
-                      Se connecter
-                    </Link>
-                    <Link
-                      href="/auth?mode=inscription"
                       onClick={() => setMobileOpen(false)}
                         className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[15px] font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark"
                     >
