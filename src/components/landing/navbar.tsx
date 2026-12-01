@@ -84,7 +84,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
           <img
             src="/logo-full.png"
             alt="StageTrack"
-            className="h-9 w-auto lg:h-11"
+            className="h-12 w-auto lg:h-15"
           />
         </Link>
 
@@ -167,8 +167,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-brand shadow-sm transition-colors hover:bg-slate-50 xl:hidden"
-        >
+          className="overflow-hidden border-b border-slate-200/80 bg-white/95 backdrop-blur-xl xl:hidden font-bold"        >
           {mobileOpen ? <IconX size={20} /> : <IconMenu size={20} />}
         </button>
       </nav>
