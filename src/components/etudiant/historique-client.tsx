@@ -98,7 +98,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
   };
 
   return (
-    <div id="bilan-historique" className="mx-auto max-w-7xl space-y-6">
+    <div id="bilan-historique" className="mx-auto max-w-screen-2xl space-y-6">
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
 
       {/* --------------------------- En-tête & outils --------------------------- */}

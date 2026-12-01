@@ -61,7 +61,7 @@ export default function ContactPage() {
     <div className="flex min-h-screen flex-col bg-slate-50">
       <NavbarWithSession />
       <main className="flex-1 pb-20 pt-28 lg:pt-32">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             badge={<SectionBadge icon={<IconMail size={14} />}>Nous écrire</SectionBadge>}
             title={

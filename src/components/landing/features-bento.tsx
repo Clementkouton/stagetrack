@@ -184,7 +184,7 @@ function BentoCard({
 export function FeaturesBento() {
   return (
     <section id="fonctionnalites" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={<SectionBadge icon={<IconSparkles size={14} />}>Tout le cycle de vie du stage</SectionBadge>}
           title={

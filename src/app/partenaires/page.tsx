@@ -107,7 +107,7 @@ export default async function PartenairesPage() {
       <main className="flex-1 pt-20 lg:pt-24">
         {/* ------------------------------ En-tête ------------------------------ */}
         <section className="border-b border-slate-200/70 bg-gradient-to-b from-brand-50/70 to-white">
-          <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-screen-2xl px-4 py-12 sm:px-6 lg:px-8">
             <Badge variant="outline" className="border-brand/25 bg-white text-[11px] font-bold text-brand">
               Réseau StageTrack
             </Badge>
@@ -151,7 +151,7 @@ export default async function PartenairesPage() {
         </section>
 
         {/* ------------------------------ Catalogue ------------------------------ */}
-        <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <section className="mx-auto w-full max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
           {sectors.length > 0 ? (
             <div className="mb-6 flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-slate-400">
@@ -239,7 +239,7 @@ export default async function PartenairesPage() {
         </section>
 
         {/* ------------------------------ Appel à action ------------------------------ */}
-        <section className="mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <section className="mx-auto w-full max-w-screen-2xl px-4 pb-14 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-brand px-6 py-10 text-center text-white sm:px-10">
             <h2 className="text-xl font-extrabold sm:text-2xl">Votre entreprise recrute des stagiaires ?</h2>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/80">

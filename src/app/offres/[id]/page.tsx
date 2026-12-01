@@ -88,7 +88,7 @@ export default async function OfferDetailPage({ params }: PageProps) {
     <div className="flex min-h-screen flex-col bg-white">
       <NavbarWithSession />
       <main className="flex-1 pb-20 pt-28 lg:pt-32">
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
           {/* Fil d'Ariane + retour */}
           <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-500">
             <Link href="/" className="font-medium transition-colors hover:text-brand">
@@ -287,7 +287,7 @@ export default async function OfferDetailPage({ params }: PageProps) {
                   <IconArrowRight size={15} />
                 </Link>
               </div>
-              <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {similars.map((similar: LandingOfferItem, index: number) => (
                   <PublicOfferCard
                     key={similar.id}

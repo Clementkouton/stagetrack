@@ -124,7 +124,7 @@ export function DashboardClient({ data }: { data: DashboardData }) {
   const progression = kpis.hasIntern && kpis.totalWeeks > 0 ? Math.round((kpis.currentWeek / kpis.totalWeeks) * 100) : 0;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
+    <div className="mx-auto max-w-screen-2xl space-y-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Tableau de bord</h1>

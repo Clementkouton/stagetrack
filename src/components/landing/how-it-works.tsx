@@ -91,7 +91,7 @@ export function HowItWorksStudent() {
 
   return (
     <section id="parcours-etudiant" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge icon={<IconSchool size={14} />}>Parcours Étudiant</SectionBadge>
@@ -164,7 +164,7 @@ export function HowItWorksCompany() {
 
   return (
     <section id="parcours-entreprise" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge variant="gold" icon={<IconUsers size={14} />}>

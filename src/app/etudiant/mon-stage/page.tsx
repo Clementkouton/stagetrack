@@ -224,7 +224,7 @@ export default async function StudentStagePage() {
   const isDirectHire = result.data?.isDirectHire === true;
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6">
+    <div className="mx-auto w-full max-w-screen-2xl space-y-6">
       {/* Bandeau notes de service : réservé au parcours académique (département). */}
       {!isDirectHire ? <AnnouncementsBanner items={announcements} /> : null}
       <StageClient data={result.data} />

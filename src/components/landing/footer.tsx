@@ -52,7 +52,7 @@ export function Footer() {
 
   return (
     <footer className="mt-auto border-t border-slate-200/80 bg-slate-50">
-      <div className="mx-auto w-full max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 pb-8 pt-14 sm:px-6 lg:px-8">
         {/* Bandeau académique officiel */}
         <div className="mb-12 rounded-2xl border border-brand/15 bg-brand px-6 py-5 shadow-lg shadow-brand/15">
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center sm:gap-4 sm:text-left">

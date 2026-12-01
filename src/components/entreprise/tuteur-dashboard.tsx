@@ -143,7 +143,7 @@ export function TuteurDashboard({
   const urgentCount = presences.length + journals.length + evaluations.length;
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-6">
+    <div className="mx-auto w-full max-w-screen-2xl space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">

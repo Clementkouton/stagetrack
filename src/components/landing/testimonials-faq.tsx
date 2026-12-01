@@ -21,7 +21,7 @@ import { Reveal, SectionBadge, SectionHeading } from "./shared";
 export function Testimonials() {
   return (
     <section id="temoignages" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={<SectionBadge icon={<IconQuote size={14} />}>Ils utilisent StageTrack</SectionBadge>}
           title={
@@ -81,7 +81,7 @@ export function Testimonials() {
 export function Faq() {
   return (
     <section id="faq" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+      <div className="mx-auto grid w-full max-w-screen-2xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
         {/* Colonne gauche */}
         <Reveal className="flex flex-col gap-5">
           <div>

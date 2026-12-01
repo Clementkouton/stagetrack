@@ -16,7 +16,7 @@ import { Reveal } from "./shared";
 export function AcademicMention() {
   return (
     <section id="origine-academique" className="scroll-mt-24 bg-slate-50 pb-20 pt-4 sm:pb-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] border border-brand/15 bg-brand px-6 py-12 shadow-2xl shadow-brand/25 sm:px-10 lg:px-14">
             {/* Décor doré */}

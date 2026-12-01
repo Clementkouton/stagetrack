@@ -1082,7 +1082,7 @@ export function InternsClient({ interns, tutors = [] }: { interns: InternCard[];
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5">
+    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-ink">Mes stagiaires</h1>

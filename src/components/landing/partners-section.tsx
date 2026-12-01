@@ -138,7 +138,7 @@ export function PartnersSection({
 }) {
   return (
     <section id="entreprises" className="scroll-mt-24 bg-white py-20 sm:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge={
             <SectionBadge variant="gold" icon={<IconBuildingSkyscraper size={14} />}>

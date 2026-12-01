@@ -16,7 +16,7 @@ const perks = ["Sans frais cachés", "Sans carte bancaire", "Sans engagement"];
 export function FinalCta() {
   return (
     <section id="cta-final" className="scroll-mt-24 bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-      <Reveal className="mx-auto w-full max-w-7xl">
+      <Reveal className="mx-auto w-full max-w-screen-2xl">
         <div className="relative overflow-hidden rounded-[2rem] bg-brand px-6 py-16 text-center shadow-2xl shadow-brand/30 sm:px-12 sm:py-20">
           {/* Motifs dorés décoratifs */}
           <div aria-hidden className="pointer-events-none absolute inset-0">

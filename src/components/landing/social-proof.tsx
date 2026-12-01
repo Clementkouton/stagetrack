@@ -117,7 +117,7 @@ export function SocialProof({ stats }: { stats: LandingStats }) {
   const items = statsFromProps(stats);
   return (
     <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-brand-50/60 px-6 py-12 sm:grid-cols-2 sm:px-10 lg:grid-cols-3 lg:gap-8 xl:grid-cols-6">
           {items.map((stat, index) => (
             <StatItem key={stat.label} stat={stat} index={index} />

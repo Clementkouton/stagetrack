@@ -154,7 +154,7 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5">
+    <div className="mx-auto max-w-screen-2xl space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-ink sm:text-2xl">Mes candidatures</h1>

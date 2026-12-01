@@ -77,7 +77,7 @@ export function Navbar({ user }: { user: SessionUser | null }) {
     >
       <nav
         aria-label="Navigation principale"
-        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8"
+        className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[4.5rem] lg:px-8"
       >
         {/* Logo */}
         <Link href="/" aria-label="StageTrack — Accueil" className="flex shrink-0 items-center">

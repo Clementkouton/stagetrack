@@ -283,7 +283,7 @@ export function OffersClient({
   const filtersActive = company !== "all" || sector !== "all" || city !== "all" || workMode !== "all" || query.trim() !== "";
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5">
+    <div className="mx-auto max-w-screen-2xl space-y-5">
       <div>
         <h1 className="text-xl font-bold text-ink sm:text-2xl">Offres de stage</h1>
         <p className="text-sm text-body">

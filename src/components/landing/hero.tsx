@@ -42,7 +42,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
         />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8">
+      <div className="relative mx-auto grid w-full max-w-screen-2xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8">
         {/* Colonne texte */}
         <div className="text-center lg:text-left">
           <motion.div

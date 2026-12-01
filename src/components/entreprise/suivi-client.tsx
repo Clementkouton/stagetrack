@@ -151,7 +151,7 @@ export function SuiviClient({
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5">
+    <div className="mx-auto w-full max-w-screen-2xl space-y-5">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-ink">Missions &amp; Présences</h1>
         <p className="mt-1 text-sm text-body">
