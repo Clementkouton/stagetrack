@@ -5,9 +5,10 @@
  */
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, type SessionUser } from "@/lib/session";
 import { academicYearOptions, academicYearWhere, computeCurrentAcademicYear } from "@/lib/academic-year";
 import { TuteurHistoriqueClient, type ArchivedTutorInternRow } from "@/components/entreprise/tuteur-historique";
+import { SessionDbError } from "@/components/system/session-db-error";
 
 export const dynamic = "force-dynamic";
 
@@ -16,9 +17,18 @@ export default async function TuteurHistoriquePage({
 }: {
   searchParams: Promise<{ year?: string }>;
 }) {
-  const sessionUser = await getSessionUser();
+  // Garde de session — JAMAIS de redirection vers /api/auth/logout (destruction
+  // du cookie) : base indisponible → écran dédié (session préservée) ; session
+  // absente/invalide → retour bénin à /auth.
+  let sessionUser: SessionUser | null = null;
+  try {
+    sessionUser = await getSessionUser();
+  } catch (error) {
+    console.error("[tuteur/historique] Base indisponible — session préservée :", error);
+    return <SessionDbError />;
+  }
   if (!sessionUser || sessionUser.role !== "COMPANY" || !sessionUser.teamMember) {
-    redirect("/api/auth/logout");
+    redirect("/auth");
   }
   const tutorId = sessionUser.teamMember.id;
 

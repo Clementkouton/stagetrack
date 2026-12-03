@@ -144,3 +144,9 @@ div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"] {
     color: #ffffff;
     border: none;
 }
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}

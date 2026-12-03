@@ -399,7 +399,7 @@ export function CandidaturesClient({
       ) : (
         <Card className="border-slate-200/80 rounded-xl bg-white">
           <CardContent className="p-0">
-            <div className="overflow-x-auto">
+              <div w-full overflow-x-auto>
               <Table>
                 <TableHeader>
                   <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">

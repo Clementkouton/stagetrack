@@ -22,7 +22,6 @@ import {
 } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useId, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { Icon } from "@tabler/icons-react";
 import {
   ROLE_LABEL,
@@ -103,7 +102,10 @@ export function AuthFlow({
   nextPath,
   onComplete,
 }: AuthFlowProps) {
-  const router = useRouter();
+  // NOTE : une UNIQUE redirection, via window.location.assign (rechargement
+  // complet pour re-synchroniser le cookie de session côté serveur). Aucun
+  // router.push() en parallèle — deux redirections concurrentes déclencheraient
+  // deux navigations (source historique de boucles /auth ↔ dashboard).
   const toggleLayoutId = useId();
   const [role, setRole] = useState<Role | null>(() =>
     isRole(initialRole) ? initialRole : null,

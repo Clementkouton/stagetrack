@@ -197,7 +197,7 @@ async function createUserSafe(data: {
   try {
     return await db.user.create({ data, select: { id: true, email: true } });
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+    if (typeof e === "object" && e !== null && "code" in e && e.code === "P2002") {
       const fallback = emailFallback.replace(/@/, `${Math.floor(Math.random() * 900 + 100)}@`);
       return await db.user.create({ data: { ...data, email: fallback }, select: { id: true, email: true } });
     }
@@ -1460,7 +1460,7 @@ async function enrichNotifications(): Promise<void> {
     await push(u.adminEmail ? (await db.user.findUnique({ where: { email: u.adminEmail }, select: { id: true } }))?.id : null,
       "SOUTENANCE", "Dossiers de soutenance prêts à programmer",
       "Plusieurs mémoires ont reçu le Bon à Soutenir. Programmez les dates, salles et jurys depuis l'espace Établissement.",
-      "/etablissement/soutenances", 2 + (ui % 5));
+      "/etablissement/conventions", 2 + (ui % 5));
   }
 }
 

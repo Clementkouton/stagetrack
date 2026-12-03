@@ -455,7 +455,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                 <h2 className="text-[13px] font-bold text-ink">Tâches assignées par {intern.tutorName}</h2>
                 <p className="text-xs text-body">Faites évoluer vos tâches : À faire → En cours → Validée (visée du tuteur).</p>
               </div>
-              <div className="overflow-x-auto">
+              <div w-full overflow-x-auto>
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-slate-50/60">

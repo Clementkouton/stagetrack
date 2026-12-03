@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, type SessionUser } from "@/lib/session";
 import { MemberShell } from "@/components/espace-membre/shell";
+import { SessionDbError } from "@/components/system/session-db-error";
 import { MaintenanceScreen } from "@/components/system/maintenance-screen";
 import { getSystemConfig } from "@/lib/system-config";
 
@@ -23,9 +24,18 @@ export default async function TuteurLayout({ children }: { children: React.React
     return <MaintenanceScreen message={maintenanceMessage} />;
   }
 
-  const sessionUser = await getSessionUser();
+  // Garde de session — JAMAIS de redirection vers /api/auth/logout (destruction
+  // du cookie) : base indisponible → écran dédié (session préservée) ; session
+  // absente/invalide → retour bénin à /auth.
+  let sessionUser: SessionUser | null = null;
+  try {
+    sessionUser = await getSessionUser();
+  } catch (error) {
+    console.error("[tuteur/layout] Base indisponible — session préservée :", error);
+    return <SessionDbError />;
+  }
   if (!sessionUser || sessionUser.role !== "COMPANY" || !sessionUser.teamMember) {
-    redirect("/api/auth/logout");
+    redirect("/auth");
   }
 
   const isAdmin = sessionUser.teamMember.role === "ADMIN_RH";

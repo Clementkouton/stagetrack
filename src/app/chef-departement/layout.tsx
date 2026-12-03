@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getEtablissementContext } from "@/lib/etablissement-data";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, type SessionUser } from "@/lib/session";
 import { MemberShell } from "@/components/espace-membre/shell";
 import { EtabDbError } from "@/components/etablissement/shell";
+import { SessionDbError } from "@/components/system/session-db-error";
 import { MaintenanceScreen } from "@/components/system/maintenance-screen";
 import { getSystemConfig } from "@/lib/system-config";
 
@@ -24,9 +25,18 @@ export default async function ChefDepartementLayout({ children }: { children: Re
     return <MaintenanceScreen message={maintenanceMessage} />;
   }
 
-  const sessionUser = await getSessionUser();
+  // Garde de session — JAMAIS de redirection vers /api/auth/logout (destruction
+  // du cookie) : base indisponible → écran dédié (session préservée) ; session
+  // absente/invalide → retour bénin à /auth.
+  let sessionUser: SessionUser | null = null;
+  try {
+    sessionUser = await getSessionUser();
+  } catch (error) {
+    console.error("[chef-departement/layout] Base indisponible — session préservée :", error);
+    return <SessionDbError />;
+  }
   if (!sessionUser || sessionUser.role !== "UNIVERSITY" || !sessionUser.universityMember) {
-    redirect("/api/auth/logout");
+    redirect("/auth");
   }
 
   const ctx = await getEtablissementContext().catch(() => null);

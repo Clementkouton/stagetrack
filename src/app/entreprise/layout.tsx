@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { getSessionUser } from "@/lib/session";
+import { getSessionUser, type SessionUser } from "@/lib/session";
 import { EntrepriseShell } from "@/components/entreprise/shell";
+import { SessionDbError } from "@/components/system/session-db-error";
 import { MaintenanceScreen } from "@/components/system/maintenance-screen";
 import { getSystemConfig } from "@/lib/system-config";
 
@@ -24,9 +25,19 @@ export default async function EntrepriseLayout({ children }: { children: React.R
   }
 
   // Le proxy protège déjà les routes ; ce garde-fou couvre les rechargements directs.
-  const user = await getSessionUser();
+  //
+  // IMPORTANT — JAMAIS de redirection vers /api/auth/logout ici : ce endpoint
+  // détruit le cookie de session. Base indisponible → écran dédié (session
+  // préservée) ; session absente/invalide → retour bénin à /auth.
+  let user: SessionUser | null = null;
+  try {
+    user = await getSessionUser();
+  } catch (error) {
+    console.error("[entreprise/layout] Base indisponible — session préservée :", error);
+    return <SessionDbError />;
+  }
   if (!user || user.role !== "COMPANY" || !user.teamMember) {
-    redirect("/api/auth/logout");
+    redirect("/auth");
   }
 
   const isAdmin = user.teamMember.role === "ADMIN_RH";

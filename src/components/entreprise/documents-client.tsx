@@ -125,7 +125,7 @@ export function DocumentsClient({
             <IconSignature size={16} className="text-brand" />
             <h2 className="text-[13px] font-bold text-ink">Conventions de stage tripartites</h2>
           </div>
-          <div className="overflow-x-auto">
+          <div w-full overflow-x-auto>
             <table className="w-full text-[13px]">
               <thead>
                 <tr className="bg-slate-50/80 text-left">
