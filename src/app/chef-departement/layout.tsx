@@ -4,6 +4,8 @@ import { getEtablissementContext } from "@/lib/etablissement-data";
 import { getSessionUser } from "@/lib/session";
 import { MemberShell } from "@/components/espace-membre/shell";
 import { EtabDbError } from "@/components/etablissement/shell";
+import { MaintenanceScreen } from "@/components/system/maintenance-screen";
+import { getSystemConfig } from "@/lib/system-config";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,13 @@ export const metadata: Metadata = {
 };
 
 export default async function ChefDepartementLayout({ children }: { children: React.ReactNode }) {
+  // Mode maintenance activé depuis la console admin stagetrack-admin :
+  // l'écran de maintenance remplace tout le contenu de l'espace.
+  const { maintenanceMode, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return <MaintenanceScreen message={maintenanceMessage} />;
+  }
+
   const sessionUser = await getSessionUser();
   if (!sessionUser || sessionUser.role !== "UNIVERSITY" || !sessionUser.universityMember) {
     redirect("/auth");

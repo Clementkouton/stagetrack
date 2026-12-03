@@ -40,6 +40,8 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
       role: true,
       profileCompleted: true,
       avatarUrl: true,
+      isSuspended: true,
+      deletedAt: true,
       studentProfile: { select: { id: true, matricule: true, universityId: true, departmentId: true } },
       teamMember: {
         select: {
@@ -63,6 +65,12 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     },
   });
   if (!user) return null;
+  // Compte suspendu par la supervision admin (stagetrack-admin) : la session
+  // devient immédiatement invalide — toute requête revient à un état déconnecté.
+  if (user.isSuspended) return null;
+  // Compte mis à la corbeille (soft delete stagetrack-admin) : même traitement —
+  // l'utilisateur supprimé ne doit plus accéder à aucun espace du portail.
+  if (user.deletedAt !== null) return null;
   return {
     id: user.id,
     email: user.email,

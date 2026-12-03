@@ -72,7 +72,7 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
 
   const changeYear = (value: string) => {
     startTransition(() => {
-      router.push(value === "ALL" ? "/etudiant/historique" : `/etudiant/historique?annee=${encodeURIComponent(value)}`);
+      window.location.assign(value === "ALL" ? "/etudiant/historique" : `/etudiant/historique?annee=${encodeURIComponent(value)}`);
     });
   };
 

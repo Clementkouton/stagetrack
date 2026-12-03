@@ -18,6 +18,7 @@ import {
   type PdfContext,
 } from "@/lib/pdf";
 import { ensureVerificationCode } from "@/lib/verification";
+import { buildRevokedPdf } from "@/lib/pdf-revoked";
 
 export const runtime = "nodejs";
 
@@ -74,6 +75,26 @@ export async function GET(
   }
   if (!allowed) {
     return NextResponse.json({ ok: false, error: "Accès refusé à ce document." }, { status: 403 });
+  }
+
+  /* -------- Gouvernance : convention révoquée par la supervision admin -------
+   * Le téléchargement d'un PDF VALIDE est impossible : on renvoie uniquement
+   * le PDF de révocation (bandeau rouge + motif officiel), sans donnée métier. */
+  if (convention.isRevoked) {
+    const revokedBytes = await buildRevokedPdf(
+      "Convention de stage",
+      convention.reference,
+      convention.revokedReason,
+    );
+    return new NextResponse(Buffer.from(revokedBytes), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `inline; filename="convention-${convention.reference}-REVOQUE.pdf"`,
+        "Cache-Control": "no-store",
+        "X-Document-Revoked": "1",
+      },
+    });
   }
 
   /* Auto-réparation : régénère le code s'il est absent en base (anciennes lignes). */

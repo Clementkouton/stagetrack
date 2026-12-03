@@ -8,7 +8,7 @@
  * - Mise à jour automatique légère : fetch GET /api/notifications au montage,
  *   à l'ouverture du popover et toutes les 30 secondes ;
  * - Clic sur une alerte : marquage lu (PATCH) + redirection vers le lien
- *   métier associé (router.push) ;
+ *   métier associé (window.location.assign) ;
  * - Bouton « Tout marquer comme lu ». Charte Vert Sapin #0B3B70 / Or #B8A02E.
  */
 import {
@@ -152,7 +152,7 @@ export function NotificationBell() {
         // non bloquant
       }
     }
-    if (item.link) router.push(item.link);
+    if (item.link) window.location.assign(item.link);
   };
 
   const markAll = async (): Promise<void> => {

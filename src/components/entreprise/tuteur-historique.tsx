@@ -215,7 +215,7 @@ export function TuteurHistoriqueClient({
   }, [interns]);
 
   const changeYear = (year: string) => {
-    router.push(year === "ALL" ? "/tuteur/historique?year=ALL" : `/tuteur/historique?year=${year}`);
+    window.location.assign(year === "ALL" ? "/tuteur/historique?year=ALL" : `/tuteur/historique?year=${year}`);
   };
 
   const exportCsv = () => {

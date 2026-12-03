@@ -170,7 +170,7 @@ function GlobalSearch() {
   const [query, setQuery] = useState("");
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    router.push(query.trim() ? `/etudiant/offres?q=${encodeURIComponent(query.trim())}` : "/etudiant/offres");
+    window.location.assign(query.trim() ? `/etudiant/offres?q=${encodeURIComponent(query.trim())}` : "/etudiant/offres");
   };
   return (
     <form onSubmit={onSubmit} className="relative hidden min-w-0 flex-1 max-w-md md:block" role="search">
@@ -417,7 +417,7 @@ function EtudiantShellInner({
                 try {
                   await fetch("/api/auth/logout", { method: "POST" });
                 } finally {
-                  router.push("/auth");
+                  window.location.assign("/auth");
                   router.refresh();
                 }
               })();

@@ -110,7 +110,7 @@ export function HistoriqueClient({
   const changeYear = (year: string) => {
     startTransition(() => {
       // Rechargement serveur : la page est filtrée par academicYearWhere(year).
-      router.push(year === "ALL" ? "/entreprise/historique?year=ALL" : `/entreprise/historique?year=${year}`);
+      window.location.assign(year === "ALL" ? "/entreprise/historique?year=ALL" : `/entreprise/historique?year=${year}`);
     });
   };
 

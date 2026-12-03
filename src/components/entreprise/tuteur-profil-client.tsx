@@ -116,7 +116,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
             : "Vos informations personnelles et votre mot de passe sont à jour.",
         });
         if (isOnboarding) {
-          router.push(payload.homeHref);
+          window.location.assign(payload.homeHref);
           router.refresh();
         }
       } else {

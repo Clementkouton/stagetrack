@@ -320,7 +320,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
           description: "Votre espace est activé — redirection vers votre tableau de bord.",
         });
         // Le JWT re-signé débloque l'accès complet : accueil du dossier dédié.
-        router.push(payload.homeHref);
+        window.location.assign(payload.homeHref);
         router.refresh();
       } else {
         toast({ title: "Enregistrement impossible", description: result.error, variant: "destructive" });

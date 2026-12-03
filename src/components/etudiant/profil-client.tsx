@@ -506,7 +506,7 @@ export function ProfilClient({
         </Card>
 
         {/* ------------------------ Formulaire ------------------------ */}
-        <div className="space-y-4 lg:col-span-3">
+        <div className="space-y-4 lg:col-span-2">
           {/* -------- Stagiaire professionnel : encadré discret de bascule vers un parcours universitaire -------- */}
           {isDirectHire ? (
             <div className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5">
@@ -541,11 +541,12 @@ export function ProfilClient({
           ) : null}
 
           {/* -------- Parcours académique en cascade -------- */}
-          <Card className="border-slate-200/80 shadow-sm">
+                    {/* -------- Parcours académique en cascade -------- */}
+          <Card className="min-w-0 overflow-hidden border-slate-200/80 shadow-sm">
             <CardContent className="space-y-4 p-4 sm:p-5">
               <div>
                 <h2 className="text-[13px] font-bold text-ink">Parcours académique</h2>
-                <p className="text-xs text-body">
+                <p className="text-xs leading-relaxed text-body">
                   {isDirectHire
                     ? "Optionnel : choisissez votre établissement, votre département et votre niveau pour basculer vers un parcours universitaire."
                     : "Rattachement officiel : votre département et votre niveau, transmis automatiquement à votre établissement pour le suivi des conventions."}
@@ -553,29 +554,32 @@ export function ProfilClient({
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
+                {/* 1 · Université / Institut */}
+                <div className="min-w-0">
                   <Label className="text-xs font-semibold text-ink">1 · Université / Institut</Label>
                   <Select value={universityId || undefined} onValueChange={onUniversityChange}>
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
+                    <SelectTrigger className="mt-1 h-10 w-full min-w-0 rounded-xl text-[13px] [&>span]:truncate">
                       <SelectValue placeholder="Choisir votre établissement" />
                     </SelectTrigger>
-                    <SelectContent className="max-h-64">
+                    <SelectContent className="max-h-64 max-w-[calc(100vw-2rem)]">
                       {universities.map((u) => (
-                        <SelectItem key={u.id} value={u.id}>
-                          {u.acronym} — {u.name.length > 42 ? `${u.name.slice(0, 42)}…` : u.name}
+                        <SelectItem key={u.id} value={u.id} className="whitespace-normal">
+                          {u.acronym} — {u.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+
+                {/* 2 · Département */}
+                <div className="min-w-0">
                   <Label className="text-xs font-semibold text-ink">2 · Département</Label>
                   <Select
                     value={departmentId || undefined}
                     onValueChange={onDepartmentChange}
                     disabled={!selectedUniversity || selectedUniversity.departments.length === 0}
                   >
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
+                    <SelectTrigger className="mt-1 h-10 w-full min-w-0 rounded-xl text-[13px] [&>span]:truncate">
                       <SelectValue
                         placeholder={
                           !selectedUniversity
@@ -586,37 +590,41 @@ export function ProfilClient({
                         }
                       />
                     </SelectTrigger>
-                    <SelectContent className="max-h-64">
+                    <SelectContent className="max-h-64 max-w-[calc(100vw-2rem)]">
                       {(selectedUniversity?.departments ?? []).map((d) => (
-                        <SelectItem key={d.id} value={d.id}>
+                        <SelectItem key={d.id} value={d.id} className="whitespace-normal">
                           {d.name} ({d.code})
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+
+                {/* 3 · Spécialité */}
+                <div className="min-w-0">
                   <Label className="text-xs font-semibold text-ink">3 · Spécialité</Label>
                   <Select value={specialty || undefined} onValueChange={setSpecialty} disabled={!selectedDepartment}>
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
+                    <SelectTrigger className="mt-1 h-10 w-full min-w-0 rounded-xl text-[13px] [&>span]:truncate">
                       <SelectValue placeholder={selectedDepartment ? "Choisir une spécialité" : "Choisir d'abord un département"} />
                     </SelectTrigger>
-                    <SelectContent className="max-h-64">
+                    <SelectContent className="max-h-64 max-w-[calc(100vw-2rem)]">
                       {(selectedDepartment?.specialties ?? []).map((s) => (
-                        <SelectItem key={s} value={s}>
+                        <SelectItem key={s} value={s} className="whitespace-normal">
                           {s}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+
+                {/* 4 · Niveau d'études */}
+                <div className="min-w-0">
                   <Label className="text-xs font-semibold text-ink">4 · Niveau d&apos;études</Label>
                   <Select value={level} onValueChange={setLevel}>
-                    <SelectTrigger className="mt-1 h-10 rounded-xl text-[13px]">
+                    <SelectTrigger className="mt-1 h-10 w-full min-w-0 rounded-xl text-[13px] [&>span]:truncate">
                       <SelectValue placeholder="Choisir un niveau" />
                     </SelectTrigger>
-                    <SelectContent className="max-h-64">
+                    <SelectContent className="max-h-64 max-w-[calc(100vw-2rem)]">
                       {LEVELS.map((l) => (
                         <SelectItem key={l} value={l}>
                           {l}
@@ -627,18 +635,21 @@ export function ProfilClient({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                <p className="text-[13.5px] text-slate-400">
+              {/* Pied de carte empilé sur mobile, aligné sur desktop */}
+              <div className="flex flex-col gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-relaxed text-slate-400">
                   {cascadeDirty ? "Nouveau rattachement à confirmer" : "Rattachement à jour"} — vos stages actifs suivent
                   automatiquement votre département.
                 </p>
                 <Button
                   onClick={() => void saveAcademic()}
                   disabled={savingAcademic || !universityId || !departmentId || !specialty || !level}
-                  className="h-9 shrink-0 gap-1.5 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark"
+                  className="h-10 w-full justify-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-semibold text-white hover:bg-brand-dark sm:h-9 sm:w-auto sm:shrink-0"
                 >
-                  {savingAcademic ? <IconLoader2 size={15} className="animate-spin" /> : <IconCheck size={15} />}
-                  {isDirectHire ? "Rattacher mon compte à cette université" : "Enregistrer mon parcours académique"}
+                  {savingAcademic ? <IconLoader2 size={15} className="shrink-0 animate-spin" /> : <IconCheck size={15} className="shrink-0" />}
+                  <span className="truncate">
+                    {isDirectHire ? "Rattacher mon compte" : "Enregistrer mon parcours"}
+                  </span>
                 </Button>
               </div>
 
@@ -650,6 +661,8 @@ export function ProfilClient({
             </CardContent>
           </Card>
 
+
+          
           {/* -------- Informations personnelles -------- */}
           <Card className="border-slate-200/80 shadow-sm">
             <CardContent className="space-y-4 p-4 sm:p-5">

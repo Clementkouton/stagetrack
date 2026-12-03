@@ -1,0 +1,186 @@
+diff --git a/src/app/etudiant/actions.ts b/src/app/etudiant/actions.ts
+index 24748f3..4e8f188 100644
+--- a/src/app/etudiant/actions.ts
++++ b/src/app/etudiant/actions.ts
+@@ -79,8 +79,8 @@ export async function createApplication(input: ApplicationInput): Promise<Action
+   const safeCoverLetter = stripDangerousHtml(coverLetter).slice(0, 4000);
+   try {
+     const student = await getSessionDemoStudent();
+-    const offer = await db.offer.findUnique({
+-      where: { id: input.offerId },
++    const offer = await db.offer.findFirst({
++      where: { id: input.offerId, deletedAt: null, isFlagged: false },
+       include: {
+         company: true,
+         exclusiveUniversity: { select: { acronym: true, name: true } },
+@@ -215,7 +215,7 @@ export async function submitPresenceSheet(input: PresenceInput): Promise<ActionR
+   }
+   try {
+     const student = await getSessionDemoStudent();
+-    const intern = await db.intern.findUnique({ where: { id: input.internId }, select: { studentId: true, totalWeeks: true } });
++    const intern = await db.intern.findFirst({ where: { id: input.internId, deletedAt: null }, select: { studentId: true, totalWeeks: true } });
+     if (!intern || intern.studentId !== student.id) return { ok: false, error: "Stage introuvable." };
+     const duplicate = await db.presenceSheet.findFirst({
+       where: { internId: input.internId, periodLabel: label },
+@@ -266,7 +266,7 @@ export async function submitWeeklyJournal(input: JournalInput): Promise<ActionRe
+   }
+   try {
+     const student = await getSessionDemoStudent();
+-    const intern = await db.intern.findUnique({ where: { id: input.internId }, select: { studentId: true } });
++    const intern = await db.intern.findFirst({ where: { id: input.internId, deletedAt: null }, select: { studentId: true } });
+     if (!intern || intern.studentId !== student.id) return { ok: false, error: "Stage introuvable." };
+     await db.weeklyJournal.create({
+       data: { internId: input.internId, week: input.week, content },
+@@ -525,7 +525,7 @@ export async function updateStudentAcademicProfile(
+ 
+     // Propager le département aux conventions rattachées (suivi établissement)
+     const linkedInterns = await db.intern.findMany({
+-      where: { studentId: student.id },
++      where: { studentId: student.id, deletedAt: null },
+       select: { id: true },
+     });
+     await db.convention.updateMany({
+@@ -602,7 +602,7 @@ export async function submitThesis(input: ThesisInput): Promise<ActionResult> {
+   try {
+     const student = await getSessionDemoStudent();
+     const intern = await db.intern.findFirst({
+-      where: { id: input.internshipId, studentId: student.id },
++      where: { id: input.internshipId, studentId: student.id, deletedAt: null },
+       select: {
+         id: true,
+         thesisStatus: true,
+@@ -683,7 +683,7 @@ export async function addThesisRevision(input: ThesisRevisionInput): Promise<Act
+   try {
+     const student = await getSessionDemoStudent();
+     const intern = await db.intern.findFirst({
+-      where: { id: input.internshipId, studentId: student.id },
++      where: { id: input.internshipId, studentId: student.id, deletedAt: null },
+       select: {
+         id: true,
+         thesisTitle: true,
+@@ -755,7 +755,7 @@ export async function depositFinalReport(input: DepositFinalReportInput): Promis
+   try {
+     const student = await getSessionDemoStudent();
+     const intern = await db.intern.findFirst({
+-      where: { id: input.internshipId, studentId: student.id },
++      where: { id: input.internshipId, studentId: student.id, deletedAt: null },
+       select: {
+         id: true,
+         position: true,
+diff --git a/src/app/etudiant/dashboard/page.tsx b/src/app/etudiant/dashboard/page.tsx
+index f3e314c..5fe1a1e 100644
+--- a/src/app/etudiant/dashboard/page.tsx
++++ b/src/app/etudiant/dashboard/page.tsx
+@@ -64,7 +64,7 @@ async function loadDashboard(): Promise<{ ok: true; data: DashboardData } | { ok
+     const sentThisWeek = candidatures.filter((c) => c.createdAt >= weekNow).length;
+ 
+     const recentOffers = await db.offer.findMany({
+-      where: { status: "PUBLIEE", isFlagged: false },
++      where: { status: "PUBLIEE", isFlagged: false, deletedAt: null },
+       include: { company: { select: { name: true } } },
+       orderBy: { createdAt: "desc" },
+       take: 3,
+diff --git a/src/app/etudiant/documents/page.tsx b/src/app/etudiant/documents/page.tsx
+index c1c5721..4a21273 100644
+--- a/src/app/etudiant/documents/page.tsx
++++ b/src/app/etudiant/documents/page.tsx
+@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic";
+  */
+ async function ensureActiveInternConvention(studentId: string): Promise<void> {
+   const actives = await db.intern.findMany({
+-    where: { studentId, status: { in: ["ACTIF", "TERMINE"] } },
++    where: { studentId, status: { in: ["ACTIF", "TERMINE"] }, deletedAt: null },
+     select: { id: true, conventions: { select: { id: true } } },
+   });
+   const missing = actives.filter((i) => i.conventions.length === 0);
+@@ -42,7 +42,7 @@ async function loadDocuments(): Promise<{ ok: true; data: DocumentsData } | { ok
+     // Auto-création de la convention du stage actif si absente (idempotent).
+     await ensureActiveInternConvention(student.id);
+ 
+-    const interns = await db.intern.findMany({ where: { studentId: student.id }, select: { id: true } });
++    const interns = await db.intern.findMany({ where: { studentId: student.id, deletedAt: null }, select: { id: true } });
+     const internIds = interns.map((i) => i.id);
+ 
+     const [conventions, documents, pastInterns] = await Promise.all([
+@@ -56,7 +56,7 @@ async function loadDocuments(): Promise<{ ok: true; data: DocumentsData } | { ok
+       }),
+       db.studentDocument.findMany({ where: { studentId: student.id }, orderBy: { uploadedAt: "desc" } }),
+       db.intern.findMany({
+-        where: { studentId: student.id, status: "TERMINE" },
++        where: { studentId: student.id, status: "TERMINE", deletedAt: null },
+         include: { company: { select: { name: true } }, attestation: true, evaluation: true },
+         orderBy: { endDate: "desc" },
+       }),
+@@ -145,7 +145,7 @@ async function loadDepotOfficiel(): Promise<DepotOfficielData | null> {
+           })
+         : Promise.resolve(null),
+       db.intern.findFirst({
+-        where: { studentId: student.id, status: "ACTIF" },
++        where: { studentId: student.id, status: "ACTIF", deletedAt: null },
+         orderBy: { startDate: "desc" },
+         select: {
+           id: true,
+diff --git a/src/app/etudiant/layout.tsx b/src/app/etudiant/layout.tsx
+index 09b170b..fec46ce 100644
+--- a/src/app/etudiant/layout.tsx
++++ b/src/app/etudiant/layout.tsx
+@@ -41,7 +41,7 @@ async function loadShellData(): Promise<ShellData> {
+     let professional: ProfessionalHost | null = null;
+     if (!student.universityId && !student.departmentId) {
+       const intern = await db.intern.findFirst({
+-        where: { studentId: student.id },
++        where: { studentId: student.id, deletedAt: null },
+         orderBy: { createdAt: "desc" },
+         select: { company: { select: { name: true, logoUrl: true } } },
+       });
+diff --git a/src/app/etudiant/mon-stage/page.tsx b/src/app/etudiant/mon-stage/page.tsx
+index b2e65e6..35f41f5 100644
+--- a/src/app/etudiant/mon-stage/page.tsx
++++ b/src/app/etudiant/mon-stage/page.tsx
+@@ -22,7 +22,7 @@ async function loadStage(): Promise<{ ok: true; data: StageData | null } | { ok:
+     // Réparation rétroactive : toute candidature acceptée obtient son stage ACTIF lié.
+     await repairAcceptedStudentInternships(student.id);
+     const intern = await db.intern.findFirst({
+-      where: { studentId: student.id, status: { in: ["ACTIF", "TERMINE"] } },
++      where: { studentId: student.id, status: { in: ["ACTIF", "TERMINE"] }, deletedAt: null },
+       orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+       include: {
+         company: { select: { name: true, city: true, sector: true } },
+diff --git a/src/app/etudiant/offres/page.tsx b/src/app/etudiant/offres/page.tsx
+index ec775b3..bd0d93f 100644
+--- a/src/app/etudiant/offres/page.tsx
++++ b/src/app/etudiant/offres/page.tsx
+@@ -30,7 +30,7 @@ async function loadOffers(): Promise<{ ok: true; payload: OffersPayload } | { ok
+     const now = new Date();
+     const [offers, myCandidatures, externalOffers] = await Promise.all([
+       db.offer.findMany({
+-        where: { status: "PUBLIEE", isFlagged: false },
++        where: { status: "PUBLIEE", isFlagged: false, deletedAt: null },
+         include: {
+           company: { select: { name: true, city: true, website: true } },
+           exclusiveUniversity: { select: { acronym: true, name: true } },
+diff --git a/src/app/etudiant/profil/page.tsx b/src/app/etudiant/profil/page.tsx
+index 2099f72..679844a 100644
+--- a/src/app/etudiant/profil/page.tsx
++++ b/src/app/etudiant/profil/page.tsx
+@@ -42,6 +42,7 @@ async function loadProfil(): Promise<{ ok: true; payload: ProfilPayload } | { ok
+         include: { user: { select: { email: true, fullName: true, avatarUrl: true } } },
+       }),
+       db.universityProfile.findMany({
++        where: { deletedAt: null }, // Corbeille stagetrack-admin : établissements actifs uniquement
+         orderBy: { acronym: "asc" },
+         select: {
+           id: true,
+diff --git a/src/app/etudiant/studio-ia/page.tsx b/src/app/etudiant/studio-ia/page.tsx
+index f5149fe..8c3963a 100644
+--- a/src/app/etudiant/studio-ia/page.tsx
++++ b/src/app/etudiant/studio-ia/page.tsx
+@@ -24,7 +24,7 @@ async function loadStudio(): Promise<{ ok: true; payload: StudioPayload } | { ok
+   try {
+     const student = await getSessionDemoStudent();
+     const offers = await db.offer.findMany({
+-      where: { status: "PUBLIEE", isFlagged: false },
++      where: { status: "PUBLIEE", isFlagged: false, deletedAt: null },
+       include: { company: { select: { name: true, city: true } } },
+       orderBy: { createdAt: "desc" },
+     });

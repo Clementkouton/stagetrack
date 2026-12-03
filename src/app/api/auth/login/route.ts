@@ -9,6 +9,8 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { verifyPassword } from "@/lib/password";
 import { setSessionCookie } from "@/lib/session";
+import { getSystemConfig } from "@/lib/system-config";
+import { logActivity } from "@/lib/activity-logger";
 import type { UniversityMemberRoleToken } from "@/lib/jwt";
 import {
   LOGIN_BLOCKED_MESSAGE,
@@ -83,25 +85,35 @@ interface AuthUserRow {
   role: string;
   profileCompleted: boolean;
   passwordHash: string;
+  isSuspended: boolean;
+  suspendedReason: string | null;
+  deletedAt: Date | null;
   universityMember: { role: string } | null;
   teamMember: { role: string } | null;
 }
 
+const AUTH_USER_SELECT = {
+  id: true, email: true, fullName: true, role: true, profileCompleted: true,
+  passwordHash: true, isSuspended: true, suspendedReason: true, deletedAt: true,
+  universityMember: { select: { role: true } }, teamMember: { select: { role: true } },
+} as const;
+
 function findUserByEmail(email: string): Promise<AuthUserRow | null> {
-  return db.user.findUnique({ where: { email }, select: {
-    id: true, email: true, fullName: true, role: true, profileCompleted: true,
-    passwordHash: true, universityMember: { select: { role: true } }, teamMember: { select: { role: true } },
-  } });
+  return db.user.findUnique({ where: { email }, select: AUTH_USER_SELECT });
 }
 
 function findUserById(id: string): Promise<AuthUserRow | null> {
-  return db.user.findUnique({ where: { id }, select: {
-    id: true, email: true, fullName: true, role: true, profileCompleted: true,
-    passwordHash: true, universityMember: { select: { role: true } }, teamMember: { select: { role: true } },
-  } }) as Promise<AuthUserRow | null>;
+  return db.user.findUnique({ where: { id }, select: AUTH_USER_SELECT }) as Promise<AuthUserRow | null>;
 }
 
 export async function POST(request: NextRequest) {
+  // Mode maintenance activé depuis la console admin stagetrack-admin :
+  // toute nouvelle connexion est refusée avec le message officiel.
+  const { maintenanceMode, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return NextResponse.json({ ok: false, error: maintenanceMessage }, { status: 503 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -160,6 +172,30 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: "Mot de passe incorrect." }, { status: 401 });
     }
 
+    // Compte suspendu par la supervision admin : connexion refusée avec le
+    // motif consigné lors de la suspension (403 après vérification du mot de
+    // passe pour ne rien divulguer aux tentatives non autorisées).
+    if (user.isSuspended) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Votre compte a été suspendu par l\'administration StageTrack. Motif : " +
+            (user.suspendedReason ?? "Non précisé"),
+        },
+        { status: 403 },
+      );
+    }
+
+    // Compte mis à la corbeille (soft delete stagetrack-admin) : connexion
+    // refusée avec le message officiel — le compte n'existe plus côté portail.
+    if (user.deletedAt !== null) {
+      return NextResponse.json(
+        { ok: false, error: "Ce compte a été désactivé par l'administration." },
+        { status: 403 },
+      );
+    }
+
     // Connexion réussie : le compteur d'échecs de cette clé est remis à zéro.
     resetRateLimit(rateKey);
 
@@ -194,6 +230,26 @@ export async function POST(request: NextRequest) {
       profileCompleted: user.profileCompleted,
       memberRole,
       companyAdmin,
+    });
+
+    // Journal d'activité partagé (console admin stagetrack-admin) — connexion réussie.
+    const actorCategory =
+      user.role === "STUDENT"
+        ? ("STUDENT" as const)
+        : user.role === "COMPANY"
+          ? ("COMPANY_ADMIN" as const)
+          : memberRole === "HEAD_OF_DEPARTMENT"
+            ? ("HEAD_OF_DEPT" as const)
+            : memberRole === "ACADEMIC_SUPERVISOR"
+              ? ("SUPERVISOR" as const)
+              : ("UNIVERSITY_ADMIN" as const);
+    void logActivity({
+      category: actorCategory,
+      actorUserId: user.id,
+      actorName: user.fullName,
+      actorEmail: user.email,
+      action: "AUTH_LOGIN",
+      description: `Connexion réussie à l'espace ${space === "etudiant" ? "Étudiant" : space === "entreprise" ? "Entreprise" : "Université"}.`,
     });
 
     // La destination dépend du PROFIL RÉEL (Admin RH vs Tuteur, Admin École vs

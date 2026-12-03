@@ -121,7 +121,7 @@ export function AdminEtabShell({
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
-      router.push("/auth");
+      window.location.assign("/auth");
       router.refresh();
     }
   };

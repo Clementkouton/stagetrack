@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { getSessionUser } from "@/lib/session";
 import { EntrepriseShell } from "@/components/entreprise/shell";
+import { MaintenanceScreen } from "@/components/system/maintenance-screen";
+import { getSystemConfig } from "@/lib/system-config";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +16,13 @@ export const metadata: Metadata = {
 };
 
 export default async function EntrepriseLayout({ children }: { children: React.ReactNode }) {
+  // Mode maintenance activé depuis la console admin stagetrack-admin :
+  // l'écran de maintenance remplace tout le contenu de l'espace.
+  const { maintenanceMode, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return <MaintenanceScreen message={maintenanceMessage} />;
+  }
+
   // Le proxy protège déjà les routes ; ce garde-fou couvre les rechargements directs.
   const user = await getSessionUser();
   if (!user || user.role !== "COMPANY" || !user.teamMember) {

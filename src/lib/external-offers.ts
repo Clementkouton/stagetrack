@@ -12,6 +12,7 @@
  * API est indisponible — la page d'offres ne casse jamais à cause du réseau.
  */
 import { compatScore } from "@/lib/etudiant-format";
+import { getSystemConfig } from "@/lib/system-config";
 
 /** Shape d'une carte d'offre (identique à `OfferCardItem`). */
 export interface ExternalOfferCardItem {
@@ -222,9 +223,13 @@ async function fetchArbeitnow(student: StudentForScoring): Promise<ExternalOffer
 /**
  * Agrège les offres externes (Remotive + Arbeitnow) et les trie par score
  * de compatibilité décroissant. Ne lève jamais : renvoie [] si les deux
- * sources sont indisponibles.
+ * sources sont indisponibles. La source est également DÉSACTIVÉE ([]) tant
+ * que la console admin (stagetrack-admin) garde externalOffersEnabled = false,
+ * ainsi que pendant une maintenance.
  */
 export async function fetchExternalOffers(student: StudentForScoring): Promise<ExternalOfferCardItem[]> {
+  const { externalOffersEnabled, maintenanceMode } = await getSystemConfig();
+  if (!externalOffersEnabled || maintenanceMode) return [];
   const [remotive, arbeitnow] = await Promise.all([
     fetchRemotive(student).catch(() => [] as ExternalOfferCardItem[]),
     fetchArbeitnow(student).catch(() => [] as ExternalOfferCardItem[]),

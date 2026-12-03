@@ -171,31 +171,31 @@ export function AudienceTabs() {
         />
 
         <Reveal delay={0.12} className="mt-12">
-          <Tabs defaultValue={AUDIENCES[0].id} className="w-full">
-            <TabsList className="mx-auto flex h-auto w-full max-w-2xl flex-col gap-1 rounded-2xl border border-slate-200/80 bg-slate-50 p-1.5 sm:flex-row sm:gap-0">
+          <Tabs defaultValue={AUDIENCES[0].id} className="w-full min-w-0">
+            <TabsList className="mx-auto grid h-auto w-full max-w-3xl grid-cols-1 gap-1.5 rounded-2xl border border-slate-200/80 bg-slate-50 p-1.5 md:grid-cols-3">
               {AUDIENCES.map((tab) => (
                 <TabsTrigger
                   key={tab.id}
                   value={tab.id}
-                  className="h-11 flex-1 gap-2 rounded-xl px-3 text-[13px] font-semibold data-[state=active]:bg-white data-[state=active]:text-brand data-[state=active]:shadow-sm sm:text-[13px]"
+                  className="h-auto min-h-[44px] w-full justify-center gap-2 whitespace-normal rounded-xl px-3 py-2.5 text-center text-[13px] font-semibold leading-tight data-[state=active]:bg-white data-[state=active]:text-brand data-[state=active]:shadow-sm"
                 >
-                  <tab.icon size={16} />
-                  {tab.label}
+                  <tab.icon size={16} className="shrink-0" />
+                  <span>{tab.label}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
 
             {AUDIENCES.map((tab) => (
-              <TabsContent key={tab.id} value={tab.id} className="mt-8">
+              <TabsContent key={tab.id} value={tab.id} className="mt-8 w-full min-w-0">
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid items-center gap-8 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-brand-50/50 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10"
+                  className="grid items-center gap-8 rounded-3xl border border-slate-200/80 bg-gradient-to-br from-slate-50 via-white to-brand-50/50 p-5 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10"
                 >
                   {/* Texte + fonctionnalités */}
-                  <div>
-                    <h3 className="text-2xl font-bold tracking-tight text-ink sm:text-[1.7rem]">
+                  <div className="min-w-0">
+                    <h3 className="text-xl font-bold tracking-tight text-ink sm:text-[1.7rem]">
                       {tab.title}
                     </h3>
                     <p className="mt-3 text-pretty text-[15px] leading-relaxed text-body">
@@ -215,17 +215,17 @@ export function AudienceTabs() {
                     </ul>
                     <a
                       href={tab.ctaHref}
-                      className="mt-7 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark"
+                      className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3 text-[13px] font-semibold text-white shadow-md shadow-brand/20 transition-colors hover:bg-brand-dark sm:w-auto"
                     >
-                      <IconSparkles size={16} />
+                      <IconSparkles size={16} className="shrink-0" />
                       {tab.cta}
                     </a>
                   </div>
 
                   {/* Visuel */}
-                  <div className="rounded-2xl border border-slate-200/60 bg-slate-50/60 p-4 sm:p-5">
+                  <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/60 bg-slate-50/60 p-4 sm:p-5">
                     <div className="mb-3 flex items-center gap-2">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gold/10 text-gold-dark">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold-dark">
                         <tab.icon size={15} />
                       </span>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-700">

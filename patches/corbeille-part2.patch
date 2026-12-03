@@ -1,0 +1,295 @@
+diff --git a/src/app/entreprise/actions.ts b/src/app/entreprise/actions.ts
+index 70c74ff..c6b501a 100644
+--- a/src/app/entreprise/actions.ts
++++ b/src/app/entreprise/actions.ts
+@@ -88,8 +88,8 @@ async function requireCompanyScope(): Promise<CompanyGuard | null> {
+ async function internInScope(internId: string): Promise<CompanyGuard | null> {
+   const guard = await requireCompanyScope();
+   if (!guard) return null;
+-  const intern = await db.intern.findUnique({
+-    where: { id: internId },
++  const intern = await db.intern.findFirst({
++    where: { id: internId, deletedAt: null },
+     select: { companyId: true, tutorId: true },
+   });
+   if (!intern || intern.companyId !== guard.companyId) return null;
+@@ -115,8 +115,8 @@ async function companyEntityInScope(
+ async function internInCompany(internId: string): Promise<CompanyGuard | null> {
+   const guard = await requireCompanyScope();
+   if (!guard) return null;
+-  const intern = await db.intern.findUnique({
+-    where: { id: internId },
++  const intern = await db.intern.findFirst({
++    where: { id: internId, deletedAt: null },
+     select: { companyId: true },
+   });
+   if (!intern || intern.companyId !== guard.companyId) return null;
+@@ -229,7 +229,7 @@ export async function createOffer(input: OfferInput): Promise<ActionResult> {
+ 
+ export async function updateOfferStatus(offerId: string, status: "PUBLIEE" | "BROUILLON" | "POURVUE"): Promise<ActionResult> {
+   try {
+-    const offer = await db.offer.findUnique({ where: { id: offerId }, select: { companyId: true } });
++    const offer = await db.offer.findFirst({ where: { id: offerId, deletedAt: null }, select: { companyId: true } });
+     const guard = offer ? await companyEntityInScope(offer) : null;
+     if (!guard || !guard.isAdmin) return { ok: false, error: "Offre hors de votre périmètre ou action réservée au responsable RH." };
+     await db.offer.update({ where: { id: offerId }, data: { status } });
+@@ -242,7 +242,7 @@ export async function updateOfferStatus(offerId: string, status: "PUBLIEE" | "BR
+ 
+ export async function deleteOffer(offerId: string): Promise<ActionResult> {
+   try {
+-    const offer = await db.offer.findUnique({ where: { id: offerId }, select: { companyId: true } });
++    const offer = await db.offer.findFirst({ where: { id: offerId, deletedAt: null }, select: { companyId: true } });
+     const guard = offer ? await companyEntityInScope(offer) : null;
+     if (!guard || !guard.isAdmin) return { ok: false, error: "Offre hors de votre périmètre ou action réservée au responsable RH." };
+     const used = await db.candidature.count({ where: { offerId } });
+@@ -482,7 +482,7 @@ export async function toggleOnboardingItem(internId: string, itemIndex: number,
+   const guard = await internInScope(internId);
+   if (!guard) return { ok: false, error: "Stagiaire hors de votre périmètre." };
+   try {
+-    const intern = await db.intern.findUnique({ where: { id: internId } });
++    const intern = await db.intern.findFirst({ where: { id: internId, deletedAt: null } });
+     if (!intern) return { ok: false, error: "Stagiaire introuvable." };
+     const items = intern.onboarding.split("\n").filter(Boolean);
+     if (itemIndex < 0 || itemIndex >= items.length) return { ok: false, error: "Élément de checklist introuvable." };
+@@ -787,7 +787,7 @@ export async function generateAttestation(internId: string): Promise<ActionResul
+   const guard = await internInScope(internId);
+   if (!guard) return { ok: false, error: "Stagiaire hors de votre périmètre." };
+   try {
+-    const intern = await db.intern.findUnique({ where: { id: internId }, include: { attestation: true } });
++    const intern = await db.intern.findFirst({ where: { id: internId, deletedAt: null }, include: { attestation: true } });
+     if (!intern) return { ok: false, error: "Stagiaire introuvable." };
+     if (intern.attestation) {
+       return { ok: true, data: { reference: intern.attestation.reference, content: intern.attestation.content, attestationId: intern.attestation.id } };
+@@ -861,8 +861,8 @@ export async function saveEvaluation(input: EvaluationInput): Promise<ActionResu
+     // Évaluation finalisée → notification étudiant + Maître de Mémoire (non bloquante).
+     if (input.finalized) {
+       const parties = await getInternPartyUserIds(input.internId);
+-      const intern = await db.intern.findUnique({
+-        where: { id: input.internId },
++      const intern = await db.intern.findFirst({
++        where: { id: input.internId, deletedAt: null },
+         select: { name: true, position: true },
+       });
+       if (parties.studentUserId) {
+@@ -1082,7 +1082,7 @@ export async function removeTeamMember(memberId: string): Promise<ActionResult>
+     if (!member || member.companyId !== guard.companyId) {
+       return { ok: false, error: "Membre hors de votre société." };
+     }
+-    const assigned = await db.intern.count({ where: { tutorId: memberId } });
++    const assigned = await db.intern.count({ where: { tutorId: memberId, deletedAt: null } });
+     if (assigned > 0) return { ok: false, error: "Ce tuteur supervise des stagiaires actifs : réassignez-les avant de le retirer." };
+     await db.teamMember.delete({ where: { id: memberId } });
+     revalidateAll();
+@@ -1150,8 +1150,8 @@ export async function createInternshipAmendment(input: AmendmentInput): Promise<
+       },
+     });
+     // Déclencheur e-mail — visa du Chef de Département (non bloquant).
+-    const intern = await db.intern.findUnique({
+-      where: { id: input.internshipId },
++    const intern = await db.intern.findFirst({
++      where: { id: input.internshipId, deletedAt: null },
+       select: { name: true, company: { select: { name: true } } },
+     });
+     const chef = await getChefEmailForIntern(input.internshipId);
+@@ -1205,8 +1205,8 @@ export async function reportInternshipIncident(
+   const reportedByName = sessionUser.fullName;
+ 
+   try {
+-    const intern = await db.intern.findUnique({
+-      where: { id: internshipId },
++    const intern = await db.intern.findFirst({
++      where: { id: internshipId, deletedAt: null },
+       select: { name: true, universityId: true, company: { select: { name: true } } },
+     });
+     if (!intern) return { ok: false, error: "Stagiaire introuvable." };
+diff --git a/src/app/entreprise/candidatures/page.tsx b/src/app/entreprise/candidatures/page.tsx
+index bcbf3ed..ab28cc3 100644
+--- a/src/app/entreprise/candidatures/page.tsx
++++ b/src/app/entreprise/candidatures/page.tsx
+@@ -27,7 +27,7 @@ export default async function EntrepriseCandidaturesPage() {
+       orderBy: { createdAt: "desc" },
+       include: { offer: { select: { title: true } } },
+     }),
+-    db.offer.findMany({ where: { companyId }, select: { id: true, title: true }, orderBy: { createdAt: "desc" } }),
++    db.offer.findMany({ where: { companyId, deletedAt: null }, select: { id: true, title: true }, orderBy: { createdAt: "desc" } }),
+     db.teamMember.findMany({ where: { companyId, active: true }, select: { id: true, name: true, role: true } }),
+   ]);
+ 
+diff --git a/src/app/entreprise/dashboard/page.tsx b/src/app/entreprise/dashboard/page.tsx
+index 9421723..9b826fe 100644
+--- a/src/app/entreprise/dashboard/page.tsx
++++ b/src/app/entreprise/dashboard/page.tsx
+@@ -59,9 +59,9 @@ export default async function EntrepriseDashboardPage() {
+   const internWhere = await getEntrepriseInternWhere();
+ 
+   const [offersPUBLIEE, candidaturesTotal, internsACTIF, conventionsEN_ATTENTE] = await Promise.all([
+-    db.offer.count({ where: { companyId, status: "PUBLIEE" } }),
++    db.offer.count({ where: { companyId, status: "PUBLIEE", deletedAt: null } }),
+     db.candidature.count({ where: { companyId } }),
+-    db.intern.count({ where: { ...internWhere, status: "ACTIF" } }),
++    db.intern.count({ where: { ...internWhere, status: "ACTIF", deletedAt: null } }),
+     db.convention.count({ where: { companyId, status: "EN_ATTENTE" } }),
+   ]);
+ 
+diff --git a/src/app/entreprise/documents/page.tsx b/src/app/entreprise/documents/page.tsx
+index 719bc5e..4142564 100644
+--- a/src/app/entreprise/documents/page.tsx
++++ b/src/app/entreprise/documents/page.tsx
+@@ -18,7 +18,7 @@ export default async function EntrepriseDocumentsPage() {
+       include: { intern: { select: { universityId: true } } },
+     }),
+     db.intern.findMany({
+-      where: { ...internWhere, status: "TERMINE" },
++      where: { ...internWhere, status: "TERMINE", deletedAt: null },
+       orderBy: { endDate: "desc" },
+       include: { attestation: true },
+     }),
+diff --git a/src/app/entreprise/historique/page.tsx b/src/app/entreprise/historique/page.tsx
+index 16489f6..8da3e74 100644
+--- a/src/app/entreprise/historique/page.tsx
++++ b/src/app/entreprise/historique/page.tsx
+@@ -23,7 +23,7 @@ export default async function EntrepriseHistoriquePage({
+ 
+   const [offers, interns] = await Promise.all([
+     db.offer.findMany({
+-      where: { companyId, ...academicYearWhere(selectedYear) },
++      where: { companyId, deletedAt: null, ...academicYearWhere(selectedYear) },
+       orderBy: { createdAt: "desc" },
+       include: {
+         _count: { select: { candidatures: true } },
+@@ -31,7 +31,7 @@ export default async function EntrepriseHistoriquePage({
+       },
+     }),
+     db.intern.findMany({
+-      where: { companyId, status: "TERMINE", ...academicYearWhere(selectedYear) },
++      where: { companyId, status: "TERMINE", ...academicYearWhere(selectedYear), deletedAt: null },
+       orderBy: { endDate: "desc" },
+       include: {
+         evaluation: {
+diff --git a/src/app/entreprise/layout.tsx b/src/app/entreprise/layout.tsx
+index 12e4c17..9f7ea10 100644
+--- a/src/app/entreprise/layout.tsx
++++ b/src/app/entreprise/layout.tsx
+@@ -33,8 +33,8 @@ export default async function EntrepriseLayout({ children }: { children: React.R
+   // Isolation stricte : le Tuteur / Maître de Stage dispose du dossier /tuteur.
+   if (!isAdmin) redirect("/tuteur/dashboard");
+ 
+-  const company = await db.company.findUnique({
+-    where: { id: user.teamMember.companyId },
++  const company = await db.company.findFirst({
++    where: { id: user.teamMember.companyId, deletedAt: null },
+     select: { name: true, logoUrl: true },
+   });
+ 
+diff --git a/src/app/entreprise/offres/page.tsx b/src/app/entreprise/offres/page.tsx
+index 928d464..892dc9c 100644
+--- a/src/app/entreprise/offres/page.tsx
++++ b/src/app/entreprise/offres/page.tsx
+@@ -13,7 +13,7 @@ export default async function EntrepriseOffersPage({
+   const companyId = await getEntrepriseCompanyId();
+   const [offers, partnerships] = await Promise.all([
+     db.offer.findMany({
+-      where: { companyId },
++      where: { companyId, deletedAt: null }, // Corbeille stagetrack-admin
+       orderBy: { createdAt: "desc" },
+       include: {
+         _count: { select: { candidatures: true } },
+diff --git a/src/app/entreprise/parametres/page.tsx b/src/app/entreprise/parametres/page.tsx
+index 4440f13..372f62c 100644
+--- a/src/app/entreprise/parametres/page.tsx
++++ b/src/app/entreprise/parametres/page.tsx
+@@ -19,7 +19,7 @@ export default async function EntrepriseParametresPage() {
+ 
+   const companyId = await getEntrepriseCompanyId();
+   const [company, team] = await Promise.all([
+-    db.company.findUnique({ where: { id: companyId } }),
++    db.company.findFirst({ where: { id: companyId, deletedAt: null } }),
+     db.teamMember.findMany({ where: { companyId }, orderBy: [{ role: "asc" }, { name: "asc" }] }),
+   ]);
+ 
+diff --git a/src/app/etablissement/actions.ts b/src/app/etablissement/actions.ts
+index 4567088..4022618 100644
+--- a/src/app/etablissement/actions.ts
++++ b/src/app/etablissement/actions.ts
+@@ -923,8 +923,8 @@ export async function assignThesisSupervisor(internId: string, supervisorMemberI
+   const ctx = guard as EtablissementContext;
+ 
+   try {
+-    const intern = await db.intern.findUnique({
+-      where: { id: internId },
++    const intern = await db.intern.findFirst({
++      where: { id: internId, deletedAt: null },
+       select: { id: true, departmentId: true },
+     });
+     if (!intern || intern.departmentId !== ctx.departmentId) {
+@@ -946,8 +946,8 @@ export async function assignThesisSupervisor(internId: string, supervisorMemberI
+ 
+     // Déclencheur 9 : notification croisée Étudiant ↔ Maître de Mémoire (non bloquant).
+     if (supervisorMemberId) {
+-      const detail = await db.intern.findUnique({
+-        where: { id: internId },
++      const detail = await db.intern.findFirst({
++        where: { id: internId, deletedAt: null },
+         select: {
+           name: true,
+           email: true,
+@@ -1013,8 +1013,8 @@ async function requireSupervisor(): Promise<ActionResult<undefined> | Etablissem
+ 
+ /** Garde-fou : le stage doit être encadré par le Maître de Mémoire connecté. */
+ async function supervisedInternInScope(internId: string, memberId: string): Promise<boolean> {
+-  const intern = await db.intern.findUnique({
+-    where: { id: internId },
++  const intern = await db.intern.findFirst({
++    where: { id: internId, deletedAt: null },
+     select: { thesisSupervisorId: true },
+   });
+   return intern?.thesisSupervisorId === memberId;
+@@ -1030,7 +1030,7 @@ export async function approveThesisTopic(internId: string, note?: string): Promi
+     return { ok: false, error: "Ce mémoire n'est pas sous votre encadrement." };
+   }
+   try {
+-    const intern = await db.intern.findUnique({ where: { id: internId }, select: { thesisStatus: true } });
++    const intern = await db.intern.findFirst({ where: { id: internId, deletedAt: null }, select: { thesisStatus: true } });
+     if (!intern) return { ok: false, error: "Stage introuvable." };
+     if (intern.thesisStatus === "READY_TO_DEFEND") {
+       return { ok: false, error: "Le Bon à Soutenir est déjà délivré pour ce mémoire." };
+@@ -1082,7 +1082,7 @@ export async function deliverReadyToDefend(internId: string): Promise<ActionResu
+     return { ok: false, error: "Ce mémoire n'est pas sous votre encadrement." };
+   }
+   try {
+-    const intern = await db.intern.findUnique({ where: { id: internId }, select: { thesisStatus: true } });
++    const intern = await db.intern.findFirst({ where: { id: internId, deletedAt: null }, select: { thesisStatus: true } });
+     if (!intern) return { ok: false, error: "Stage introuvable." };
+     if (intern.thesisStatus === "READY_TO_DEFEND") {
+       return { ok: false, error: "Le Bon à Soutenir est déjà délivré." };
+@@ -1100,8 +1100,8 @@ export async function deliverReadyToDefend(internId: string): Promise<ActionResu
+       },
+     });
+     // Déclencheur e-mail ⑤ — « Bon à Soutenir » → étudiant + Chef de Département (non bloquant).
+-    const full = await db.intern.findUnique({
+-      where: { id: internId },
++    const full = await db.intern.findFirst({
++      where: { id: internId, deletedAt: null },
+       select: {
+         thesisTitle: true,
+         student: { select: { user: { select: { id: true, email: true, fullName: true } } } },
+@@ -1224,7 +1224,7 @@ export async function createPartnership(companyId: string, agreementTitle: strin
+   if (title.length < 6) return { ok: false, error: "Le titre de l'accord-cadre est requis (6 caractères minimum)." };
+ 
+   try {
+-    const company = await db.company.findUnique({ where: { id: companyId }, select: { id: true, name: true } });
++    const company = await db.company.findFirst({ where: { id: companyId, deletedAt: null }, select: { id: true, name: true } });
+     if (!company) return { ok: false, error: "Entreprise introuvable." };
+ 
+     await db.universityCompanyPartnership.upsert({
+@@ -1385,8 +1385,8 @@ export async function grantPvVisa(internId: string): Promise<ActionResult> {
+   const ctx = guard as EtablissementContext;
+ 
+   try {
+-    const intern = await db.intern.findUnique({
+-      where: { id: internId },
++    const intern = await db.intern.findFirst({
++      where: { id: internId, deletedAt: null },
+       select: {
+         id: true,
+         name: true,

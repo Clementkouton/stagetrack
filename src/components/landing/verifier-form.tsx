@@ -25,7 +25,7 @@ export function VerifierForm() {
     }
     setError(null);
     setPending(true);
-    router.push(`/verifier/${encodeURIComponent(normalized)}`);
+    window.location.assign(`/verifier/${encodeURIComponent(normalized)}`);
   };
 
   return (

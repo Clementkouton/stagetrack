@@ -21,7 +21,10 @@ import type { Offer, Prisma } from "@prisma/client";
 
 const LANDING_OFFERS_DISPLAY = 6;
 
-/** Include Prisma complet d'une carte d'offre publique. */
+/** Catalogue public : uniquement les offres publiées, non signalées et non mises à la corbeille. */
+const PUBLIC_OFFER_WHERE = { status: "PUBLIEE", isFlagged: false, deletedAt: null } satisfies Prisma.OfferWhereInput;
+
+/** Include Prisma complet d'une carte d'offre publique (entreprise active uniquement). */
 const offerInclude = {
   company: { select: { id: true, name: true, city: true, logoUrl: true, website: true } },
   exclusiveUniversity: { select: { acronym: true } },
@@ -115,21 +118,22 @@ export async function loadLandingData(): Promise<LandingData> {
   try {
     const [offersCount, companiesCount, universitiesCount, studentsCount, activeInternshipsCount] =
       await Promise.all([
-        db.offer.count({ where: { status: "PUBLIEE" } }),
-        db.company.count(),
-        db.universityProfile.count(),
+        db.offer.count({ where: PUBLIC_OFFER_WHERE }),
+        db.company.count({ where: { deletedAt: null } }),
+        db.universityProfile.count({ where: { deletedAt: null } }),
         db.studentProfile.count(),
-        db.intern.count({ where: { status: "ACTIF" } }),
+        db.intern.count({ where: { status: "ACTIF", deletedAt: null } }),
       ]);
 
     const [localOffers, companies, universities] = await Promise.all([
       db.offer.findMany({
-        where: { status: "PUBLIEE" },
+        where: PUBLIC_OFFER_WHERE,
         include: offerInclude,
         orderBy: { createdAt: "desc" },
         take: LANDING_OFFERS_DISPLAY,
       }),
       db.company.findMany({
+        where: { deletedAt: null },
         orderBy: { createdAt: "desc" },
         take: 12,
         select: {
@@ -142,13 +146,14 @@ export async function loadLandingData(): Promise<LandingData> {
           website: true,
           _count: {
             select: {
-              offers: { where: { status: "PUBLIEE" } },
-              interns: true,
+              offers: { where: { status: "PUBLIEE", deletedAt: null } },
+              interns: { where: { deletedAt: null } },
             },
           },
         },
       }),
       db.universityProfile.findMany({
+        where: { deletedAt: null },
         orderBy: { createdAt: "asc" },
         take: 12,
         select: { id: true, name: true, acronym: true, city: true, logoUrl: true },
@@ -227,12 +232,12 @@ export async function loadAllPublicOffers(): Promise<PublicOffersData> {
   try {
     const [localOffers, totalLocal] = await Promise.all([
       db.offer.findMany({
-        where: { status: "PUBLIEE" },
+        where: PUBLIC_OFFER_WHERE,
         include: offerInclude,
         orderBy: { createdAt: "desc" },
         take: 300,
       }),
-      db.offer.count({ where: { status: "PUBLIEE" } }),
+      db.offer.count({ where: PUBLIC_OFFER_WHERE }),
     ]);
     const offers = localOffers.map(toLandingItem);
     // Les externes complètent toujours le catalogue (badgées « Offre externe »).
@@ -254,7 +259,7 @@ export async function loadAllPublicOffers(): Promise<PublicOffersData> {
 export async function loadOfferDetail(id: string): Promise<LandingOfferItem | null> {
   try {
     const offer = await db.offer.findFirst({
-      where: { id, status: "PUBLIEE" },
+      where: { id, ...PUBLIC_OFFER_WHERE },
       include: offerInclude,
     });
     return offer ? toLandingItem(offer) : null;
@@ -275,7 +280,7 @@ export async function loadSimilarOffers(
   try {
     const similars = await db.offer.findMany({
       where: {
-        status: "PUBLIEE",
+        ...PUBLIC_OFFER_WHERE,
         id: { not: current.id },
         OR: [{ sector: current.sector }, { city: current.city }],
       },

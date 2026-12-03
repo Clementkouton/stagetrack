@@ -31,11 +31,12 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-/* Chargement indépendant du rendu : Next 16 déduit generateMetadata de la page. */
+/* Chargement indépendant du rendu : Next 16 déduit generateMetadata de la page.
+   Entreprise mise à la corbeille (soft delete stagetrack-admin) → 404. */
 async function loadCompany(id: string) {
   try {
-    return await db.company.findUnique({
-      where: { id },
+    return await db.company.findFirst({
+      where: { id, deletedAt: null },
       select: {
         id: true,
         name: true,
@@ -47,8 +48,8 @@ async function loadCompany(id: string) {
         createdAt: true,
         _count: {
           select: {
-            offers: { where: { status: "PUBLIEE" } },
-            interns: true,
+            offers: { where: { status: "PUBLIEE", deletedAt: null } },
+            interns: { where: { deletedAt: null } },
           },
         },
       },
@@ -62,7 +63,7 @@ async function loadCompany(id: string) {
 async function loadCompanyOffers(companyId: string): Promise<LandingOfferItem[]> {
   try {
     const offers = await db.offer.findMany({
-      where: { companyId, status: "PUBLIEE" },
+      where: { companyId, status: "PUBLIEE", isFlagged: false, deletedAt: null },
       include: {
         company: { select: { id: true, name: true, city: true, logoUrl: true, website: true } },
         exclusiveUniversity: { select: { acronym: true } },

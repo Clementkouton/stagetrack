@@ -208,7 +208,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
                 try {
                   await fetch("/api/auth/logout", { method: "POST" });
                 } finally {
-                  router.push("/auth");
+                  window.location.assign("/auth");
                   router.refresh();
                 }
               })();

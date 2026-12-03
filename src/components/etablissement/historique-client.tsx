@@ -73,7 +73,7 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
 
   const changeYear = (year: string) => {
     startTransition(() => {
-      router.push(year === "ALL" ? "/etablissement/historique" : `/etablissement/historique?annee=${year}`);
+      window.location.assign(year === "ALL" ? "/etablissement/historique" : `/etablissement/historique?annee=${year}`);
     });
   };
 

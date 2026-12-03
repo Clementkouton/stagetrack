@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { getSessionDemoStudent } from "@/lib/etudiant-seed";
 import { getStudentAlerts, type StudentAlert } from "@/lib/etudiant-data";
 import { EtudiantShell, type ShellStudent } from "@/components/etudiant/shell";
+import { MaintenanceScreen } from "@/components/system/maintenance-screen";
+import { getSystemConfig } from "@/lib/system-config";
 
 export const dynamic = "force-dynamic";
 
@@ -70,6 +72,13 @@ async function loadShellData(): Promise<ShellData> {
 }
 
 export default async function EtudiantLayout({ children }: { children: React.ReactNode }) {
+  // Mode maintenance activé depuis la console admin stagetrack-admin :
+  // l'écran de maintenance remplace tout le contenu de l'espace.
+  const { maintenanceMode, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return <MaintenanceScreen message={maintenanceMessage} />;
+  }
+
   const data = await loadShellData();
 
   if (!data.ok || !data.student) {

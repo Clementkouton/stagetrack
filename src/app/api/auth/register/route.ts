@@ -16,6 +16,8 @@ import {
   universitySignupSchema,
 } from "@/lib/auth-schemas";
 import { sendWelcomeEmail } from "@/lib/mailer";
+import { getSystemConfig } from "@/lib/system-config";
+import { logActivity } from "@/lib/activity-logger";
 import {
   RATE_LIMITS,
   clientIpOf,
@@ -38,6 +40,13 @@ const ONBOARDING_BY_SPACE = {
 } as const;
 
 export async function POST(request: NextRequest) {
+  // Mode maintenance activé depuis la console admin stagetrack-admin :
+  // toute nouvelle inscription est refusée avec le message officiel.
+  const { maintenanceMode, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return NextResponse.json({ ok: false, error: maintenanceMessage }, { status: 503 });
+  }
+
   /* ------------ Anti-abus : 5 inscriptions maximum / heure / IP ------------ */
   const rate = hitRateLimit(
     registerKey(clientIpOf(request)),
@@ -106,6 +115,15 @@ export async function POST(request: NextRequest) {
         select: { id: true },
       });
       await setSessionCookie({ ...user, role: "STUDENT" });
+      // Journal d'activité partagé (console admin stagetrack-admin) — inscription étudiant.
+      void logActivity({
+        category: "STUDENT",
+        actorUserId: user.id,
+        actorName: user.fullName,
+        actorEmail: user.email,
+        action: "ACCOUNT_CREATED",
+        description: `Nouveau compte étudiant inscrit (${institution}, matricule ${matricule}).`,
+      });
       // Déclencheur 1 : e-mail de bienvenue avec rappel du matricule (non bloquant).
       void sendWelcomeEmail({
         to: user.email,
@@ -155,6 +173,15 @@ export async function POST(request: NextRequest) {
         select: { id: true },
       });
       await setSessionCookie({ ...user, role: "COMPANY" });
+      // Journal d'activité partagé — inscription entreprise.
+      void logActivity({
+        category: "COMPANY_ADMIN",
+        actorUserId: user.id,
+        actorName: user.fullName,
+        actorEmail: user.email,
+        action: "ACCOUNT_CREATED",
+        description: `Nouvelle entreprise inscrite : ${companyName} (secteur ${data.sector}, ${data.city}).`,
+      });
       // Déclencheur 1 : e-mail de bienvenue entreprise (non bloquant).
       void sendWelcomeEmail({
         to: user.email,
@@ -198,6 +225,15 @@ export async function POST(request: NextRequest) {
       select: { id: true },
     });
     await setSessionCookie({ ...user, role: "UNIVERSITY", memberRole: "ADMIN_SCHOOL" });
+    // Journal d'activité partagé — inscription établissement.
+    void logActivity({
+      category: "UNIVERSITY_ADMIN",
+      actorUserId: user.id,
+      actorName: user.fullName,
+      actorEmail: user.email,
+      action: "ACCOUNT_CREATED",
+      description: `Nouvel établissement inscrit : ${data.institutionName.trim()} (${acronym}).`,
+    });
     // Déclencheur 1 : e-mail de bienvenue établissement (non bloquant).
     void sendWelcomeEmail({
       to: user.email,

@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { GlobalBanner } from "@/components/system/global-banner";
+import { getSystemConfig } from "@/lib/system-config";
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://stagetrack.bj"),
@@ -49,11 +57,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Bannière institutionnelle pilotée en temps réel depuis la console admin
+  // stagetrack-admin (lecture dynamique : jamais figée au build).
+  const systemConfig = await getSystemConfig();
+  const bannerText =
+    systemConfig.globalBannerActive && systemConfig.globalBannerText
+      ? systemConfig.globalBannerText
+      : null;
+
   return (
     <html lang="fr" className="h-full scroll-smooth antialiased" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -67,6 +83,7 @@ export default function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="min-h-full bg-white font-sans text-ink antialiased">
+        {bannerText && <GlobalBanner text={bannerText} />}
         {children}
         <Toaster />
       </body>

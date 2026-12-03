@@ -30,7 +30,7 @@ async function loadOffers(): Promise<{ ok: true; payload: OffersPayload } | { ok
     const now = new Date();
     const [offers, myCandidatures, externalOffers] = await Promise.all([
       db.offer.findMany({
-        where: { status: "PUBLIEE" },
+        where: { status: "PUBLIEE", isFlagged: false },
         include: {
           company: { select: { name: true, city: true, website: true } },
           exclusiveUniversity: { select: { acronym: true, name: true } },

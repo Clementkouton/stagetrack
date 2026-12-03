@@ -38,6 +38,7 @@ export default async function Home() {
           offers={data.offers}
           totalOffers={data.stats.offers}
           studentAuthed={studentAuthed}
+          stats={data.stats}
         />
         <SocialProof stats={data.stats} />
         <PartnersSection companies={data.companies} universities={data.universities} />

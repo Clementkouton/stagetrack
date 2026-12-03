@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { IconArrowLeft, IconCircleCheck } from "@tabler/icons-react";
 import { AuthFlowFromQuery } from "@/components/auth/auth-page-client";
+import { MaintenanceScreen } from "@/components/system/maintenance-screen";
+import { getSystemConfig } from "@/lib/system-config";
 
 export const metadata: Metadata = {
   title: "Connexion & Inscription — StageTrack",
@@ -42,7 +44,14 @@ function AuthFallback() {
   );
 }
 
-export default function AuthPage() {
+export default async function AuthPage() {
+  // Mode maintenance activé depuis la console admin : l'écran de maintenance
+  // remplace entièrement le flux de connexion / inscription.
+  const { maintenanceMode, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return <MaintenanceScreen message={maintenanceMessage} />;
+  }
+
   return (
     <div className="flex min-h-screen bg-white">
       {/* Panneau de marque — desktop uniquement */}

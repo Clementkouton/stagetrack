@@ -12,6 +12,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { getEtablissementContext } from "@/lib/etablissement-data";
 import { createNotification } from "@/lib/notifications";
+import { logActivity } from "@/lib/activity-logger";
 import {
   sendDefenseConvocation,
   sendDefenseGradePublished,
@@ -97,6 +98,16 @@ export async function validateDefenseDossier(internshipId: string): Promise<Acti
       where: { id: internshipId },
       data: { defenseStatus: "VALIDATED_FOR_JURY", departmentRemark: null },
     });
+    // Journal d'activité partagé (console admin stagetrack-admin) — validation pédagogique du dossier.
+    void logActivity({
+      category: "HEAD_OF_DEPT",
+      actorUserId: null,
+      actorName: chef.memberName,
+      action: "DEFENSE_DOSSIER_VALIDATED",
+      description: `Dossier de soutenance validé par ${chef.memberName} (Chef de Département) — stage ${intern.name} (${intern.position}) prêt pour la programmation.`,
+      targetType: "Intern",
+      targetId: internshipId,
+    });
     revalidateSoutenances();
     return { ok: true };
   } catch {
@@ -181,6 +192,16 @@ export async function scheduleDefense(input: ScheduleDefenseInput): Promise<Acti
         juryExaminer: examiner,
         departmentRemark: null,
       },
+    });
+    // Journal d'activité partagé — programmation de la soutenance.
+    void logActivity({
+      category: "HEAD_OF_DEPT",
+      actorUserId: null,
+      actorName: chef.memberName,
+      action: "DEFENSE_SCHEDULED",
+      description: `Soutenance programmée par ${chef.memberName} (Chef de Département) pour ${intern.name} : ${defenseDate.toLocaleString("fr-FR")}, salle ${room}, jury : ${president} (Président) / ${examiner} (Examinateur) / ${supervisorName} (Rapporteur).`,
+      targetType: "Intern",
+      targetId: input.internshipId,
     });
 
     const thesisTitle = intern.thesisTitle ?? intern.position;

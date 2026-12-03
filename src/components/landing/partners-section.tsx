@@ -156,7 +156,7 @@ export function PartnersSection({
 
         {/* Entreprises inscrites */}
         {companies.length > 0 ? (
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             {companies.map((company, index) => (
               <CompanyCard key={company.id} company={company} index={index} />
             ))}
@@ -189,26 +189,29 @@ export function PartnersSection({
 
         {/* Universités & instituts partenaires */}
         {universities.length > 0 && (
-          <>
-            <Reveal className="mt-16">
-              <div className="flex items-center justify-center gap-2.5">
-                <IconSchool size={18} className="text-gold-dark" />
+          <div className="w-full min-w-0">
+            <Reveal className="mt-12 sm:mt-16">
+              <div className="flex flex-wrap items-center justify-center gap-2 text-center">
+                <IconSchool size={18} className="shrink-0 text-gold-dark" />
                 <h3 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
                   Universités &amp; Instituts partenaires
                 </h3>
               </div>
-              <p className="mt-2 text-center text-[13px] text-body">
+              <p className="mx-auto mt-2 max-w-2xl text-center text-[13px] leading-relaxed text-body">
                 Direction des Stages, chefs de département et maîtres de mémoire suivent leurs
                 cohortes en temps réel sur StageTrack.
               </p>
             </Reveal>
-            <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid w-full min-w-0 grid-cols-1 gap-3.5 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               {universities.map((university, index) => (
-                <UniversityCard key={university.id} university={university} index={index} />
+                <div key={university.id} className="min-w-0">
+                  <UniversityCard university={university} index={index} />
+                </div>
               ))}
             </div>
-          </>
+          </div>
         )}
+
       </div>
     </section>
   );

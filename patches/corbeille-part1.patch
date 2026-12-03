@@ -1,0 +1,203 @@
+diff --git a/src/app/actions/academic-messages.ts b/src/app/actions/academic-messages.ts
+index 150761b..1df5cb6 100644
+--- a/src/app/actions/academic-messages.ts
++++ b/src/app/actions/academic-messages.ts
+@@ -64,8 +64,8 @@ async function requirePrivateActor(
+     return { ok: false, error: "Accès réservé à l'encadrement académique." };
+   }
+ 
+-  const intern = await db.intern.findUnique({
+-    where: { id: internshipId },
++  const intern = await db.intern.findFirst({
++    where: { id: internshipId, deletedAt: null },
+     select: {
+       id: true,
+       position: true,
+@@ -113,9 +113,9 @@ export async function loadPrivateThread(): Promise<AcademicThreadPayload> {
+     const supervisorMemberId = user.universityMember?.id;
+     const intern = await db.intern.findFirst({
+       where: studentProfileId
+-        ? { studentId: studentProfileId }
++        ? { studentId: studentProfileId, deletedAt: null }
+         : supervisorMemberId
+-          ? { thesisSupervisorId: supervisorMemberId }
++          ? { thesisSupervisorId: supervisorMemberId, deletedAt: null }
+           : { id: "__none__" },
+       orderBy: [{ status: "asc" }, { startDate: "desc" }],
+       select: { id: true, position: true, company: { select: { name: true } } },
+@@ -194,8 +194,8 @@ export async function sendPrivateMessage(
+     }
+ 
+     // Notification interne : le destinataire du fil privé est alerté.
+-    const threadIntern = await db.intern.findUnique({
+-      where: { id: internshipId },
++    const threadIntern = await db.intern.findFirst({
++      where: { id: internshipId, deletedAt: null },
+       select: {
+         student: { select: { user: { select: { id: true } } } },
+         thesisSupervisor: { select: { userId: true } },
+diff --git a/src/app/actions/stage-messages.ts b/src/app/actions/stage-messages.ts
+index 3e21814..3be05db 100644
+--- a/src/app/actions/stage-messages.ts
++++ b/src/app/actions/stage-messages.ts
+@@ -52,7 +52,7 @@ async function resolveInternshipForSession(): Promise<{
+ 
+   if (user.role === "STUDENT") {
+     const intern = await db.intern.findFirst({
+-      where: { studentId: user.studentProfile?.id ?? "__none__" },
++      where: { studentId: user.studentProfile?.id ?? "__none__", deletedAt: null },
+       orderBy: [{ status: "asc" }, { startDate: "desc" }],
+       select: { id: true, position: true, company: { select: { name: true } } },
+     });
+@@ -69,8 +69,8 @@ async function resolveInternshipForSession(): Promise<{
+   if (user.role === "COMPANY" && user.teamMember) {
+     const intern = await db.intern.findFirst({
+       where: user.teamMember.role === "ADMIN_RH"
+-        ? { companyId: user.teamMember.companyId }
+-        : { companyId: user.teamMember.companyId, tutorId: user.teamMember.id },
++        ? { companyId: user.teamMember.companyId, deletedAt: null }
++        : { companyId: user.teamMember.companyId, tutorId: user.teamMember.id, deletedAt: null },
+       orderBy: [{ status: "asc" }, { startDate: "desc" }],
+       select: { id: true, position: true, student: { select: { user: { select: { fullName: true } } } } },
+     });
+@@ -86,7 +86,7 @@ async function resolveInternshipForSession(): Promise<{
+ 
+   if (user.role === "UNIVERSITY" && user.universityMember) {
+     const intern = await db.intern.findFirst({
+-      where: { thesisSupervisorId: user.universityMember.id },
++      where: { thesisSupervisorId: user.universityMember.id, deletedAt: null },
+       orderBy: [{ status: "asc" }, { startDate: "desc" }],
+       select: { id: true, position: true, student: { select: { user: { select: { fullName: true } } } } },
+     });
+@@ -144,8 +144,8 @@ export async function loadStageThreadFor(internshipId: string): Promise<StageThr
+     const user = await getSessionUser();
+     if (!user) return { ok: false, error: "Non authentifié." };
+ 
+-    const intern = await db.intern.findUnique({
+-      where: { id: internshipId },
++    const intern = await db.intern.findFirst({
++      where: { id: internshipId, deletedAt: null },
+       select: {
+         id: true,
+         position: true,
+@@ -211,8 +211,8 @@ export async function sendStageMessage(
+     const user = await getSessionUser();
+     if (!user) return { ok: false, error: "Non authentifié." };
+ 
+-    const intern = await db.intern.findUnique({
+-      where: { id: internshipId },
++    const intern = await db.intern.findFirst({
++      where: { id: internshipId, deletedAt: null },
+       select: {
+         studentId: true,
+         companyId: true,
+diff --git a/src/app/api/pdf/attestation/[id]/route.ts b/src/app/api/pdf/attestation/[id]/route.ts
+index 908a0a1..d142db5 100644
+--- a/src/app/api/pdf/attestation/[id]/route.ts
++++ b/src/app/api/pdf/attestation/[id]/route.ts
+@@ -121,8 +121,8 @@ export async function GET(
+   // Logo : on recharge l'université pour récupérer le logo officiel.
+   let universityLogoPng: Buffer | null = null;
+   if (intern.universityId) {
+-    const uni = await db.universityProfile.findUnique({
+-      where: { id: intern.universityId },
++    const uni = await db.universityProfile.findFirst({
++      where: { id: intern.universityId, deletedAt: null },
+       select: { logoUrl: true, name: true, acronym: true },
+     });
+     if (uni?.logoUrl?.startsWith("data:image/png")) {
+diff --git a/src/app/chef-departement/actions.ts b/src/app/chef-departement/actions.ts
+index 3cf3a04..f2d40da 100644
+--- a/src/app/chef-departement/actions.ts
++++ b/src/app/chef-departement/actions.ts
+@@ -48,7 +48,7 @@ function computeMention(grade: number): string {
+ /** Charge un stage de la filière avec les champs utiles au circuit soutenance. */
+ async function loadScopedIntern(internshipId: string, departmentId: string) {
+   return db.intern.findFirst({
+-    where: { id: internshipId, departmentId },
++    where: { id: internshipId, departmentId, deletedAt: null },
+     select: {
+       id: true,
+       name: true,
+diff --git a/src/app/chef-departement/coordination-actions.ts b/src/app/chef-departement/coordination-actions.ts
+index 2b4abf1..aa13e87 100644
+--- a/src/app/chef-departement/coordination-actions.ts
++++ b/src/app/chef-departement/coordination-actions.ts
+@@ -73,7 +73,7 @@ function revalidateCoordination(): void {
+ /** Charge un stage de la filière (scope départemental strict). */
+ async function loadScopedIntern(internshipId: string, departmentId: string) {
+   return db.intern.findFirst({
+-    where: { id: internshipId, departmentId },
++    where: { id: internshipId, departmentId, deletedAt: null },
+     select: {
+       id: true,
+       name: true,
+@@ -190,6 +190,7 @@ export async function suggestBalancedAssignments(): Promise<
+     const [interns, supervisors, department] = await Promise.all([
+       db.intern.findMany({
+         where: {
++          deletedAt: null, // Corbeille stagetrack-admin
+           departmentId: chef.departmentId,
+           thesisSupervisorId: null,
+           status: "ACTIF",
+@@ -456,7 +457,7 @@ export async function addPedagogicalNote(internshipId: string, content: string):
+ 
+   try {
+     const intern = await db.intern.findFirst({
+-      where: { id: internshipId, departmentId: chef.departmentId },
++      where: { id: internshipId, departmentId: chef.departmentId, deletedAt: null },
+       select: { id: true },
+     });
+     if (!intern) return { ok: false, error: "Ce dossier n'appartient pas à votre département." };
+diff --git a/src/app/chef-departement/encadreurs/page.tsx b/src/app/chef-departement/encadreurs/page.tsx
+index f9e628b..e761b67 100644
+--- a/src/app/chef-departement/encadreurs/page.tsx
++++ b/src/app/chef-departement/encadreurs/page.tsx
+@@ -30,7 +30,7 @@ export default async function ChefEncadreursPage() {
+   let coordination: EncadreursCoordination | null = null;
+   try {
+     const interns = await db.intern.findMany({
+-      where: { departmentId: ctx.departmentId ?? "__none__", status: "ACTIF", studentId: { not: null } },
++      where: { departmentId: ctx.departmentId ?? "__none__", status: "ACTIF", studentId: { not: null }, deletedAt: null },
+       select: {
+         id: true,
+         name: true,
+diff --git a/src/app/chef-departement/etudiants/page.tsx b/src/app/chef-departement/etudiants/page.tsx
+index 5bef06a..56110f2 100644
+--- a/src/app/chef-departement/etudiants/page.tsx
++++ b/src/app/chef-departement/etudiants/page.tsx
+@@ -35,7 +35,7 @@ export default async function ChefEtudiantsPage() {
+   let otherDepartments: { id: string; code: string; name: string }[] = [];
+   try {
+     const interns = await db.intern.findMany({
+-      where: { departmentId: ctx.departmentId ?? "__none__" },
++      where: { departmentId: ctx.departmentId ?? "__none__", deletedAt: null },
+       select: {
+         id: true,
+         thesisTitle: true,
+diff --git a/src/app/chef-departement/historique/page.tsx b/src/app/chef-departement/historique/page.tsx
+index 8ba9f5c..7c9804e 100644
+--- a/src/app/chef-departement/historique/page.tsx
++++ b/src/app/chef-departement/historique/page.tsx
+@@ -22,7 +22,7 @@ export default async function ChefHistoriquePage() {
+   let archives: ArchiveRow[] = [];
+   try {
+     const interns = await db.intern.findMany({
+-      where: { departmentId: ctx.departmentId ?? "__none__" },
++      where: { departmentId: ctx.departmentId ?? "__none__", deletedAt: null },
+       include: {
+         student: { select: { user: { select: { fullName: true } }, level: true, specialty: true } },
+         department: { select: { code: true, name: true } },
+diff --git a/src/app/chef-departement/soutenances/page.tsx b/src/app/chef-departement/soutenances/page.tsx
+index 70f5a1a..dcb9056 100644
+--- a/src/app/chef-departement/soutenances/page.tsx
++++ b/src/app/chef-departement/soutenances/page.tsx
+@@ -54,7 +54,7 @@ export default async function ChefSoutenancesPage() {
+         take: 50,
+       }),
+       db.intern.findMany({
+-        where: { departmentId: ctx.departmentId ?? "__none__" },
++        where: { departmentId: ctx.departmentId ?? "__none__", deletedAt: null },
+         select: {
+           id: true,
+           isConfidentialThesis: true,

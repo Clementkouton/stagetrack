@@ -12,6 +12,7 @@
  */
 import { headers } from "next/headers";
 import { z } from "zod";
+import { db } from "@/lib/db";
 import { sendContactMessage } from "@/lib/mailer";
 import {
   CONTACT_BLOCKED_MESSAGE,
@@ -82,6 +83,29 @@ export async function submitContactForm(formData: FormData): Promise<ContactActi
   }
 
   try {
+    // Alimentation TEMPS RÉEL de la console d'administration (stagetrack-admin) :
+    // chaque message de contact crée un SupportTicket dans la base Neon partagée,
+    // traité ensuite depuis le centre de supervision (réponse par e-mail Gmail).
+    try {
+      await db.supportTicket.create({
+        data: {
+          senderName: fullName,
+          senderEmail: email,
+          profileType: parsed.data.profile,
+          subject,
+          message,
+          category: "OTHER",
+          status: "OPEN",
+        },
+      });
+    } catch (ticketError) {
+      // Non bloquant : l'e-mail part même si la création du ticket échoue.
+      console.error(
+        "[contact] Création du SupportTicket impossible :",
+        ticketError instanceof Error ? ticketError.message : ticketError,
+      );
+    }
+
     const emailed = await sendContactMessage({
       fullName,
       email,

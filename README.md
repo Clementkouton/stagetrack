@@ -1,290 +1,405 @@
-# StageTrack — Plateforme complète de gestion des stages (PostgreSQL / Neon)
+<div align="center">
 
-Application **100 % française** de gestion des stages au Bénin : landing page publique, **Dashboard Entreprise**, **Dashboard Étudiant** et **Dashboard Établissement (Université → Départements → Chefs de Département → Étudiants)**, connectés à **PostgreSQL / Neon** via Prisma et propulsés par les **modèles de production Groq**.
+# StageTrack
 
-> Stack : **Next.js 16 (App Router)** · **TypeScript 5 strict** · **Tailwind CSS 4** · **shadcn/ui** · **Prisma + PostgreSQL/Neon** · **Recharts** · **Groq SDK** · **@tabler/icons-react**
+### Plateforme nationale de gestion des stages — Étudiants · Entreprises · Établissements
+
+**Un seul compte. Tout votre parcours stage.**
+
+[![Production](https://img.shields.io/badge/production-stagetrack--insti.vercel.app-0852dd?logo=vercel)](https://stagetrack-insti.vercel.app)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16%20App%20Router-black?logo=next.js)](https://nextjs.org)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-5%20strict-3178c6?logo=typescript)](https://www.typescriptlang.org)
+[![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma)](https://www.prisma.io)
+[![PostgreSQL / Neon](https://img.shields.io/badge/PostgreSQL-Neon-0085ff)](https://neon.tech)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?logo=tailwindcss)](https://tailwindcss.com)
+
+</div>
 
 ---
 
-## 1. Prérequis
+## Sommaire
 
-| Outil | Version minimale | Téléchargement |
+1. [En-tête institutionnel](#1-en-tête-institutionnel)
+2. [Contexte, problématique et objectifs du projet](#2-contexte-problématique-et-objectifs-du-projet)
+3. [Architecture logicielle et pile technologique](#3-architecture-logicielle-et-pile-technologique)
+4. [Modélisation des six espaces acteurs et workflows complets](#4-modélisation-des-six-espaces-acteurs-et-workflows-complets)
+5. [Mécanismes de sécurité](#5-mécanismes-de-sécurité)
+6. [Guide d'installation, de peuplement des données de démonstration et de déploiement](#6-guide-dinstallation-de-peuplement-des-données-de-démonstration-et-de-déploiement)
+
+---
+
+## 1. En-tête institutionnel
+
+| Rubrique | Détail |
+|---|---|
+| **Intitulé du projet** | StageTrack — Plateforme numérique intégrée de gestion des stages académiques et professionnels |
+| **Nature du travail** | Projet de Soutenance de Licence en Informatique et Télécommunications |
+| **Mention obtenue** | Très Bien |
+| **Auteur** | Clément Kouton |
+| **Superviseur académique** | M. Abel Konnon — Enseignant-chercheur Ph.D., INSTI Lokossa — UNSTIM, Bénin |
+| **Institution de rattachement** | Institut National Supérieur de Technologie Industrielle de Lokossa (INSTI), sous la tutelle de l'Université Nationale des Sciences, Technologies, Ingénierie et Mathématiques (UNSTIM) |
+| **Pays** | République du Bénin |
+| **Application en production** | [https://stagetrack-insti.vercel.app](https://stagetrack-insti.vercel.app) |
+| **Console d'administration associée** | stagetrack-admin (corbeille, suspensions, mode maintenance, journal d'activité) |
+
+Le présent dépôt constitue la référence technique officielle du projet : il rassemble l'intégralité du code source de la plateforme, le schéma de données, les scripts de peuplement et la documentation d'exploitation. Le document est rédigé en français soutenu afin de servir simultanément de mémoire technique de soutenance et de manuel d'exploitation pour toute équipe souhaitant déployer la plateforme.
+
+---
+
+## 2. Contexte, problématique et objectifs du projet
+
+### 2.1 Contexte — la gestion des stages au Bénin
+
+Le stage constitue, dans les cursus d'enseignement supérieur technique et professionnel du Bénin, une étape obligatoire d'immersion : il conditionne la validation de la licence, alimente le mémoire de fin de formation et détermine, dans une large mesure, l'insertion professionnelle du diplômé. Sa gestion demeure pourtant largement artisanale dans la plupart des établissements : conventions imprimées en trois exemplaires, circulant physiquement entre l'étudiant, l'entreprise et l'université ; visas recueillis de main en main ; suivis hebdomadaires consignés dans des cahiers ; évaluations et attestations éditées sous Word et archivées dans des classeurs.
+
+Cette organisation intermittente, porteuse de délais, de pertes de documents et d'opacités, se heurte à trois réalités : la dispersion géographique des acteurs (étudiants en stage hors de leur ville d'études), l'absence d'outil partagé entre les trois parties prenantes (étudiant, entreprise, établissement) et l'impossibilité, pour une administration, de produire des statistiques fiables sur le placement et l'employabilité de ses promotionnaires.
+
+### 2.2 Problématique
+
+Comment outiller numériquement, dans un contexte de connectivité contrainte et de budget limité, la totalité du cycle de vie d'un stage — de la publication de l'offre jusqu'à l'attestation finale et à l'archivage annuel — en garantissant :
+
+1. l'**authenticité juridique** des conventions et attestations (documents officiels, vérifiables par tout tiers) ;
+2. la **confidentialité** des échanges pédagogiques (encadrement du mémoire, concertations internes) ;
+3. la **séparation stricte des responsabilités** entre six profils aux prérogatives différentes ;
+4. la **traçabilité complète** des décisions (visas, signatures, évaluations, PV de soutenance) ;
+5. une **démarche d'amélioration active** pour l'étudiant (assistants IA : candidature, CV, lettre, entretien) ?
+
+### 2.3 Objectif général
+
+Concevoir, développer et déployer une plateforme web unique, accessible et sécurisée, couvrant l'intégralité du parcours de stage au Bénin pour les étudiants, les entreprises d'accueil et les établissements d'enseignement supérieur.
+
+### 2.4 Objectifs spécifiques
+
+| N° | Objectif spécifique | Livrable correspondant |
 |---|---|---|
-| **Node.js** | 20.x (LTS) | https://nodejs.org |
-| **npm** (inclus avec Node) | 10.x | — |
-| **VS Code** | dernière | https://code.visualstudio.com |
-| **Compte Neon** (gratuit) | — | https://neon.tech |
-| **Clé Groq** (optionnelle) | — | https://console.groq.com/keys |
+| 1 | Centraliser l'offre de stage dans un catalogue public vérifié et filtrable | Catalogue public `/offres` (pagination 12/24/48, double filtre anti-fraude) |
+| 2 | Industrialiser le circuit de la convention de stage (tripartite et bipartite) | Circuit à quatre étapes avec signatures horodatées et QR Code de vérification |
+| 3 | Digitaliser le suivi opérationnel du stage en entreprise | Missions, feuilles de présence, journal de bord hebdomadaire, messagerie tripartite |
+| 4 | Assurer l'encadrement académique privé du mémoire | Versions de mémoire, séances d'encadrement, concertations confidentielles, « Bon à Soutenir » |
+| 5 | Structurer le circuit de soutenance (dépôt, jury, PV) | Dossiers de soutenance, programmation, notes du Rapporteur, procès-verbaux |
+| 6 | Offrir à chaque établissement un pilotage statistique de ses cohortes | Tableaux de bord par département et par niveau, export PV Jury CSV |
+| 7 | Assister les acteurs par l'IA générative sans dépendance bloquante | Copilotes Groq avec repli « mode dégradé local » déterministe |
+| 8 | Garantir la sécurité des données et la vérifiabilité des documents officiels | RBAC six espaces, JWT httpOnly, scrypt, anti brute-force, QR Code infalsifiable |
 
 ---
 
-## 2. Configuration de la base (Neon)
+## 3. Architecture logicielle et pile technologique
 
-1. Créez un projet sur **https://neon.tech** (ex. `stagetrackdb`).
-2. Récupérez les deux chaînes de connexion :
-   - **Pooled** (hôte avec `-pooler`) → `DATABASE_URL` ;
-   - **Direct** (sans `-pooler`) → `DIRECT_URL`.
-3. Copiez `.env.example` vers `.env` et renseignez :
+### 3.1 Principes d'architecture
+
+StageTrack repose sur une architecture **monolithique modulaire** de type « full-stack TypeScript », déployée en continu sur Vercel et adossée à une base **PostgreSQL managée** (Neon). Ce choix — à des fins de coûts d'exploitation quasi nuls, de simplicité opérationnelle et de cohérence typographique de bout en bout — s'articule autour de trois principes :
+
+- **Un seul langage** : TypeScript strict (aucun `any`) du client au serveur ; les types de session, de données et d'API sont partagés par des modules communs (`session-types.ts`, types dérivés du schéma Prisma).
+- **Le serveur comme seule autorité** : la logique métier vit dans les Server Components et Server Actions ; les pages et composants clients ne reçoivent que des données déjà filtrées par le périmètre du rôle courant.
+- **Dégradation gracieuse** : chaque service optionnel (IA Groq, stockage Blob, messagerie Gmail) possède un repli local déterministe ; la plateforme reste pleinement fonctionnelle sans clé API.
+
+### 3.2 Pile technologique
+
+| Couche | Technologie | Rôle dans le projet |
+|---|---|---|
+| Framework applicatif | **Next.js 16** (App Router, React 19, Server Actions, `src/proxy.ts` — ex-middleware) | Routage, rendu serveur, protection des six espaces privés en Edge |
+| Langage | **TypeScript 5** (`strict: true`) | Sûreté de typage de bout en bout, zéro `any` |
+| Base de données | **PostgreSQL** hébergé sur **Neon** (branchement production, pooler) | Persistance transactionnelle, 33 modèles |
+| ORM | **Prisma** (`db push`, client généré, `PrismaClient` singleton) | Schéma déclaratif, requêtes typées, migrations |
+| Interface | **Tailwind CSS 4** + **shadcn/ui** + **@tabler/icons-react** | Design system cohérent, composants accessibles, identité Bleu Royal `#0845b4` / Vert Sauge `#d9f2b4` |
+| Graphiques | **Recharts** | Indicateurs de placement, évolution des candidatures |
+| IA générative | **Groq SDK** — `openai/gpt-oss-120b` (repli `llama-3.3-70b-versatile`) et `openai/gpt-oss-20b` (repli `llama-3.1-8b-instant`) | Copilote RH, analyse de candidatures, score de compatibilité, coach carrière, optimisation CV, lettre de motivation, simulation d'entretien, adéquation pédagogique, rapport de cohorte |
+| Documents officiels | **pdf-lib** + **qrcode** | Conventions A4 et attestations avec cachet numérique et QR Code de vérification |
+| Messagerie | **Nodemailer** via **Gmail SMTP** (`GMAIL_USER` / `GMAIL_APP_PASSWORD`) | Cinq déclencheurs : convocation d'entretien, convention signée, visa pédagogique, soumission de mémoire, « Bon à Soutenir » |
+| Authentification | `jose` (JWT HS256) + `crypto.scrypt` natif | Sessions HTTP-only, hachage des mots de passe |
+| Stockage de fichiers | **Vercel Blob** (repli data URL base64 ≤ 4 Mo) | Logos, photos de profil, CV, mémoires PDF |
+| Déploiement | **Vercel** (build `next build`, variables d'environnement chiffrées) | Production continue depuis la branche `main` |
+
+### 3.3 Organisation du dépôt
+
+```
+prisma/schema.prisma            # 33 modèles + 5 énumérations (PostgreSQL / Neon)
+src/app/                        # App Router : pages publiques, 6 espaces privés, API
+src/app/api/auth/               # login · logout · register · me (scrypt + JWT)
+src/app/api/pdf/                # convention & attestation — PDF A4 + QR Code
+src/app/api/upload/             # téléversement durci (MIME + magic bytes)
+src/app/{entreprise,tuteur}/    # espaces entreprise (Admin RH / Tuteur)
+src/app/{etudiant}/             # espace étudiant (8 pages)
+src/app/{etablissement,chef-departement,maitre-memoire}/  # espaces université
+src/app/offres, partenaires/    # catalogue public + annuaire des partenaires
+src/app/verifier/[code]/        # vérification publique des documents officiels
+src/lib/                        # db, session, jwt, password, rate-limit, mailer,
+                                # pdf, groq (3 modules + replis), notifications,
+                                # sanitize, stagetrack-data, seeds intégrés
+src/components/                 # shells, composants shadcn/ui, data-pagination
+scripts/                        # seeds de démonstration + diagnostic (v2, v3, check)
+```
+
+### 3.4 Modèle de données
+
+Le schéma Prisma (33 modèles) s'articule autour du pivot `User` (rôle `STUDENT` / `COMPANY` / `UNIVERSITY`, mot de passe scrypté, `profileCompleted`, `isSuspended` et trio de corbeille `deletedAt` / `deletedBy` / `deleteReason`) :
+
+- **Université** : `UniversityProfile`, `Department` (spécialités `String[]`), `UniversityMember` (`ADMIN_SCHOOL` / `HEAD_OF_DEPARTMENT` / `ACADEMIC_SUPERVISOR`), `AllowedMatricule` (pré-inscriptions CSV), `DepartmentAnnouncement`, `InternalPedagogicalNote`, `DepartmentTransferRequest`, `DepartmentRequest`, `UniversityCompanyPartnership` ;
+- **Entreprise** : `Company`, `TeamMember` (`ADMIN_RH` / `TUTEUR`), `Offer` (modération `isFlagged`), `Candidature` (pipeline six statuts, score IA) ;
+- **Stage** : `Intern` (statut `ACTIF` / `TERMINE`, année académique, superviseur de mémoire), `InternshipTask`, `PresenceSheet`, `WeeklyJournal`, `StageMessage` (canaux tripartite / privé), `InternshipAmendment`, `InternshipIncident` ;
+- **Documents & évaluation** : `Convention` (circuit à quatre étapes + `verificationCode`), `Evaluation`, `Attestation` (`verificationCode`), `ThesisRevision`, `SupervisionSession`, `StudentDocument` ;
+- **Plateforme** : `Notification`, `SystemConfig` (mode maintenance), `ActivityLog` (journal partagé avec la console admin), `SupportTicket`, `AiUsageLog`.
+
+Toute suppression d'acteur depuis la console d'administration est un **soft delete** : les six modèles sensibles (`User`, `Company`, `UniversityProfile`, `Offer`, `Internship`, `SupportTicket`) portent le trio `deletedAt`/`deletedBy`/`deleteReason` ; les portails filtrent systématiquement `deletedAt: null` et la connexion refuse les comptes corbeillés.
+
+---
+
+## 4. Modélisation des six espaces acteurs et workflows complets
+
+### 4.1 Les six espaces acteurs
+
+Chaque profil dispose de son espace URL dédié, protégé en Edge par `src/proxy.ts` et redirigé automatiquement après connexion selon le rôle réel porté par la session JWT :
+
+| Espace | URL | Profil concerné | Prérogatives principales |
+|---|---|---|---|
+| **Étudiant** | `/etudiant` | Étudiant (`STUDENT`) | Catalogue des offres avec score de compatibilité IA, candidature en un clic, pipeline de candidatures Kanban, studio IA (CV, lettre, simulation d'entretien), suivi du stage (missions, présence, journal de bord), signature de convention, coffre-fort documentaire, historique |
+| **Entreprise — Admin RH** | `/entreprise` | `COMPANY` + `TeamMember.ADMIN_RH` | Offres assistées par IA, pipeline ATS Kanban avec analyse des candidats, conversion « Accepter → Convertir en stagiaire », fiches 360° des stagiaires, évaluations, équipe RH/tuteurs, vitrine publique |
+| **Entreprise — Tuteur / Maître de stage** | `/tuteur` | `COMPANY` + `TeamMember.TUTEUR` | Périmètre restreint à ses stagiaires encadrés (`intern.tutorId`) : missions, feuilles de présence, validation des journaux hebdomadaires, profil et onboarding dédiés |
+| **Établissement — Direction des Stages** | `/etablissement` | `UNIVERSITY` + `UniversityMember.ADMIN_SCHOOL` | Tableau de bord institutionnel, création de départements et de Chefs (identifiants générés), file des conventions en attente, **signature officielle** des conventions, export PV Jury CSV, statistiques, notes de service, partenariats |
+| **Chef de Département** | `/chef-departement` | `UniversityMember.HEAD_OF_DEPARTMENT` | Périmètre limité à son département : visa pédagogique des conventions, requêtes étudiantes (approbation / rejet motivés), encadreurs du département, concertations pédagogiques confidentielles |
+| **Maître de Mémoire** | `/maitre-memoire` | `UniversityMember.ACADEMIC_SUPERVISOR` | Encadrement privé des mémoires (`thesisSupervisorId`) : versions, séances d'encadrement, canal privé avec l'étudiant, « Bon à Soutenir », participation au jury |
+
+### 4.2 Workflow n° 1 — La convention de stage (tripartite et bipartite)
+
+La convention est le pivot juridique de la plateforme. Son circuit, à quatre étapes horodatées, est implémenté par le modèle `Convention` (`signedStudent` → `signedCompany` → `pedagogicalApproved` → `signedUniversity`) :
+
+1. **Génération** : dès qu'une candidature devient un stage (`Intern` en statut `ACTIF` — via « Convertir en stagiaire » côté RH ou validation du pipeline), le module idempotent `internship-ensure.ts` crée automatiquement la convention. La convention est **tripartite** (Étudiant — Entreprise — Université) pour les étudiants académiques rattachés à un établissement, et **bipartite** (Étudiant — Entreprise) pour les stagiaires professionnels hors établissement ;
+2. **Signature étudiant** puis **signature entreprise**, en ligne, chaque acte étant horodaté ;
+3. **Visa pédagogique** du Chef de Département, précédé d'une **analyse IA d'adéquation** (score, avis, recommandations) entre les missions et le profil pédagogique ;
+4. **Signature officielle de la Direction des Stages** — la convention passe en `VALIDE`, un e-mail part à chaque jalon et le PDF final (quatre blocs de signatures, cachet numérique, QR Code) devient téléchargeable par les trois parties.
+
+### 4.3 Workflow n° 2 — L'encadrement privé du mémoire
+
+Pendant le stage, l'étudiant rédige son mémoire sous la direction d'un **Maître de Mémoire** (rôle `ACADEMIC_SUPERVISOR`, charge maximale de quinze encadrements). Le cycle, entièrement privé, comprend :
+
+- le dépôt de **versions successives du mémoire** (`ThesisRevision` : v1, v2, version finale), chacune avec analyse IA et consignes de révision ;
+- les **séances d'encadrement** (`SupervisionSession` : présentiel ou visio, comptes-rendus archivés) ;
+- le **canal privé** Étudiant ↔ Maître de Mémoire (`StageMessage`, canal `PRIVE`) — distinct de la messagerie tripartite qui réunit Étudiant, Tuteur d'entreprise et Maître de Mémoire autour du suivi opérationnel ;
+- les **concertations pédagogiques confidentielles** Chef de Département ↔ Maître de Mémoire (`InternalPedagogicalNote`), jamais exposées à l'étudiant ;
+- l'attribution du **« Bon à Soutenir »**, qui débloque le circuit de soutenance et notifie l'étudiant et le Chef par e-mail.
+
+### 4.4 Workflow n° 3 — Le circuit de soutenance
+
+Le dépôt final déclenche l'itinéraire d'évaluation (`DefenseStatus`) : constitution du dossier (`MISSING_DOCS` avec motif en cas de pièce manquante), validation par le jury, programmation de la soutenance (date, salle, jury), notes du Rapporteur (Maître de Mémoire), procès-verbal visé par la Direction des Stages, puis note finale sur vingt avec mention. Les établissements disposent d'un **export PV Jury CSV** depuis l'espace établissement.
+
+### 4.5 Workflow n° 4 — Le suivi opérationnel du stage
+
+La vie du stage en entreprise est suivie au quotidien : planification de **missions** hebdomadaires, **feuilles de présence** pointées, **journal de bord** hebdomadaire structuré par l'IA (contenu, synthèse, questions) et validé par le tuteur, **messagerie tripartite** pour les ajustements de mission, gestion des **incidents** et **médiations** (`InternshipIncident`), des **avenants** (prolongation, changement de tuteur, mission supplémentaire — `InternshipAmendment`) et des **requêtes officielles** étudiant ↔ Chef de Département avec réponse écrite motivée.
+
+### 4.6 Archives annuelles et traçabilité
+
+Chaque dossier stage porte son **année académique** (`academicYear`), l'université maintient son année courante (`currentAcademicYear`) et les stages terminés restent consultables (historique étudiant, fiches archivées côté établissement). L'ensemble des actes significatifs (connexions, visas, signatures, corbeille, suspensions) alimente un **journal d'activité** (`ActivityLog`) partagé avec la console d'administration, garantissant une piste d'audit complète, année après année.
+
+---
+
+## 5. Mécanismes de sécurité
+
+### 5.1 Authentification — scrypt et JWT HTTP-only
+
+| Brique | Implémentation |
+|---|---|
+| Hachage des mots de passe | `crypto.scrypt` natif de Node.js au format `scrypt:<salt>:<hash>`, comparaison en temps constant (`timingSafeEqual`) — aucun mot de passe en clair, aucun sel réutilisé |
+| Jeton de session | JWT **HS256** signé avec `jose` (compatible Edge), cookie `stagetrack_session` : `httpOnly`, `SameSite=Lax`, `Secure` en production, durée sept jours |
+| Résolution de session | `getSessionUser()` côté serveur ; refuse les comptes corbeillés (`deletedAt` non nul) et propagée vers les six périmètres (`getStudentScope`, `getCompanyScope`, `getUniversityScope`) |
+| Endpoints | `POST /api/auth/login`, `/register`, `/logout`, `GET /me` — validation d'entrée par schéma **zod** |
+| Interdiction des comptes supprimés | Vérifiée à **deux niveaux** : la route de connexion renvoie 403 « Ce compte a été désactivé par l'administration. » et `getSessionUser()` rejette toute session résolue vers un compte corbeillé |
+| Cohérence espace ↔ rôle | La connexion compare le rôle du compte à l'espace demandé et refuse les croisements (« Ce compte est un compte étudiant — utilisez l'espace Étudiant. ») |
+| Onboarding forcé | Un compte non complété (`profileCompleted = false`) est redirigé de force vers son dossier de profil avant tout accès au dashboard ; les Chefs créés par la Direction reçoivent un mot de passe temporaire à usage unique affiché avec bouton de copie |
+
+### 5.2 Contrôle d'accès fondé sur les rôles (RBAC)
+
+L'isolation est appliquée **côté serveur** dans chaque requête Prisma et chaque Server Action — jamais seulement dans l'interface :
+
+| Espace | Rôle | Périmètre de données |
+|---|---|---|
+| Entreprise | `ADMIN_RH` | Toute la société |
+| Entreprise | `TUTEUR` | Uniquement ses stagiaires encadrés (`intern.tutorId`) |
+| Université | `ADMIN_SCHOOL` | Toute l'université — signature officielle des conventions |
+| Université | `HEAD_OF_DEPARTMENT` | Son département uniquement (`departmentId`) |
+| Université | `ACADEMIC_SUPERVISOR` | Ses mémoires supervisés uniquement (`thesisSupervisorId`) |
+
+Le proxy `src/proxy.ts` vérifie le JWT en Edge sur les six espaces privés, empêche le croisement de rôles (cross-rôle), force l'onboarding et redirige les anciennes URLs pour éviter tout lien mort.
+
+### 5.3 Anti brute-force et limites d'usage
+
+Un limiteur de débit mémoire (`rate-limit.ts`) protège les surfaces sensibles, par clé IP + identifiant :
+
+| Surface | Limite |
+|---|---|
+| Connexion | **5 échecs / 15 min** → « Trop de tentatives. Réessayez dans 15 minutes. » |
+| Inscription | 5 tentatives / heure / IP |
+| Fonctions IA | 20 requêtes / min / utilisateur |
+| Contact public | 3 messages / 10 min / IP |
+| Téléversement | 30 fichiers / 10 min / utilisateur |
+
+Un **mode maintenance** (`SystemConfig`, piloté depuis la console admin) interrompt proprement toute nouvelle connexion avec le message officiel, et la suspension d'un compte (`isSuspended` + motif) est annoncée après vérification du mot de passe, afin de ne rien divulguer à des tentatives non autorisées.
+
+### 5.4 Vérification QR Code infalsifiable — `/verifier/[code]`
+
+Chaque convention et chaque attestation porte un **code de vérification unique** (`verificationCode`), matérialisé par un QR Code imprimé sur le PDF officiel. Le scan conduit à la page publique `/verifier/[code]` qui interroge la base en lecture et atteste, ou non, l'authenticité du document (existence, parties, état du circuit, date). Un document falsifié — ou un QR recopié d'un autre document — ne correspond à aucun code actif et est signalé comme non authentique. Un script de rattrapage (`npm run db:backfill-verification-codes`) dote rétroactivement les documents historiques d'un code.
+
+### 5.5 Durcissement complémentaire
+
+- **En-têtes HTTP** sur toutes les routes : `X-Frame-Options: DENY` (anti-clickjacking), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` (deux ans) ;
+- **Anti-IDOR** : chaque action serveur et chaque route PDF (`/api/pdf/convention/[id]`, `/api/pdf/attestation/[id]`) revérifie la propriété de la ressource (réponses 401/403/404) ;
+- **Assainissement des entrées** (`stripDangerousHtml`, `sanitizeText`, `sanitizeEmail`) : neutralisation de `<script>`, `onerror=`, `javascript:` avant insertion en base ou envoi d'e-mail ;
+- **Téléversement durci** : liste blanche MIME + extension + vérification des **magic bytes** (SVG refusés, exécutables déguisés rejetés), plafonds de taille, noms de fichiers assainis ;
+- **Modération du catalogue** : les offres signalées (`isFlagged`) sont retirées du catalogue public, qui applique en permanence le double filtre `deletedAt: null` + `isFlagged: false`.
+
+---
+
+## 6. Guide d'installation, de peuplement des données de démonstration et de déploiement
+
+### 6.1 Prérequis
+
+| Outil | Version minimale | Source |
+|---|---|---|
+| Node.js | 20.x (LTS) | https://nodejs.org |
+| npm | 10.x (inclus avec Node) | — |
+| Compte Neon (base PostgreSQL managée, offre gratuite) | — | https://neon.tech |
+| Compte Vercel (déploiement) | — | https://vercel.com |
+| Clé Groq — optionnelle (mode dégradé sinon) | — | https://console.groq.com/keys |
+
+### 6.2 Variables d'environnement (`.env`)
+
+Copiez `.env.example` vers `.env` (jamais committé) et renseignez :
+
+| Variable | Obligatoire | Description |
+|---|---|---|
+| `DATABASE_URL` | **Oui** | Chaîne **Pooled** Neon (hôte avec `-pooler`) — utilisée par l'application et les seeds |
+| `DIRECT_URL` | **Oui** | Chaîne **Direct** (sans `-pooler`) — utilisée par `prisma db push` / migrations |
+| `AUTH_SECRET` | **Oui** | Secret de signature des JWT de session (valeur longue aléatoire, ex. : `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`) |
+| `GROQ_API_KEY` | Non | Clé IA Groq — sans elle, chaque fonction IA bascule en « mode dégradé local » déterministe, affiché comme tel |
+| `BLOB_READ_WRITE_TOKEN` | Non | Vercel Blob — sans elle, `/api/upload` replie en data URL base64 (≤ 4 Mo) |
+| `GMAIL_USER` / `GMAIL_APP_PASSWORD` | Non | Gmail SMTP (mot de passe d'application ; les espaces sont retirés automatiquement) — sinon journalisation console |
+| `NEXT_PUBLIC_APP_URL` | Recommandé en production | URL publique — sert à l'encodage des QR Codes des PDF officiels |
 
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@ep-xxxx-pooler.region.aws.neon.tech/stagetrackdb?sslmode=require"
 DIRECT_URL="postgresql://USER:PASSWORD@ep-xxxx.region.aws.neon.tech/stagetrackdb?sslmode=require"
-GROQ_API_KEY=
+AUTH_SECRET="valeur-longue-aleatoire"
 ```
 
-> Le fichier `.env` est ignoré par Git — ne le commitez jamais.
-
----
-
-## 3. Installation et initialisation
-
-```powershell
-npm install          # installe les dépendances + génère le client Prisma (postinstall)
-npx prisma db push   # crée toutes les tables sur votre base Neon
-npm run db:seed      # seed Entreprise : KKiaPay, offres, 68 candidatures, 12 stagiaires…
-```
-
-**Aucun autre seed n'est nécessaire** : les espaces Étudiant et Établissement s'auto-alimentent
-au premier chargement (seeds idempotents intégrés aux Server Actions) :
-- l'espace **Étudiant** crée l'étudiant de démonstration `IFRI-2026-042` (Sènami Djogbenou) avec ses candidatures, son stage actif (semaine 6/12), sa convention à signer et son stage terminé (évaluation + attestation) ;
-- l'espace **Établissement** crée l'université **INSTI Lokossa** avec son Admin (Direction des Stages), **4 départements** (GEI, GC, GMP, GL) et leurs **Chefs de Département**, **15 étudiants** (`INSTI-2026-001` → `015`), 6 stages actifs + 2 terminés avec conventions aux différents états du circuit à 4 étapes.
-
----
-
-## 4. Lancer le projet
-
-```powershell
-npm run dev
-```
-
-| Route | Description |
-|---|---|
-| `/` | Landing page publique |
-| `/auth` | Sélection du rôle + **connexion / inscription réelles** (JWT `jose` + scrypt) |
-| `/api/auth/login` · `/api/auth/logout` · `/api/auth/me` · `/api/auth/register` | Endpoints d'authentification (cookie httpOnly `stagetrack_session`) |
-| **Espace Entreprise** | |
-| `/entreprise/dashboard` | KPIs (4 / 68 / 12 / 3) + graphique Recharts |
-| `/entreprise/offres` | Offres de stage + création assistée IA |
-| `/entreprise/candidatures` | Pipeline ATS Kanban + analyse IA des candidats |
-| `/entreprise/stagiaires` | Fiches 360° des stagiaires |
-| `/entreprise/suivi` | Missions, présences, journaux hebdo |
-| `/entreprise/documents` | Conventions tripartites + attestations |
-| `/entreprise/evaluations` | Grille /5 + appréciation IA |
-| `/entreprise/parametres` | Équipe RH/tuteurs + vitrine |
-| **Espace Étudiant** | |
-| `/etudiant/dashboard` | KPIs, évolution des candidatures, alertes |
-| `/etudiant/offres` | Offres + **score de compatibilité IA** + postulation 1 clic |
-| `/etudiant/candidatures` | Kanban 6 colonnes + relances IA |
-| `/etudiant/studio-ia` | Optimiseur CV, Générateur de lettre, Simulateur d'entretien |
-| `/etudiant/mon-stage` | Missions, pointage présence, journal de bord (structuration IA) |
-| `/etudiant/documents` | Signature convention + coffre-fort documentaire |
-| `/etudiant/profil` | **Cascade Université → Département → Spécialité → Niveau** + carte du Chef de Département assigné |
-| **Espace Établissement** | |
-| `/etablissement/dashboard` | KPIs (Étudiants, Taux de placement, Conventions en attente, Stages actifs) + graphique par département (Admin) ou par niveau (Chef) + file d'actions |
-| `/etablissement/departements` | *(Admin)* Cartes + tableau, **création Département + Chef avec identifiants générés**, réinitialisation de mot de passe, remplacement de chef |
-| `/etablissement/etudiants` | Recherche + filtres (département, spécialité, niveau, statut) + fiche complète en tiroir |
-| `/etablissement/conventions` | **Circuit à 4 étapes** : Étudiant → Entreprise → **Visa Chef de Département** → **Signature Direction** + analyse IA d'adéquation pédagogique |
-| `/etablissement/suivi` | Progression (semaine X/12), taux de présence, journaux hebdo en modale |
-| `/etablissement/evaluations` | Notes des maîtres de stage, **export PV Jury CSV**, téléchargement des attestations |
-| `/etablissement/encadrement` | *(Maître de Mémoire)* Mémoires supervisés : intitulé, progression, journaux, évaluation entreprise |
-| `/etablissement/parametres` | *(Admin)* Nom, sigle, ville — *(Chef / Maître de Mémoire)* « Mon profil » : changement de mot de passe + onboarding |
-
----
-
-## 5. Authentification réelle (JWT + scrypt) & permissions
-
-### Architecture
-
-| Brique | Fichier | Rôle |
-|---|---|---|
-| Hachage des mots de passe | `src/lib/password.ts` | **crypto.scrypt natif Node.js** (`scrypt:<salt>:<hash>`, timingSafeEqual) |
-| Jetons de session | `src/lib/jwt.ts` | JWT **HS256 signé avec `jose`** (Edge-compatible), cookie httpOnly `stagetrack_session` (7 jours) |
-| Session serveur | `src/lib/session.ts` | `getSessionUser()` + périmètres `getStudentScope()` / `getCompanyScope()` / `getUniversityScope()` |
-| Protection des routes | `src/proxy.ts` (ex-middleware Next 16) | Vérifie le JWT sur les **6 espaces privés** (`/etudiant`, `/entreprise`, `/tuteur`, `/etablissement`, `/chef-departement`, `/maitre-memoire`), redirige vers `/auth?next=…`, empêche le cross-rôle et force l'**onboarding** quand `profileCompleted === false` |
-| Endpoints | `src/app/api/auth/*` | `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/logout`, `GET /api/auth/me` |
-
-### Flux « première connexion » (`profileCompleted`)
-
-1. Un compte fraîchement inscrit (ou un Chef créé par la Direction) a `profileCompleted = false` ;
-2. Le proxy **redirige obligatoirement** vers la page de mise à jour du profil avec `?onboarding=1` :
-   étudiant → `/etudiant/profil`, Admin RH → `/entreprise/parametres`, Tuteur → `/tuteur/profil`, Direction → `/etablissement/parametres`, Chef → `/chef-departement/profil`, Maître de Mémoire → `/maitre-memoire/profil` ;
-3. L'enregistrement passe le flag à `true` en base, **re-signe le cookie JWT** et redirige vers le dashboard.
-
-### Filtrage par rôle dans les Server Actions
-
-L'isolation est appliquée **côté serveur** dans chaque requête Prisma et chaque Server Action ; les entrées de menu réservées disparaissent de la navigation :
-
-| Espace | Rôle | Périmètre |
-|---|---|---|
-| Entreprise | `ADMIN_RH` | Toute la société |
-| Entreprise | `TUTEUR` | **Uniquement ses stagiaires encadrés** (`intern.tutorId`) |
-| Université | `ADMIN_SCHOOL` (badge vert sapin) | Toute l'université — signature officielle des conventions |
-| Université | `HEAD_OF_DEPARTMENT` (badge or) | **Son département** (`departmentId`) — visa pédagogique |
-| Université | `THESIS_SUPERVISOR` (badge or) | **Ses mémoires supervisés** (`thesisSupervisorId`) |
-
-Chaque profil dispose désormais de son **dossier d'URL dédié** : `/etudiant`, `/entreprise` (Admin RH), `/tuteur`, `/etablissement` (Direction des Stages), `/chef-departement` et `/maitre-memoire`. Le proxy redirige automatiquement chaque profil vers son espace — y compris les anciennes URLs, pour une migration sans lien mort.
-
-### Comptes de démonstration (mot de passe : `StageTrack@2026!`)
-
-**Un seul mot de passe pour TOUS les comptes de test : `StageTrack@2026!`** — l'onboarding de première connexion est désactivé, chaque compte ouvre directement son espace.
-
-| Espace | Identifiant | Rôle |
-|---|---|---|
-| Étudiant (matricule) | `INSTI-2026-001` … `INSTI-2026-015` | Étudiants INSTI (dont `INSTI-2026-015` Rachelle — scénario « candidature ACCEPTEE sans stage », réparation auto) |
-| Étudiant (matricule) | `IFRI-2026-042` | Étudiant vitrine Sènami Djogbenou (chaîne complète : offre → candidature → stage → convention → mémoire) |
-| Étudiant (matricule) | `INSTI-2026-101`… `UP-2026-112`, `PRO-2026-101`… `PRO-2026-160` | Masse académique (8 universités × 12) + stagiaires professionnels — via le seed v2 |
-| Entreprise | `marcelle.ahouansou@kkiapay.me` (ADMIN_RH) | KKiaPay — pipeline RH : acceptation → « Convertir en stagiaire » |
-| Tuteur | `serge.dossou@kkiapay.me`, `aicha.kponou@kkiapay.me` | KKiaPay — suivi stagiaires, journaux, présences |
-| Université | `stages@insti-lokossa.bj` | **Admin Université** (Direction des Stages — signature officielle) |
-| Chef de Département | `chef.gei@insti-lokossa.bj`, `chef.gc@…`, `chef.gmp@…`, `chef.gl@…`, `chef.gl@ifri.uac.bj`, `chef.ig@ifri.uac.bj` | Visa pédagogique, soutenances, requêtes |
-| Maître de Mémoire | `memoire.gei@insti-lokossa.bj` | Encadrement des mémoires, Rapporteur du jury |
-
-À la création d'un nouveau Chef via la modale « Créer un Département & son Chef », un **mot de passe temporaire aléatoire** est généré et affiché dans un encadré sécurisé avec bouton « Copier les identifiants » — sa première connexion force la confirmation du profil (onboarding).
-
-### Jeu de démonstration massif v2 — avatars & vrais logos (`db:seed:demo-v2`)
+### 6.3 Installation locale
 
 ```bash
-npm run db:seed:demo-v2   # ou : npx tsx scripts/seed-demo-mass-v2.ts
+npm install                 # dépendances + génération du client Prisma (postinstall)
+npx prisma db push          # crée / synchronise toutes les tables sur votre base
+npm run db:seed             # seed canonique Entreprise (KKiaPay : offres, candidatures, stagiaires)
+npm run db:seed:demo-mass-v3  # jeu de démonstration massif v3 (recommandé — voir 6.4)
+npm run dev                 # http://localhost:3000
 ```
 
-C'est **LE seed complet à exécuter** (double et enrichi de l'ancien `db:seed:demo-mass`) : il alimente toute la base (**idempotent & non destructif** — ré-exécuter ne crée aucun doublon, les données réelles ne sont jamais supprimées) et **télécharge automatiquement les images** dans `public/logos/` et `public/avatars/` :
+### 6.4 Peuplement des données de démonstration — deux générations distinctes (point d'attention majeur)
 
-- **Vrais logos** : unavatar.io → favicon Google 128px → DuckDuckGo pour les domaines réels (KKiaPay, Wave, IFRI, UAC, INSTI/UNSTIM…). Une entreprise sans logo public reçoit un monogramme SVG aux couleurs de marque — jamais d'image cassée. Les logos/favicon par défaut existants sont mis à niveau.
-- **Vrais avatars** : portraits photographiques (randomuser.me) pour étudiants, RH, tuteurs, chefs et maîtres de mémoire (assortis au genre des prénoms), cache local `public/avatars/`.
-- **Mot de passe unifié** `StageTrack@2026!` sur tous les comptes du jeu (canoniques + `*.demo.stagetrack.bj`), onboarding désactivé.
+La base peut être peuplée par **deux familles de jeux de données aux identifiants différents**. Toute tentative de connexion doit utiliser les identifiants du jeu **réellement chargé** dans la base visée :
 
-| Volume | Contenu |
-|---|---|
-| **~200 entreprises** | 34 marques réelles (domaines vérifiés, vrais logos quand disponibles) + 166 sociétés fictives nommées réaliste — chacune avec 1 Admin RH + 1 Tuteur (+ 1 tuteur adjoint 1 fois sur 4 pour les avenants) |
-| **8 universités** | INSTI Lokossa, IFRI, ENEAM, EPAC, UAC, UNSTIM, **Université de Parakou, IAI Bénin** — 17 départements, Chefs, 3 Maîtres de Mémoire chacune |
-| **156 étudiants** | 96 académiques (`INSTI-2026-101`… `UP-2026-112`) + **60 stagiaires professionnels** (`PRO-2026-101`…, conventions bipartites) |
-| **~280 offres** | Sectorisées (16 modèles métiers), 20 % en priorité exclusive université (`exclusiveUntil`) |
-| **220 candidatures** | Pipeline ATS complet (6 statuts) avec score IA, synthèse et 3 questions d'entretien |
-| **114 stagiaires en poste** | 97 ACTIF + 27 TERMINÉ : tâches, feuilles de présence, journaux commentés, messagerie tripartite + canal privé |
-| **114 conventions** | Tous les états du circuit (signature étudiant/entreprise, visa Chef, signature Direction), **code QR** inclus |
-| **Circuit de soutenance** | Dépôts finaux, `MISSING_DOCS` avec motif, dossiers validés jury, soutenances programmées (date/salle/jury), notes Rapporteur, PV (visa Direction), notes /20 + mentions |
-| **Encadrement mémoire** | 168 versions de mémoire (v1 → v2 → finale avec analyse IA), 169 séances d'encadrement (présentiel/visio, comptes-rendus) |
-| **Coordination** | 26 avenants (prolongation, changement de tuteur, missions), 8 incidents (dont médiations), 8 notes pédagogiques confidentielles Chef ↔ Maître de Mémoire |
-| **Administration** | 8 requêtes étudiant ↔ Chef (PENDING/APPROVED/REJECTED avec réponse écrite), 5 transferts inter-départements, 240 matricules pré-certifiés (CSV), 108 documents (coffre-fort), 76 notes de service, 80 partenariats |
-| **Notifications** | ~350 notifications in-app couvrant les 6 espaces (cloche) |
-
-**Identifiants générés** (domaine dédié `*.demo.stagetrack.bj` pour un nettoyage facile) :
-
-| Profil | Identifiant |
-|---|---|
-| Admin RH entreprise | `rh@{slug-entreprise}.demo.stagetrack.bj` (ex. `rh@orange-benin.demo.stagetrack.bj`) |
-| Tuteur entreprise | `tuteur@{slug-entreprise}.demo.stagetrack.bj` · tuteur adjoint : `tuteur2@{slug}.demo.stagetrack.bj` |
-| Étudiant académique | matricule `INSTI-2026-101` … `UP-2026-112` (espace Étudiant) |
-| Stagiaire professionnel | matricule `PRO-2026-101` … `PRO-2026-160` |
-| Université | `stages@{insti-lokossa|ifri|eneam|epac|uac|unstim|parakou|iai}.demo.stagetrack.bj` |
-| Chefs (universités v2) | `chef.ig@eneam…`, `chef.ges@eneam…`, `chef.mkt@eneam…`, `chef.ge@epac…`, `chef.gm@epac…`, `chef.stic@parakou…`, etc. |
-
-> Le script affiche au final un encadré « COMPTES DE TEST » récapitulant tous les identifiants prêts à l'emploi, et vérifie la connexion sur 10 comptes représentatifs.
->
-> Les anciens scripts restent disponibles : `npm run db:seed:demo-mass` (volumétrie d'origine) et `npm run db:seed:demo-enrich` (enrichissement du socle canonique). Le seed v2 les englobe tous les deux.
-
----
-
-## 6. Fonctionnalités IA (Groq)
-
-| Espace | Fonction | Modèle |
+| | **Jeu canonique** | **Jeu massif v3** (`seed-demo-mass-v3.ts`) |
 |---|---|---|
-| Entreprise | Copilote RH, génération d'offres, analyse candidature, tâches hebdo, appréciations | 120b / 20b |
-| Étudiant | Coach Carrière (chat), optimisation CV, lettre de motivation, simulation d'entretien notée, relances, structuration du journal | 120b / 20b |
-| Établissement | **Adéquation pédagogique** (score /100 + avis + recommandations), **rapport de cohorte**, **Copilote IA Académique** (prompts rapides) | 120b / 20b |
+| Commande | `npm run db:seed` + auto-seeds intégrés aux espaces | `npm run db:seed:demo-mass-v3` (ou `npx tsx scripts/seed-demo-mass-v3.ts`) |
+| Domaine e-mail | réels (`@insti-lokossa.bj`, `@kkiapay.me`) | dédié **`*.demo.stagetrack.bj`** |
+| Matricules étudiants | `INSTI-2026-001` → `015`, `IFRI-2026-042` | **`INSTI-2026-101` → `121`** (et homologues par université), `PRO-2026-101` → `190` |
+| Volumétrie | socle KKiaPay + université INSTI (15 étudiants) | 7 universités réelles, 15 départements avec Chefs, 28 Maîtres de Mémoire, 122 entreprises réelles, 237 étudiants (147 académiques + 90 professionnels), ~330 offres, ~330 candidatures, 171 stagiaires en poste (135 ACTIF / 36 TERMINÉ), ~880 messages, soutenance, avenants, incidents, requêtes, transferts, matricules pré-certifiés, coffre-fort, notifications |
+| Idempotence | oui (vérifications d'existence) | **oui — idempotent et non destructif** : ré-exécution sans doublon, données existantes conservées, matricules/e-mails déjà présents réutilisés |
 
-**Modèles de production** : `openai/gpt-oss-120b` (repli `llama-3.3-70b-versatile`) pour les tâches complexes, `openai/gpt-oss-20b` (repli `llama-3.1-8b-instant`) pour le temps réel.
+> **Cause la plus fréquente de « Connexion impossible »** : le jeu v3 crée **exclusivement** des comptes `*.demo.stagetrack.bj` et des matricules à partir de `-101`. Les identifiants « canoniques » (`stages@insti-lokossa.bj`, `INSTI-2026-001`) n'existent que si le jeu canonique a été chargé sur la même base. Si vous avez peuplé votre base avec le seed v3, connectez-vous avec les identifiants du tableau 6.5.
 
-**Sans clé `GROQ_API_KEY`**, l'application **ne casse pas** : chaque fonction bascule en « mode dégradé local » avec des contenus de repli français déterministes, clairement indiqués dans l'interface.
+**Cibler la base de production (Vercel / Neon)** : le seed écrit dans la base désignée par `DATABASE_URL` (fichier `.env` local **ou** variable d'environnement). Pour peupler exactement la base utilisée par le déploiement Vercel, copiez la chaîne `DATABASE_URL` depuis *Vercel → Settings → Environment Variables* et lancez :
 
----
+```bash
+DATABASE_URL="postgresql://…-pooler….aws.neon.tech/stagetrackdb?sslmode=require" \
+  npm run db:seed:demo-mass-v3
+```
 
-## 7. Modules de production transverses
+### 6.5 Identifiants du jeu massif v3 (`seed-demo-mass-v3.ts`)
 
-| Module | Fichiers | Description |
+**Mot de passe unique de démonstration : `StageTrack@2026!`** — onboarding de première connexion désactivé, chaque compte ouvre directement son espace.
+
+| Profil | Identifiant | Espace de connexion |
 |---|---|---|
-| **Notifications internes (cloche in-app)** | `prisma/schema.prisma` (modèle `Notification`), `src/lib/notifications.ts`, `src/app/api/notifications/route.ts`, `src/components/notifications/notification-bell.tsx` | Complément in-app des e-mails Gmail : chaque événement métier clé des 6 espaces (candidatures, stages, conventions, tâches, journaux, mémoires, soutenances, incidents, transferts, messages tripartites/privés…) dépose une notification persistante. Cloche `<NotificationBell />` dans les 4 shells (= 6 espaces) : badge doré non-lues, popover des 20 dernières, poll léger `/api/notifications` toutes les 30 s, redirection au clic + « tout marquer comme lu ». **Après mise à jour : `npx prisma db push` pour créer la table.** |
-| **Stage garanti idempotent** | `src/lib/internship-ensure.ts`, `src/app/entreprise/actions.ts`, `src/lib/etudiant-data.ts` | Toute candidature ACCEPTEE (conversion « Convertir en stagiaire » OU glisser-déposer Kanban) crée immédiatement un stage `Intern` en `status: "ACTIF"` avec les liens `studentId` / `universityId` / `departmentId` / `academicYear` issus du profil ACTUEL + sa Convention tripartite (ou bipartite) avec `verificationCode` unique. Les lectures étudiant acceptent `ACTIF` et `TERMINE` (ACTIF prioritaire) et `repairAcceptedStudentInternships()` répare rétroactivement au chargement de `/etudiant/mon-stage`, `/etudiant/dashboard` et `/etudiant/documents` les dossiers acceptés restés sans stage. |
-| **Téléversement Vercel Blob** | `src/app/api/upload/route.ts` | `POST /api/upload` (multipart) : logos, photos, CV et mémoires ≤ 10 Mo, natures `logo-entreprise`, `logo-etablissement`, `photo-etudiant`, `memoire-pdf`… Sans `BLOB_READ_WRITE_TOKEN`, repli élégant en data URL base64 (≤ 4 Mo) — rien ne casse en local. |
-| **PDF officiels + QR Code** | `src/lib/pdf.ts`, `src/app/api/pdf/convention/[id]`, `src/app/api/pdf/attestation/[id]`, `src/app/verifier/[code]` | Convention A4 (4 blocs de signatures horodatées) et Attestation avec cachet numérique ; chaque document porte un **QR Code** pointant vers la page publique `/verifier/[verificationCode]` qui atteste l'authenticité du document. |
-| **Notifications e-mail (Gmail SMTP)** | `src/lib/mailer.ts` | nodemailer + `GMAIL_USER`/`GMAIL_APP_PASSWORD`, templates HTML aux couleurs de marque. 5 déclencheurs câblés : ① convocation entretien → étudiant, ② convention signée → Chef de Département, ③ visa pédagogique accordé → Direction des Stages, ④ thème/PDF du mémoire soumis → Maître de Mémoire, ⑤ « Bon à Soutenir » → étudiant + Chef. **Le mot de passe d'application est automatiquement nettoyé de ses espaces** (`replace(/\s+/g, "")` — Google l'affiche par groupes de 4 lettres). Sans configuration SMTP, journalisation console propre. |
-| **Messagerie tripartite** | `prisma` (modèle `StageMessage`), `src/app/actions/stage-messages.ts`, `src/components/espace-membre/tripartite-chat.tsx` | Fil de discussion par stage réunissant **Étudiant · Tuteur · Maître de Mémoire** (autorisation stricte côté serveur), intégré à `/etudiant/mon-stage`, `/tuteur/*` et `/maitre-memoire/messagerie`. |
-| **Offres externes** | `src/lib/external-offers.ts` | Agrégation publique **Remotive + Arbeitnow** (timeouts courts, dégradation silencieuse), badge « Offre externe », score de compatibilité IA identique et candidature sur le site d'origine. |
-| **Annuaire public /partenaires** | `src/app/partenaires`, `src/lib/stagetrack-data.ts` | Vitrine ouverte des entreprises partenaires : logo officiel, ville, secteur et nombre d'offres ouvertes — accessible depuis la Navbar. |
-| **Pré-inscriptions CSV** | `src/app/etablissement/actions.ts` (`importMatriculesCsv`) | La Direction importe un CSV « matricule, nom, niveau » : seuls ces matricules peuvent revendiquer un compte étudiant (modèle `AllowedMatricule`, statistiques en attente/revendiquées). |
-| **PWA** | `public/manifest.json`, `src/app/layout.tsx` | Manifest installable (thème Vert Sapin), raccourcis Offres/Candidatures, métadonnées complètes. |
-| **Durcissement sécurité** | `next.config.ts`, `src/proxy.ts`, `src/lib/rate-limit.ts`, `src/lib/sanitize.ts`, `src/app/api/upload/route.ts` | **En-têtes HTTP** sur toutes les routes : `X-Frame-Options: DENY` (clickjacking), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS 2 ans. **Rate limiting** mémoire par clé : connexion 5 échecs / 15 min (IP + identifiant), inscription 5 / h / IP, IA 20 / min / utilisateur, contact public 3 / 10 min / IP, téléversement 30 / 10 min / utilisateur. **Assainissement des entrées** (`stripDangerousHtml`, `sanitizeText`, `sanitizeEmail`) : neutralisation `<script>`, `onerror=`, `javascript:` avant insertion base / envoi e-mail. **Garde de routes** (`src/proxy.ts`) : JWT vérifié en Edge sur les 6 espaces privés + redirections de migration. **IDOR** : chaque action serveur et route PDF (`convention/[id]`, `attestation/[id]`) revérifie la propriété de la ressource (401/403/404). **Téléversement durci** : liste blanche MIME + extension + **magic bytes** (SVG refusés, exécutables déguisés rejetés), plafonds 5/10 Mo, nom de fichier assaini. **Cookie de session** : `httpOnly`, `SameSite=Lax`, `Secure` en production. |
+| **Université** (Direction des Stages) | `stages@insti-lokossa.demo.stagetrack.bj` — autres établissements : `stages@{ifri\|eneam\|epac\|uac\|unstim\|up}.demo.stagetrack.bj` | Université / Entité |
+| **Chef de Département** | `chef.gei@insti-lokossa.demo.stagetrack.bj` · `chef.gc@…` · `chef.gmp@…` · `chef.gl@…` · `chef.gl@ifri.demo.stagetrack.bj` · `chef.ig@ifri…` · `chef.ig@eneam…` · `chef.ges@eneam…` · `chef.ge@epac…` · `chef.gm@epac…` · `chef.seg@uac…` · `chef.mi@unstim…` · `chef.st@unstim…` · `chef.fast@up…` · `chef.fa@up…` | Université / Entité |
+| **Maître de Mémoire** | `memoire1@insti-lokossa.demo.stagetrack.bj` → `memoire4@…` (motif `memoire{1..4}@{établissement}.demo.stagetrack.bj`, 4 par université) | Université / Entité |
+| **Étudiant académique** | matricule **`INSTI-2026-101`** → `INSTI-2026-121` (idem `IFRI-2026-…`, `ENEAM-2026-…`, `EPAC-2026-…`, `UAC-2026-…`, `UNSTIM-2026-…`, `UP-2026-…`) | Étudiant |
+| **Stagiaire professionnel** | matricule `PRO-2026-101` → `PRO-2026-190` (conventions bipartites) | Étudiant |
+| **Admin RH entreprise** | `rh@kkiapay.demo.stagetrack.bj` · `rh@ecobank-benin.demo.stagetrack.bj` · `rh@mtn-benin.demo.stagetrack.bj` (motif `rh@{slug-entreprise}.demo.stagetrack.bj`) | Entreprise |
+| **Tuteur / Maître de stage** | `tuteur@kkiapay.demo.stagetrack.bj` (motif `tuteur@{slug-entreprise}.demo.stagetrack.bj`) | Entreprise |
+
+Le script affiche à l'issue de son exécution un récapitulatif « COMPTES DE TEST » et vérifie la connexion sur dix comptes représentatifs.
+
+### 6.6 Identifiants du jeu canonique (socle KKiaPay + auto-seeds)
+
+| Profil | Identifiant | Espace |
+|---|---|---|
+| Étudiant vitrine (chaîne complète : offre → candidature → stage → convention → mémoire) | matricule `IFRI-2026-042` (Sènami Djogbenou) | Étudiant |
+| Étudiants INSTI | matricules `INSTI-2026-001` → `INSTI-2026-015` | Étudiant |
+| Université — Direction des Stages (signature officielle) | `stages@insti-lokossa.bj` | Université / Entité |
+| Chefs de Département | `chef.gei@insti-lokossa.bj` · `chef.gc@…` · `chef.gmp@…` · `chef.gl@…` · `chef.gl@ifri.uac.bj` · `chef.ig@ifri.uac.bj` | Université / Entité |
+| Maître de Mémoire | `memoire.gei@insti-lokossa.bj` | Université / Entité |
+| Admin RH — KKiaPay | `marcelle.ahouansou@kkiapay.me` | Entreprise |
+| Tuteurs — KKiaPay | `serge.dossou@kkiapay.me` · `aicha.kponou@kkiapay.me` | Entreprise |
+
+Le même mot de passe `StageTrack@2026!` s'applique à l'ensemble du jeu canonique.
+
+### 6.7 Vérifier les comptes présents dans une base donnée (`db:check`)
+
+Le script de diagnostic `scripts/check-demo-accounts.ts` liste, pour la base interrogée : la volumétrie par rôle, la présence des comptes de démonstration des deux générations (avec leurs états : suspendu, corbeille, onboarding), les familles de matricules réellement en base et les domaines e-mail rencontrés — sans jamais afficher d'identifiant de connexion :
+
+```bash
+npm run db:check                                                    # base du .env local
+DATABASE_URL="postgresql://…-pooler….aws.neon.tech/stagetrackdb?sslmode=require" \
+  npm run db:check                                                  # base de production
+```
+
+Comparez l'hôte imprimé par le script avec celui de la variable `DATABASE_URL` de Vercel : s'ils diffèrent, vous n'interrogez pas la même branche Neon (voir dépannage ci-dessous).
+
+### 6.8 Déploiement sur Vercel
+
+1. **Importer le dépôt** dans Vercel (*Add New… → Project*) ; le build `next build` ne nécessite aucun réglage supplémentaire ;
+2. **Renseigner les variables d'environnement** (§6.2) dans *Settings → Environment Variables* — notamment `DATABASE_URL` (chaîne **pooler** de la branche Neon de production), `DIRECT_URL`, `AUTH_SECRET`, puis optionnellement `GROQ_API_KEY`, `BLOB_READ_WRITE_TOKEN`, `GMAIL_USER` / `GMAIL_APP_PASSWORD`, `NEXT_PUBLIC_APP_URL` ;
+3. **Synchroniser le schéma** sur la base de production depuis votre machine : `DIRECT_URL="…" npx prisma db push` (ou `DATABASE_URL="…" npm run db:seed:demo-mass-v3` pour peupler) ;
+4. **Vérifier la branche Neon** : sur Neon, le projet expose des branches (ex. `main`, `production`) ; la chaîne copiée doit provenir de la **même branche** que celle référencée par Vercel — une divergence produit une base « vide » côté application alors que la console Neon affiche des données ;
+5. **Déployer puis contrôler** : chaque `git push` vers `main` déclenche un déploiement ; contrôlez ensuite `/verifier/[code]` sur un PDF réel et `npm run db:check` contre la chaîne de production pour confirmer la cohérence des comptes.
+
+### 6.9 Dépannage — « Connexion impossible » et incidents courants
+
+| Message affiché à la connexion | Cause probable | Remède |
+|---|---|---|
+| « Aucun compte trouvé avec cet identifiant. » | L'identifiant n'existe pas dans **la base interrogée** : jeu canonique vs jeu v3 confondu ; seed non exécuté sur la base de production ; `DATABASE_URL` de Vercel pointant vers une autre branche Neon | 1) Utilisez les identifiants du jeu réellement chargé (§6.5 ou §6.6) ; 2) vérifiez avec `DATABASE_URL="<chaîne Vercel>" npm run db:check` ; 3) re-peuplez : `DATABASE_URL="<chaîne Vercel>" npm run db:seed:demo-mass-v3` |
+| « Mot de passe incorrect. » | Le compte existe ; le mot de passe est erroné | Mot de passe de démonstration unifié : `StageTrack@2026!` |
+| « Ce compte a été désactivé par l'administration. » | Compte placé à la corbeille (soft delete) depuis la console stagetrack-admin | Restaurez le compte depuis la corbeille de la console admin |
+| « Votre compte a été suspendu par l'administration StageTrack. Motif : … » | Suspension administrateur (`isSuspended`) | Réactivation avec levée de suspension depuis la console admin |
+| « Trop de tentatives. Réessayez dans 15 minutes. » | Anti brute-force déclenché (5 échecs / 15 min, clé IP + identifiant) | Attendre quinze minutes puis réessayer avec les identifiants exacts |
+| Message de maintenance officiel | `maintenanceMode` activé depuis la console admin | Désactiver le mode maintenance dans la console stagetrack-admin |
+| « Ce compte est un compte étudiant / entreprise / établissement — utilisez l'espace … » | Espace de connexion ne correspondant pas au rôle du compte | Sélectionner l'espace correspondant au rôle (Étudiant, Entreprise ou Université / Entité) |
+| « Connexion impossible : … » (erreur 500) | Exception serveur (base injoignable, schéma désynchronisé) | Vérifier `DATABASE_URL` / `DIRECT_URL`, lancer `npx prisma db push`, contrôler que Neon n'est pas suspendu |
+| `P1001 : Can't reach database server` | Chaîne de connexion ou branche Neon incorrecte | Comparer l'hôte avec la console Neon (pooler vs direct, branche `production` vs `main`) |
+| `P2021 : Table does not exist` | Schéma non synchronisé | `npx prisma db push` |
+| Dashboard établissement vide en local | Socle non peuplé | `npm run db:seed` puis `npm run db:seed:demo-mass-v3` |
+| Réponses IA « mode dégradé » | `GROQ_API_KEY` absente | Ajouter la clé dans `.env` (et dans Vercel) puis redéployer / redémarrer |
+
+> **Rappel de la règle d'or** : un identifiant de démonstration ne « fonctionne » que dans la base où son jeu a été chargé, interrogée par le déploiement qui sert la page de connexion. Le trio *identifiant du bon jeu + bonne base + bon espace de connexion* résout la quasi-totalité des cas de « Connexion impossible ».
 
 ---
 
-## 8. Scripts npm
+## Scripts npm de référence
 
 | Commande | Action |
 |---|---|
-| `npm run dev` | Serveur de développement (http://localhost:3000) |
-| `npm run build` | Build de production |
-| `npm start` | Serveur de production |
+| `npm run dev` / `npm run build` / `npm start` | Développement (port 3000) · build de production · serveur de production |
 | `npm run lint` | ESLint |
-| `npm run db:push` | Synchronise le schéma Prisma avec Neon |
-| `npm run db:generate` | Régénère le client Prisma |
-| `npm run db:seed` | Seed Entreprise (KKiaPay) |
-| `npm run db:seed:demo-v2` | **Seed massif v2 (RECOMMANDÉ)** : le double enrichi — ~200 entreprises avec **vrais logos téléchargés**, 8 universités, 156 étudiants avec **photos de profil**, ~280 offres, 220 candidatures, 114 stagiaires complets, soutenance/avenants/incidents/requêtes/transferts/documents/notifications — mot de passe unique `StageTrack@2026!` (idempotent, non destructif) |
-| `npm run db:seed:demo-mass` | Ancien seed massif (103 entreprises, 6 universités, 78 étudiants, 108 offres, 57 stagiaires) — conservé, englobé par le v2 |
-| `npm run db:backfill-verification-codes` | Complète en une fois les `verificationCode` NULL des Conventions/Attestations historiques (les PDF réparent aussi à la volée) |
-| `npm run db:migrate` | Crée une migration (`prisma migrate dev`) |
+| `npm run db:push` / `db:generate` / `db:migrate` / `db:reset` | Synchronisation du schéma · génération du client · migration · réinitialisation |
+| `npm run db:seed` | Seed canonique Entreprise (KKiaPay) |
+| `npm run db:seed:demo-mass-v3` | **Jeu de démonstration massif v3 — recommandé** (idempotent, non destructif) |
+| `npm run db:seed:demo-mass-v2` | Jeu massif v2 (génération précédente, conservée) |
+| `npm run db:check` | Diagnostic des comptes de démonstration sur la base interrogée |
+| `npm run db:backfill-verification-codes` | Attribution rétroactive des codes de vérification QR |
 
 ---
 
-## 9. Structure du projet
+<div align="center">
 
-```
-prisma/schema.prisma             # Schéma PostgreSQL/Neon (17 modèles + enums Role, UniversityMemberRole) — User.profileCompleted
-src/lib/db.ts                    # Client Prisma (singleton, robuste aux .env du sandbox)
-src/lib/groq.ts                  # Client Groq mutualisé (bascule primaire → repli)
-src/lib/groq-fallback.ts         # Replis « mode dégradé » Entreprise
-src/lib/groq-etudiant.ts         # Prompts + replis Étudiant
-src/lib/groq-etablissement.ts    # Prompts + replis Établissement (fit, cohorte, copilote)
-src/lib/etudiant-seed.ts         # Auto-seed Étudiant (IFRI-2026-042)
-src/lib/etablissement-seed.ts    # Auto-seed Établissement (INSTI Lokossa)
-src/lib/etudiant-data.ts         # Requêtes/alertes Étudiant
-src/lib/etudiant-format.ts       # Helpers purs client-safe (compatScore, scoreTone)
-src/lib/etablissement-data.ts    # Contexte de session (JWT + prévisualisation) + requêtes des 8 vues
-src/lib/password.ts              # crypto.scrypt natif (hash + vérification)
-src/lib/jwt.ts                   # JWT jose (HS256) du cookie stagetrack_session
-src/lib/session.ts               # getSessionUser() + périmètres de rôle (Étudiant/Entreprise/Université)
-src/lib/session-types.ts         # Types partagés de session
-src/lib/mailer.ts                # Notifications e-mail Gmail SMTP (5 déclencheurs)
-src/lib/pdf.ts                   # Génération PDF pdf-lib (convention / attestation + QR)
-src/lib/external-offers.ts       # Agrégation offres Remotive / Arbeitnow
-src/proxy.ts                     # Protection des routes (JWT, rôles, onboarding profileCompleted)
-src/app/api/{entreprise,etudiant,etablissement}/ai/  # Endpoints IA Groq
-src/app/entreprise/              # Espace Admin RH (6 pages + actions.ts)
-src/app/etudiant/                # Espace Étudiant (8 pages + actions.ts)
-src/app/etablissement/           # Espace Direction des Stages (permissions Admin)
-src/app/tuteur/                  # Espace Tuteur / Maître de Stage (COMPANY, non-admin)
-src/app/chef-departement/        # Espace Chef de Département (visa pédagogique, encadreurs)
-src/app/maitre-memoire/          # Espace Maître de Mémoire (mémoires, Bon à Soutenir)
-src/app/partenaires/             # Annuaire public des entreprises partenaires
-src/app/verifier/[code]/         # Page publique de vérification QR des PDF officiels
-src/app/api/upload/              # Téléversement Vercel Blob (graceful degradation)
-src/app/api/pdf/                 # Convention & Attestation — PDF A4 + QR Code
-src/app/api/auth/                # login · logout · me · register (scrypt + JWT)
-src/components/{entreprise,etudiant,etablissement}/  # Shells + composants client
-scripts/seed-entreprise.ts       # Seed complet Entreprise (npm/tsx/bun)
-```
+**StageTrack** — Projet de Licence en Informatique et Télécommunications, Mention Très Bien
+Auteur : **Clément Kouton** · Supervision : **M. Abel Konnon**, Enseignant-chercheur Ph.D. (INSTI Lokossa — UNSTIM, Bénin)
 
-**Modèles clés du schéma** : `User` (`profileCompleted`, `passwordHash` scrypt), `UniversityProfile`, `Department` (spécialités `String[]`), `UniversityMember` (`ADMIN_SCHOOL` / `HEAD_OF_DEPARTMENT` / `THESIS_SUPERVISOR`), `StudentProfile` (`universityId`, `departmentId`, `specialty`), `Company`, `TeamMember` (`userId`), `Offer`, `Candidature`, `Intern` (`departmentId`, `thesisSupervisorId`, `thesisTitle`), `InternshipTask`, `PresenceSheet`, `WeeklyJournal`, `Convention` (circuit : `signedStudent` → `signedCompany` → `pedagogicalApproved` → `signedUniversity`, `verificationCode`), `Evaluation`, `Attestation` (`verificationCode`), `StageMessage` (messagerie tripartite), `AllowedMatricule` (pré-inscriptions CSV), `StudentDocument`.
-
----
-
-## 10. Dépannage
-
-| Problème | Solution |
-|---|---|
-| `P1001: Can't reach database server` | Vérifiez `DIRECT_URL`/`DATABASE_URL`, et que votre Neon n'est pas suspendu |
-| `P1012: Environment variable not found` | Le fichier `.env` est absent ou incomplet (refaire l'étape 2) |
-| `Error: the URL must start with postgresql://` | Une ancienne variable `DATABASE_URL` est exportée dans votre terminal → fermez et rouvrez le terminal |
-| `P2021: Table does not exist` | Lancez `npx prisma db push` |
-| Dashboard Établissement vide | Ouvrez simplement `/etablissement/dashboard` : le seed auto se déclenche au premier chargement |
-| L'IA répond « mode dégradé » | Ajoutez `GROQ_API_KEY` dans `.env` puis redémarrez `npm run dev` |
-| Port 3000 occupé | `npx kill-port 3000` ou changez le port : `npm run dev -- -p 3001` |
+</div>

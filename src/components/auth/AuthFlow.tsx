@@ -135,7 +135,7 @@ export function AuthFlow({
         nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : null;
       const apiRedirect = redirect ?? ROLE_REDIRECT[nextRole];
       const onboardingPending = apiRedirect.includes("onboarding=1");
-      router.push(safeNext && !onboardingPending ? safeNext : apiRedirect);
+      window.location.assign(safeNext && !onboardingPending ? safeNext : apiRedirect);
     }, 1800);
   };
 

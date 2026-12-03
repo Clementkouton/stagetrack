@@ -8,6 +8,7 @@
  *   (l'application ne casse jamais, l'UI l'indique clairement).
  */
 import Groq from "groq-sdk";
+import { db } from "@/lib/db";
 
 export const GROQ_MODELS = {
   complex: { primary: "openai/gpt-oss-120b", fallback: "llama-3.3-70b-versatile" },
@@ -15,6 +16,14 @@ export const GROQ_MODELS = {
 } as const;
 
 export type GroqTask = "complex" | "fast";
+
+/** Contexte de traçabilité budgétaire d'un appel IA (journal AiUsageLog partagé avec la console admin). */
+export interface GroqUsageMeta {
+  /** Espace émetteur : STUDENT | COMPANY | UNIVERSITY | ADMIN */
+  space: string;
+  /** Fonction métier : ex. "Coach Carrière", "Génération d'offre", "Analyse de candidature" */
+  feature: string;
+}
 
 export const hasGroqKey = (): boolean => Boolean(process.env.GROQ_API_KEY);
 
@@ -80,10 +89,52 @@ async function chatWithModel(
   return content;
 }
 
-/** Appel Groq avec bascule automatique vers le modèle de repli en cas d'erreur. */
+/**
+ * Journalise chaque appel Groq (succès OU échec) dans AiUsageLog — table
+ * partagée avec la console d'administration stagetrack-admin pour le suivi
+ * budgétaire. Enregistrement non bloquant : toute erreur est silencieusement
+ * ignorée afin de ne jamais faire échouer la requête utilisateur pour un
+ * problème de journalisation.
+ */
+async function logAiUsage(
+  meta: GroqUsageMeta | undefined,
+  model: string,
+  messages: Groq.Chat.ChatCompletionMessageParam[],
+  success: boolean,
+  tokensEstimate: number,
+): Promise<void> {
+  if (!meta) return;
+  try {
+    await db.aiUsageLog.create({
+      data: {
+        space: meta.space,
+        feature: meta.feature,
+        model,
+        tokensEstimate: Math.max(0, Math.round(tokensEstimate)),
+        success,
+      },
+    });
+  } catch {
+    // Journalisation silencieuse : jamais bloquante.
+  }
+}
+
+/** Estimation simple du nombre de tokens (≈ 4 caractères / token). */
+function estimateTokens(messages: Groq.Chat.ChatCompletionMessageParam[]): number {
+  const chars = messages.reduce(
+    (sum, m) => sum + (typeof m.content === "string" ? m.content.length : 0),
+    0,
+  );
+  return Math.ceil(chars / 4);
+}
+
+/** Appel Groq avec bascule automatique vers le modèle de repli en cas d'erreur.
+ *  Chaque tentative (primaire puis repli) est journalisée dans AiUsageLog
+ *  lorsque le paramètre `meta` est fourni par la route appelante. */
 export async function groqChat(
   task: GroqTask,
   messages: Groq.Chat.ChatCompletionMessageParam[],
+  meta?: GroqUsageMeta,
 ): Promise<{ content: string; model: string }> {
   const models = GROQ_MODELS[task];
   const order = [models.primary, models.fallback];
@@ -91,9 +142,11 @@ export async function groqChat(
   for (const model of order) {
     try {
       const content = await chatWithModel(model, messages);
+      await logAiUsage(meta, model, messages, true, estimateTokens(messages));
       return { content, model };
     } catch (error) {
       lastError = error;
+      await logAiUsage(meta, model, messages, false, estimateTokens(messages));
     }
   }
   throw lastError instanceof Error ? lastError : new Error("Erreur Groq inconnue");
@@ -190,4 +243,3 @@ export function appreciationPrompt(payload: {
     "sans titre ni formatage Markdown : uniquement le paragraphe d'appréciation.",
   ].join("\n");
 }
-

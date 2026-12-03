@@ -114,13 +114,12 @@ export function HowItWorksStudent() {
           {steps.map((step, index) => (
             <StepCard
               key={step.title}
-              step={`0${index + 1}`}
+
               icon={step.icon}
               title={step.title}
               description={step.description}
               variant="student"
-              index={index}
-            />
+              index={index} step={""}            />
           ))}
         </div>
 
@@ -188,13 +187,11 @@ export function HowItWorksCompany() {
           {steps.map((step, index) => (
             <StepCard
               key={step.title}
-              step={`0${index + 1}`}
               icon={step.icon}
               title={step.title}
               description={step.description}
               variant="company"
-              index={index}
-            />
+              index={index} step={""}            />
           ))}
         </div>
 

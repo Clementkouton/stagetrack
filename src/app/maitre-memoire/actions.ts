@@ -14,6 +14,7 @@ import { db } from "@/lib/db";
 import { getEtablissementContext } from "@/lib/etablissement-data";
 import { createNotification } from "@/lib/notifications";
 import { sendSupervisionSessionInvitation } from "@/lib/mailer";
+import { logActivity } from "@/lib/activity-logger";
 
 interface ActionResult {
   ok: boolean;
@@ -418,6 +419,16 @@ export async function saveRapporteurEvaluation(input: RapporteurEvaluationInput)
         rapporteurResultsScore: input.results,
         rapporteurReport: report,
       },
+    });
+    // Journal d'activité partagé (console admin stagetrack-admin) — évaluation du Rapporteur.
+    void logActivity({
+      category: "SUPERVISOR",
+      actorUserId: null,
+      actorName: guard.memberName,
+      action: "RAPPORTEUR_EVALUATION_SUBMITTED",
+      description: `Grille du Rapporteur enregistrée par ${guard.memberName} (Maître de Mémoire) — stage ${input.internshipId} : rédaction ${input.writing}/5, méthodologie ${input.method}/5, résultats ${input.results}/5.`,
+      targetType: "Intern",
+      targetId: input.internshipId,
     });
     revalidateEncadrement();
     return { ok: true };

@@ -7,6 +7,9 @@
  * Ville, Domaine / Secteur, Mode de travail, Durée et Gratification.
  * Les offres externes agrégées portent le badge « Offre externe ».
  * Chaque carte propose Postuler (Vert Sapin) et Détails (fiche publique).
+ * Pagination complète : 12 / 24 / 48 offres par page (12 par défaut),
+ * retour automatique à la page 1 dès qu'un filtre change et remontée
+ * fluide en haut de la section à chaque changement de page.
  */
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -17,8 +20,9 @@ import {
   IconSearch,
   IconSearchOff,
 } from "@tabler/icons-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DataPagination } from "@/components/ui/data-pagination";
 import type { LandingOfferItem } from "@/lib/landing-data";
 import { workModeLabel } from "@/lib/landing-data";
 import { cn } from "@/lib/utils";
@@ -34,6 +38,9 @@ function distinct(values: string[]): string[] {
 /** Filtre gratification : Toutes / Rémunérée / À négocier. */
 type GratificationFilter = "toutes" | "remuneree" | "a-negocier";
 
+/** Tailles de page proposées sur le catalogue public. */
+const PAGE_SIZES = [12, 24, 48] as const;
+
 export function OffersCatalog({
   offers,
   studentAuthed,
@@ -47,6 +54,9 @@ export function OffersCatalog({
   const [workMode, setWorkMode] = useState("tous");
   const [duration, setDuration] = useState("toutes");
   const [gratification, setGratification] = useState<GratificationFilter>("toutes");
+  const [pageSize, setPageSize] = useState<number>(12);
+  const [page, setPage] = useState(1);
+  const resultsTopRef = useRef<HTMLDivElement | null>(null);
 
   const options = useMemo(() => {
     const local = offers.filter((o) => !o.external);
@@ -89,6 +99,16 @@ export function OffersCatalog({
     });
   }, [offers, query, city, sector, workMode, duration, gratification]);
 
+  /** Toute modification de filtre ramène à la page 1. */
+  const backToFirstPage = (): void => setPage(1);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const paged = useMemo(
+    () => filtered.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [filtered, safePage, pageSize],
+  );
+
   const hasActiveFilters =
     query.trim() !== "" ||
     city !== "Toutes" ||
@@ -104,10 +124,11 @@ export function OffersCatalog({
     setWorkMode("tous");
     setDuration("toutes");
     setGratification("toutes");
+    setPage(1);
   };
 
   const selectTrigger =
-    "h-11 w-full rounded-xl border-slate-200/80 bg-slate-50/60 text-[13px] text-ink focus-visible:ring-brand/20";
+    "h-11 w-full min-w-0 rounded-xl border-slate-200/80 bg-slate-50/60 text-[13px] text-ink focus-visible:ring-brand/20 [&>span]:truncate";
 
   return (
     <div>
@@ -124,14 +145,23 @@ export function OffersCatalog({
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                backToFirstPage();
+              }}
               placeholder="Mot-clé, compétence, entreprise… (ex. React, comptabilité, Orange)"
               className="h-11 w-full rounded-xl border border-slate-200/80 bg-slate-50/60 pl-10 pr-3 text-[13px] text-ink placeholder:text-slate-400 transition-colors focus:border-brand/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/15"
             />
           </label>
 
           {/* Filtre Ville */}
-          <Select value={city} onValueChange={setCity}>
+          <Select
+            value={city}
+            onValueChange={(v) => {
+              setCity(v);
+              backToFirstPage();
+            }}
+          >
             <SelectTrigger className={selectTrigger} aria-label="Filtrer par ville">
               <SelectValue placeholder="Ville" />
             </SelectTrigger>
@@ -148,7 +178,13 @@ export function OffersCatalog({
 
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {/* Filtre Domaine / Secteur */}
-          <Select value={sector} onValueChange={setSector}>
+          <Select
+            value={sector}
+            onValueChange={(v) => {
+              setSector(v);
+              backToFirstPage();
+            }}
+          >
             <SelectTrigger className={selectTrigger} aria-label="Filtrer par domaine ou secteur">
               <SelectValue placeholder="Secteur" />
             </SelectTrigger>
@@ -163,7 +199,13 @@ export function OffersCatalog({
           </Select>
 
           {/* Filtre Mode de travail */}
-          <Select value={workMode} onValueChange={setWorkMode}>
+          <Select
+            value={workMode}
+            onValueChange={(v) => {
+              setWorkMode(v);
+              backToFirstPage();
+            }}
+          >
             <SelectTrigger className={selectTrigger} aria-label="Filtrer par mode de travail">
               <SelectValue placeholder="Mode de travail" />
             </SelectTrigger>
@@ -178,7 +220,13 @@ export function OffersCatalog({
           </Select>
 
           {/* Filtre Durée */}
-          <Select value={duration} onValueChange={setDuration}>
+          <Select
+            value={duration}
+            onValueChange={(v) => {
+              setDuration(v);
+              backToFirstPage();
+            }}
+          >
             <SelectTrigger className={selectTrigger} aria-label="Filtrer par durée">
               <SelectValue placeholder="Durée" />
             </SelectTrigger>
@@ -195,7 +243,10 @@ export function OffersCatalog({
           {/* Filtre Gratification */}
           <Select
             value={gratification}
-            onValueChange={(v) => setGratification(v as GratificationFilter)}
+            onValueChange={(v) => {
+              setGratification(v as GratificationFilter);
+              backToFirstPage();
+            }}
           >
             <SelectTrigger className={selectTrigger} aria-label="Filtrer par gratification">
               <SelectValue placeholder="Gratification" />
@@ -219,28 +270,58 @@ export function OffersCatalog({
               {filtered.length > 1 ? "ent" : ""} à votre recherche
             </p>
           </div>
-          <button
-            type="button"
-            onClick={resetFilters}
-            disabled={!hasActiveFilters}
-            className={cn(
-              "inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-4 text-[13px] font-semibold transition-all duration-200",
-              hasActiveFilters
-                ? "bg-brand/5 text-brand hover:bg-brand/10"
-                : "cursor-not-allowed bg-slate-50 text-slate-300",
-            )}
-          >
-            <IconRotate size={15} />
-            Réinitialiser
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Taille de page : 12 / 24 / 48 */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-slate-500">Par page :</span>
+              <Select
+                value={String(pageSize)}
+                onValueChange={(v) => {
+                  setPageSize(Number(v));
+                  backToFirstPage();
+                }}
+              >
+                <SelectTrigger
+                  className="h-9 w-[74px] rounded-xl border-slate-200/80 bg-slate-50/60 text-[13px] font-bold text-ink focus-visible:ring-brand/20 [&>span]:truncate"
+                  aria-label="Nombre d'offres par page"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {PAGE_SIZES.map((size) => (
+                    <SelectItem key={size} value={String(size)}>
+                      {size}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <button
+              type="button"
+              onClick={resetFilters}
+              disabled={!hasActiveFilters}
+              className={cn(
+                "inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-4 text-[13px] font-semibold transition-all duration-200",
+                hasActiveFilters
+                  ? "bg-brand/5 text-brand hover:bg-brand/10"
+                  : "cursor-not-allowed bg-slate-50 text-slate-300",
+              )}
+            >
+              <IconRotate size={15} />
+              Réinitialiser
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Résultats */}
-      {filtered.length > 0 ? (
+      {/* Ancre de remontée fluide au changement de page */}
+      <div ref={resultsTopRef} aria-hidden className="scroll-mt-24" />
+
+      {/* Résultats paginés */}
+      {paged.length > 0 ? (
         <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filtered.map((offer, index) => (
+            {paged.map((offer, index) => (
               <PublicOfferCard
                 key={offer.id}
                 offer={offer}
@@ -270,6 +351,17 @@ export function OffersCatalog({
           </button>
         </div>
       )}
+
+      {/* Pagination complète */}
+      <DataPagination
+        currentPage={safePage}
+        totalPages={totalPages}
+        totalItems={filtered.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        itemLabel="offres"
+        scrollRef={resultsTopRef}
+      />
 
       {offers.length > 0 && (
         <p className="mt-8 flex items-center justify-center gap-2 text-center text-xs text-slate-400">

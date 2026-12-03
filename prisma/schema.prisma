@@ -62,6 +62,18 @@ enum DefenseStatus {
   DEFENDED // Soutenance effectuée et note finale publiée
 }
 
+// Catégorie de l'acteur d'un événement du journal d'activité partagé
+// avec la console d'administration stagetrack-admin ( même base Neon ).
+enum LogActorCategory {
+  STUDENT
+  COMPANY_ADMIN
+  TUTOR
+  UNIVERSITY_ADMIN
+  HEAD_OF_DEPT
+  SUPERVISOR
+  SYSTEM
+}
+
 // ==========================================
 // UTILISATEURS & ENTITÉS PRINCIPALES
 // ==========================================
@@ -74,6 +86,13 @@ model User {
   role             Role
   avatarUrl        String?
   profileCompleted Boolean  @default(false) // false → première connexion : onboarding obligatoire
+  // --- Gouvernance : suspension du compte par la supervision admin ---
+  isSuspended      Boolean  @default(false) // Compte suspendu par la supervision admin
+  suspendedReason  String?  @db.Text // Motif consigné lors de la suspension
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt        DateTime? // Date de mise à la corbeille (null = compte actif)
+  deletedBy        String?  // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason     String?  @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -92,6 +111,12 @@ model UniversityProfile {
   acronym   String   @unique // Ex : IFRI, ENEAM, EPAC
   city      String?
   logoUrl   String? // Logo officiel de l'établissement (Vercel Blob / data URL)
+  // --- Gouvernance : validation officielle par la supervision StageTrack ---
+  isVerified Boolean @default(false) // Compte validé par le centre de supervision
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt  DateTime? // Date de mise à la corbeille (null = établissement actif)
+  deletedBy  String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason String? @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt DateTime @default(now())
 
   students    StudentProfile[]
@@ -191,6 +216,12 @@ model Company {
   description String
   website     String?
   logoUrl     String? // Logo officiel de l'entreprise (Vercel Blob / data URL)
+  // --- Gouvernance : certification / labellisation entreprise partenaire ---
+  isVerified  Boolean  @default(false) // Entreprise certifiée par la supervision admin
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt   DateTime? // Date de mise à la corbeille (null = entreprise active)
+  deletedBy   String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason String?  @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -246,6 +277,13 @@ model Offer {
   exclusiveUniversityId String?
   exclusiveUniversity   UniversityProfile? @relation("ExclusiveOffers", fields: [exclusiveUniversityId], references: [id], onDelete: SetNull)
   exclusiveUntil        DateTime? // Priorité valable jusqu'à cette date
+  // --- Gouvernance : quarantaine anti-spam / anti-fraude (supervision) ---
+  isFlagged     Boolean  @default(false) // Offre mise en quarantaine par la modération
+  flagReason    String?  @db.Text // Motif de mise en quarantaine (mots-clés interdits, lien douteux…)
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt     DateTime? // Date de mise à la corbeille (null = offre active)
+  deletedBy     String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason  String?   @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -343,10 +381,16 @@ model Intern {
   finalMention       String?      // Mention officielle (Très Bien, Bien, Assez Bien, Passable…)
   startDate     DateTime
   endDate       DateTime
+  // --- Gouvernance : publication dans l'archive publique (bibliothèque) ---
+  publishedInLibrary Boolean  @default(true) // false → rapport masqué de l'archive publique
   totalWeeks    Int                @default(12)
   status        String             @default("ACTIF") // ACTIF | TERMINE
   vivierTag     Boolean            @default(false)
   onboarding    String             @default("") // checklist : "1|Tâche|[x]" par ligne
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt     DateTime?          // Date de mise à la corbeille (null = stage actif)
+  deletedBy     String?            // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason  String?            @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
 
@@ -425,6 +469,9 @@ model Convention {
   department          Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
   startDate           DateTime?
   endDate             DateTime?
+  // --- Gouvernance : révocation pour fraude avérée (invalide le scan QR) ---
+  isRevoked     Boolean  @default(false)
+  revokedReason String?  @db.Text
   createdAt           DateTime    @default(now())
   updatedAt           DateTime    @updatedAt
 }
@@ -451,6 +498,9 @@ model Attestation {
   reference       String   @unique
   verificationCode String? @unique @default(cuid()) // QR Code de vérification publique (nullable — voir Convention)
   content         String
+  // --- Gouvernance : révocation pour fraude avérée (invalide le scan QR) ---
+  isRevoked       Boolean  @default(false)
+  revokedReason   String?  @db.Text
   generatedAt     DateTime @default(now())
 }
 
@@ -682,4 +732,81 @@ model InternshipIncident {
   updatedAt            DateTime @updatedAt
 
   @@index([internshipId, createdAt])
+}
+
+// ==========================================
+// GOUVERNANCE PARTAGÉE AVEC LA CONSOLE ADMIN
+// (stagetrack-admin — même base PostgreSQL / Neon)
+// ==========================================
+
+// Configuration système globale (singleton id = "global"), pilotée par la
+// console d'administration : maintenance, bannière, IA, offres externes.
+model SystemConfig {
+  id                    String   @id @default("global")
+  maintenanceMode       Boolean  @default(false)
+  maintenanceMessage    String   @default("Maintenance technique programmée en cours. Merci de réessayer dans quelques minutes.")
+  globalBannerText      String?
+  globalBannerActive    Boolean  @default(false)
+  defaultAcademicYear   String   @default("2026-2027")
+  aiEnabled             Boolean  @default(true)
+  externalOffersEnabled Boolean  @default(true)
+  updatedAt             DateTime @updatedAt
+}
+
+// Journal d'activité multi-acteurs partagé avec la console d'administration
+// stagetrack-admin : chaque espace (Étudiant, Entreprise, Tuteur, Université,
+// Chef de Département, Maître de Mémoire) y dépose ses événements métier clés.
+model ActivityLog {
+  id          String           @id @default(cuid())
+  category    LogActorCategory
+  actorUserId String? // Id de l'utilisateur concerné (User.id) si acteur humain
+  actorName   String
+  actorEmail  String?
+  action      String // Code technique : AUTH_LOGIN, OFFER_PUBLISHED, CONVENTION_SIGNED…
+  description String           @db.Text // Détail lisible affiché dans la console admin
+  targetType  String? // Ex : "Offer", "Convention", "User"
+  targetId    String?
+  ipAddress   String?
+  metadata    Json? // Payload libre (avant/après, ids liés…)
+  createdAt   DateTime         @default(now())
+
+  @@index([category, createdAt])
+  @@index([actorUserId])
+}
+
+// Ticket de support déposé depuis la page /contact de StageTrack,
+// traité depuis la console d'administration (réponse par e-mail Gmail).
+model SupportTicket {
+  id          String    @id @default(cuid())
+  senderName  String
+  senderEmail String
+  profileType String // STUDENT | COMPANY | UNIVERSITY | VISITOR
+  subject     String
+  message     String    @db.Text
+  category    String    @default("OTHER") // BUG | PARTNERSHIP | ACCOUNT | OTHER
+  status      String    @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
+  adminReply  String?   @db.Text // Réponse envoyée par email Gmail au demandeur
+  repliedAt   DateTime?
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt   DateTime? // Date de mise à la corbeille (null = ticket actif)
+  deletedBy   String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason String?  @db.Text // Motif consigné lors de la mise à la corbeille
+  createdAt   DateTime  @default(now())
+
+  @@index([status, createdAt])
+}
+
+// Journal de consommation des appels IA (Groq) : alimenté après CHAQUE appel
+// (succès ou échec) pour le suivi budgétaire côté console admin.
+model AiUsageLog {
+  id             String   @id @default(cuid())
+  space          String // STUDENT | COMPANY | UNIVERSITY | ADMIN
+  feature        String // Ex : "Génération d'offre", "Analyse de candidature", "Analyse mémoire"
+  model          String // gpt-oss-120b | gpt-oss-20b
+  tokensEstimate Int      @default(0)
+  success        Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  @@index([space, createdAt])
+  @@index([model, createdAt])
 }

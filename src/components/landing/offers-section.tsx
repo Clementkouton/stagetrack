@@ -12,9 +12,9 @@
  * Bouton de bas de section : « Voir toutes les offres de stage
  * (N affichées sur TOTAL) » vers le catalogue public /offres.
  */
-import { IconArrowRight, IconBriefcase } from "@tabler/icons-react";
+import { IconArrowRight, IconBriefcase, IconBuildingSkyscraper, IconSchool, IconUsers, IconBriefcase2, IconCertificate } from "@tabler/icons-react";
 import Link from "next/link";
-import type { LandingOfferItem } from "@/lib/landing-data";
+import type { LandingOfferItem, LandingStats } from "@/lib/landing-data";
 import { Reveal, SectionBadge, SectionHeading } from "./shared";
 import { PublicOfferCard } from "@/components/offers/offer-card";
 
@@ -22,12 +22,15 @@ export function OffersSection({
   offers,
   totalOffers,
   studentAuthed,
+  stats,
 }: {
   /** Les 6 offres récentes (décidées côté serveur). */
   offers: LandingOfferItem[];
   /** Nombre total d'offres publiées (libellé du CTA). */
   totalOffers: number;
   studentAuthed: boolean;
+  /** Compteurs réels (Neon) affichés sous le CTA — jamais 0 si la base est peuplée. */
+  stats?: LandingStats;
 }) {
   return (
     <section id="offres" className="scroll-mt-24 bg-slate-50 py-20 sm:py-24">
@@ -90,7 +93,63 @@ export function OffersSection({
             />
           </Link>
         </Reveal>
+
+        {/* Compteurs réels de la plateforme (base Neon, temps réel) */}
+        {stats && (
+          <Reveal delay={0.25} className="mt-8">
+            <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              <LandingCounter
+                icon={<IconBriefcase2 size={15} />}
+                value={stats.offers}
+                label="Offres publiées"
+              />
+              <LandingCounter
+                icon={<IconBuildingSkyscraper size={15} />}
+                value={stats.companies}
+                label="Entreprises"
+              />
+              <LandingCounter
+                icon={<IconUsers size={15} />}
+                value={stats.students}
+                label="Étudiants"
+              />
+              <LandingCounter
+                icon={<IconCertificate size={15} />}
+                value={stats.activeInternships}
+                label="Stages actifs"
+              />
+              <LandingCounter
+                icon={<IconSchool size={15} />}
+                value={stats.universities}
+                label="Établissements"
+              />
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
+  );
+}
+
+/** Compteur réel : libellé + valeur issue de la base Neon au fil de l'eau. */
+function LandingCounter({
+  icon,
+  value,
+  label,
+}: {
+  icon: React.ReactNode;
+  value: number;
+  label: string;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-1 rounded-2xl border border-slate-200/80 bg-white px-3 py-4 text-center shadow-sm shadow-slate-100">
+      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/5 text-brand">
+        {icon}
+      </span>
+      <p className="text-xl font-extrabold tracking-tight text-ink">
+        {value.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ")}
+      </p>
+      <p className="text-[11.5px] font-medium uppercase tracking-wide text-slate-500">{label}</p>
+    </div>
   );
 }

@@ -257,7 +257,7 @@ function PasswordField<T extends FieldValues>({
 }
 
 const STRENGTH_BARS = ["bg-red-400", "bg-orange-400", "bg-gold", "bg-brand"];
-const STRENGTH_TEXT = ["text-red-500", "text-orange-500", "text-gold-dark", "text-brand"];
+const STRENGTH_TEXT = ["text-white", "text-orange-500", "text-gold-dark", "text-brand"];
 
 function PasswordStrengthMeter({ password }: { password: string }) {
   const strength = passwordStrength(password);

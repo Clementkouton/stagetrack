@@ -29,6 +29,7 @@ import {
   type JournalPayload,
 } from "@/lib/groq-etudiant";
 import { getSessionUser } from "@/lib/session";
+import { getSystemConfig } from "@/lib/system-config";
 import {
   RATE_LIMITS,
   aiKey,
@@ -184,6 +185,18 @@ const splitEmail = (raw: string): { subject: string; body: string } => {
 /* -------------------------------- Route -------------------------------- */
 
 export async function POST(req: Request) {
+  /* ---- Gouvernance : IA désactivée ou maintenance depuis la console admin ---- */
+  const { maintenanceMode, aiEnabled, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return NextResponse.json({ ok: false, error: maintenanceMessage }, { status: 503 });
+  }
+  if (!aiEnabled) {
+    return NextResponse.json(
+      { ok: false, error: "Les assistants IA de StageTrack sont temporairement désactivés par l\'administration. Merci de réessayer plus tard." },
+      { status: 503 },
+    );
+  }
+
   /* ---- Sécurité : session authentifiée obligatoire (401 si anonyme) ---- */
   const sessionUser = await getSessionUser();
   if (!sessionUser) {
@@ -263,7 +276,7 @@ export async function POST(req: Request) {
         { role: "user", content: parsed.message },
       ];
       const task: GroqTask = parsed.model === "openai/gpt-oss-20b" ? "fast" : "complex";
-      const { content, model } = await groqChat(task, messages);
+      const { content, model } = await groqChat(task, messages, { space: "STUDENT", feature: "Coach Carrière" });
       return NextResponse.json({ ok: true, content, model });
     }
 
@@ -273,7 +286,7 @@ export async function POST(req: Request) {
         ...(parsed.history ?? []).map((h) => ({ role: h.role, content: h.content })),
         ...(parsed.message ? [{ role: "user" as const, content: parsed.message }] : []),
       ];
-      const { content, model } = await groqChat("complex", messages);
+      const { content, model } = await groqChat("complex", messages, { space: "STUDENT", feature: "Simulation d'entretien" });
       return NextResponse.json({ ok: true, content, model });
     }
 
@@ -282,7 +295,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("complex", [
         { role: "system", content: `${STUDENT_SYSTEM_BASE} Vous optimisez des CV étudiants pour des offres de stage précises.` },
         { role: "user", content: cvPrompt(parsed.payload) },
-      ]);
+      ], { space: "STUDENT", feature: "Optimisation de CV" });
       const missing = toLines(grabBlock(content, "MANQUANT:", "RESUME:") ?? "");
       const resume = grabBlock(content, "RESUME:", "RECO:") ?? content.slice(0, 600);
       const reco = toLines(grabBlock(content, "RECO:") ?? "");
@@ -300,7 +313,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("complex", [
         { role: "system", content: `${STUDENT_SYSTEM_BASE} Vous rédigez des lettres de motivation personnalisées pour des stages.` },
         { role: "user", content: lettrePrompt(parsed.payload) },
-      ]);
+      ], { space: "STUDENT", feature: "Lettre de motivation" });
       return NextResponse.json({ ok: true, model, letter: content.trim() });
     }
 
@@ -308,7 +321,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("fast", [
         { role: "system", content: `${STUDENT_SYSTEM_BASE} Vous rédigez des emails de relance de candidature courts et professionnels.` },
         { role: "user", content: relancePrompt(parsed.payload) },
-      ]);
+      ], { space: "STUDENT", feature: "Relance de candidature" });
       const emailParts = splitEmail(content);
       return NextResponse.json({
         ok: true, model,
@@ -329,7 +342,7 @@ export async function POST(req: Request) {
     const { content, model } = await groqChat("complex", [
       { role: "system", content: `${STUDENT_SYSTEM_BASE} Vous êtes un enseignant-chercheur : vous évaluez la clarté des sujets de mémoire et proposez des plans structurés adaptés au cycle (Licence = rapport de stage, Master = mémoire de fin de cycle).` },
       { role: "user", content: preanalysePrompt(payload) },
-    ]);
+    ], { space: "STUDENT", feature: "Pré-analyse de thème" });
     const evaluation = grabBlock(content, "EVALUATION:", "QUESTIONS:") ?? fb.evaluation;
     const questions = toLines(grabBlock(content, "QUESTIONS:", "PLAN:") ?? "");
     const plan = grabBlock(content, "PLAN:") ?? "";
@@ -353,7 +366,7 @@ export async function POST(req: Request) {
     const trame = await groqChat("complex", [
       { role: "system", content: `${STUDENT_SYSTEM_BASE} Vous préparez des étudiants béninois à leur soutenance de mémoire devant un jury universitaire : plan détaillé diapositive par diapositive pour une présentation de 15 minutes.` },
       { role: "user", content: tramePrompt(tramePayload) },
-    ]);
+    ], { space: "STUDENT", feature: "Trame de soutenance" });
     if (trame.content.length < 200) throw new Error("Trame IA trop courte");
     return NextResponse.json({ ok: true, model: trame.model, outline: trame.content.trim() });
   }
@@ -362,7 +375,7 @@ export async function POST(req: Request) {
   const { content, model } = await groqChat("fast", [
     { role: "system", content: `${STUDENT_SYSTEM_BASE} Vous structurez des bilans hebdomadaires de stage.` },
     { role: "user", content: journalPrompt(parsed.payload) },
-  ]);
+  ], { space: "STUDENT", feature: "Bilan hebdomadaire" });
   return NextResponse.json({ ok: true, model, report: content.trim() });
   } catch (error) {
     console.error("Groq API error (etudiant):", error instanceof Error ? error.message : error);

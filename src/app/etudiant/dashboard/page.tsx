@@ -64,7 +64,7 @@ async function loadDashboard(): Promise<{ ok: true; data: DashboardData } | { ok
     const sentThisWeek = candidatures.filter((c) => c.createdAt >= weekNow).length;
 
     const recentOffers = await db.offer.findMany({
-      where: { status: "PUBLIEE" },
+      where: { status: "PUBLIEE", isFlagged: false },
       include: { company: { select: { name: true } } },
       orderBy: { createdAt: "desc" },
       take: 3,

@@ -23,6 +23,7 @@ import {
   type ThesisPayload,
 } from "@/lib/groq-etablissement";
 import { getSessionUser } from "@/lib/session";
+import { getSystemConfig } from "@/lib/system-config";
 import {
   RATE_LIMITS,
   aiKey,
@@ -113,6 +114,18 @@ const toLines = (text: string): string[] =>
 /* -------------------------------- Route -------------------------------- */
 
 export async function POST(req: Request) {
+  /* ---- Gouvernance : IA désactivée ou maintenance depuis la console admin ---- */
+  const { maintenanceMode, aiEnabled, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return NextResponse.json({ ok: false, error: maintenanceMessage }, { status: 503 });
+  }
+  if (!aiEnabled) {
+    return NextResponse.json(
+      { ok: false, error: "Les assistants IA de StageTrack sont temporairement désactivés par l\'administration. Merci de réessayer plus tard." },
+      { status: 503 },
+    );
+  }
+
   /* ---- Sécurité : session authentifiée obligatoire (401 si anonyme) ---- */
   const sessionUser = await getSessionUser();
   if (!sessionUser) {
@@ -192,7 +205,7 @@ export async function POST(req: Request) {
         ...(parsed.history ?? []).map((h) => ({ role: h.role, content: h.content })),
         { role: "user", content: parsed.message },
       ];
-      const { content, model } = await groqChat("fast" satisfies GroqTask, messages);
+      const { content, model } = await groqChat("fast" satisfies GroqTask, messages, { space: "UNIVERSITY", feature: "Copilote Établissement" });
       return NextResponse.json({ ok: true, content, model });
     }
 
@@ -202,7 +215,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("complex", [
         { role: "system", content: `${ETABLISSEMENT_SYSTEM_BASE} Vous analysez l'adéquation pédagogique de sujets de stage pour les Chefs de Département.` },
         { role: "user", content: fitPrompt(payload) },
-      ]);
+      ], { space: "UNIVERSITY", feature: "Adéquation pédagogique" });
       const scoreRaw = grabBlock(content, "SCORE:", "AVIS:")?.match(/\d{1,3}/)?.[0];
       const avis = grabBlock(content, "AVIS:", "RECO:") ?? fb.avis;
       const reco = toLines(grabBlock(content, "RECO:") ?? "");
@@ -229,7 +242,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("complex", [
         { role: "system", content: `${ETABLISSEMENT_SYSTEM_BASE} Vous analysez des sujets de mémoire pour les Maîtres de Mémoire (validation de thème, Bon à Soutenir).` },
         { role: "user", content: thesisPrompt(payload) },
-      ]);
+      ], { space: "UNIVERSITY", feature: "Validation de mémoire" });
       const avis = grabBlock(content, "AVIS:", "QUESTIONS:") ?? fb.avis;
       const questions = toLines(grabBlock(content, "QUESTIONS:", "RECO:") ?? "");
       const reco = toLines(grabBlock(content, "RECO:") ?? "");
@@ -253,7 +266,7 @@ export async function POST(req: Request) {
     const { content, model } = await groqChat("complex", [
       { role: "system", content: `${ETABLISSEMENT_SYSTEM_BASE} Vous rédigez des rapports de synthèse sur l'insertion en stage des cohortes universitaires.` },
       { role: "user", content: cohortPrompt(cohortPayload) },
-    ]);
+    ], { space: "UNIVERSITY", feature: "Rapport de cohorte" });
     if (!content || content.length < 80) throw new Error("Rapport IA trop court");
     return NextResponse.json({ ok: true, model, report: content.trim() });
   } catch (error) {

@@ -24,6 +24,8 @@ import {
   CHAT_FALLBACK_NOTICE,
 } from "@/lib/groq-fallback";
 import { getSessionUser } from "@/lib/session";
+import { db } from "@/lib/db";
+import { getSystemConfig } from "@/lib/system-config";
 import {
   RATE_LIMITS,
   aiKey,
@@ -141,6 +143,18 @@ const toTasks = (raw: string) => {
 /* ------------------------------ Route ------------------------------- */
 
 export async function POST(req: Request) {
+  /* ---- Gouvernance : IA désactivée ou maintenance depuis la console admin ---- */
+  const { maintenanceMode, aiEnabled, maintenanceMessage } = await getSystemConfig();
+  if (maintenanceMode) {
+    return NextResponse.json({ ok: false, error: maintenanceMessage }, { status: 503 });
+  }
+  if (!aiEnabled) {
+    return NextResponse.json(
+      { ok: false, error: "Les assistants IA de StageTrack sont temporairement désactivés par l\'administration. Merci de réessayer plus tard." },
+      { status: 503 },
+    );
+  }
+
   /* ---- Sécurité : session authentifiée obligatoire (401 si anonyme) ---- */
   const sessionUser = await getSessionUser();
   if (!sessionUser) {
@@ -210,11 +224,22 @@ export async function POST(req: Request) {
         const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
         const completion = await groq.chat.completions.create({ model: parsed.model, messages, temperature: 0.6, max_tokens: 1600 });
         const content = completion.choices[0]?.message?.content?.trim();
+        try {
+          await db.aiUsageLog.create({
+            data: {
+              space: "COMPANY",
+              feature: "Chat RH",
+              model: parsed.model,
+              tokensEstimate: Math.ceil(messages.reduce((s, m) => s + (typeof m.content === "string" ? m.content.length : 0), 0) / 4),
+              success: Boolean(content),
+            },
+          });
+        } catch { /* journalisation non bloquante */ }
         if (!content) throw new Error("Réponse vide");
         return NextResponse.json({ ok: true, content, model: parsed.model });
       }
       const task: GroqTask = parsed.model === GROQ_MODELS.fast.primary ? "fast" : "complex";
-      const { content, model } = await groqChat(task, messages);
+      const { content, model } = await groqChat(task, messages, { space: "COMPANY", feature: "Chat RH" });
       return NextResponse.json({ ok: true, content, model });
     }
 
@@ -222,7 +247,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("complex", [
         { role: "system", content: buildSystemMessage("Vous générez des fiches d'offre de stage prêtes à publier.") },
         { role: "user", content: offerPrompt(parsed.payload) },
-      ]);
+      ], { space: "COMPANY", feature: "Génération d'offre" });
       const blocks = parseBlocks(content);
       const missions = blocks.missions ?? offerFallback(parsed.payload.title).missions;
       const skills = blocks.skills ?? offerFallback(parsed.payload.title).skills;
@@ -239,7 +264,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("fast", [
         { role: "system", content: buildSystemMessage("Vous générez des plans de missions hebdomadaires pour des stagiaires.") },
         { role: "user", content: missionsPrompt(parsed.payload) },
-      ]);
+      ], { space: "COMPANY", feature: "Missions hebdomadaires" });
       let tasks = toTasks(content);
       if (tasks.length === 0) tasks = missionsFallback(parsed.payload.internName, parsed.payload.position, parsed.payload.currentWeek);
       return NextResponse.json({ ok: true, model, tasks, raw: content });
@@ -249,7 +274,7 @@ export async function POST(req: Request) {
       const { content, model } = await groqChat("complex", [
         { role: "system", content: buildSystemMessage("Vous analysez des candidatures de stage et produisez des scores et questions d'entretien.") },
         { role: "user", content: candidatePrompt(parsed.payload) },
-      ]);
+      ], { space: "COMPANY", feature: "Analyse de candidature" });
       const blocks = parseBlocks(content);
       const scoreNum = blocks.score ? parseInt(blocks.score.replace(/\D/g, ""), 10) : NaN;
       const score = Number.isFinite(scoreNum) ? Math.min(100, Math.max(0, scoreNum)) : 75;
@@ -266,7 +291,7 @@ export async function POST(req: Request) {
     const { content, model } = await groqChat("complex", [
       { role: "system", content: buildSystemMessage("Vous rédigez les appréciations officielles de fin de stage des tuteurs.") },
       { role: "user", content: appreciationPrompt(parsed.payload) },
-    ]);
+    ], { space: "COMPANY", feature: "Appréciation de fin de stage" });
     return NextResponse.json({ ok: true, model, appreciation: content.trim(), content: content.trim() });
   } catch (error) {
     // Groq indisponible (quota, réseau…) → repli local sécurisé
