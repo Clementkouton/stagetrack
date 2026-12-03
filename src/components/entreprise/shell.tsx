@@ -209,7 +209,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
                   await fetch("/api/auth/logout", { method: "POST" });
                 } finally {
                   window.location.assign("/auth");
-                  router.refresh();
+
                 }
               })();
             }}

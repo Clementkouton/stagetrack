@@ -411,6 +411,7 @@ export function StudentLoginForm({ onSuccess }: AuthFormProps) {
         description: "Bienvenue sur votre espace étudiant StageTrack.",
       });
       onSuccess(redirect);
+
     } catch (error) {
       const message = error instanceof Error ? error.message : "Connexion impossible.";
       toast({ title: "Connexion impossible", description: message, variant: "destructive" });
@@ -487,8 +488,8 @@ export function StudentSignupForm({ onSuccess }: AuthFormProps) {
         title: "Compte créé avec succès !",
         description: "Complétez votre rattachement académique pour accéder à votre espace.",
       });
-      onSuccess(redirect);
-      router.refresh();
+      
+      window.location.assign(redirect);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Inscription impossible.";
       toast({ title: "Inscription impossible", description: message, variant: "destructive" });
@@ -689,8 +690,8 @@ export function CompanySignupForm({ onSuccess }: AuthFormProps) {
         title: "Espace entreprise créé !",
         description: "Complétez la vitrine de votre entreprise pour accéder à votre portail.",
       });
-      onSuccess(redirect);
-      router.refresh();
+      
+      window.location.assign(redirect);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Inscription impossible.";
       toast({ title: "Inscription impossible", description: message, variant: "destructive" });
@@ -785,6 +786,7 @@ export function UniversityLoginForm({ onSuccess }: AuthFormProps) {
         description: "Bienvenue sur votre espace établissement StageTrack.",
       });
       onSuccess(redirect);
+      
     } catch (error) {
       const message = error instanceof Error ? error.message : "Connexion impossible.";
       toast({ title: "Connexion impossible", description: message, variant: "destructive" });
@@ -843,8 +845,8 @@ export function UniversitySignupForm({ onSuccess }: AuthFormProps) {
         title: "Espace établissement créé !",
         description: "Complétez les paramètres de votre établissement pour accéder à votre portail.",
       });
-      onSuccess(redirect);
-      router.refresh();
+      
+      window.location.assign(redirect);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Inscription impossible.";
       toast({ title: "Inscription impossible", description: message, variant: "destructive" });

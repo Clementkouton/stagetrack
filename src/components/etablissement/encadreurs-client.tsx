@@ -139,7 +139,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
           description: `${result.data.applied} mémorant(s) assigné(s) à leur Maître de Mémoire.`,
         });
         setSuggestions(null);
-        router.refresh();
+
       } else {
         toast({ title: "Application impossible", description: result.error, variant: "destructive" });
       }
@@ -154,7 +154,7 @@ export function EncadreursClient({ payload }: { payload: EncadreursPayload }) {
           title: "Relance envoyée (Gmail)",
           description: `Le Maître de Mémoire de ${studentName} est relancé pour valider le thème.`,
         });
-        router.refresh();
+
       } else {
         toast({ title: "Relance impossible", description: result.error, variant: "destructive" });
       }

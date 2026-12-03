@@ -117,7 +117,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
         });
         if (isOnboarding) {
           window.location.assign(payload.homeHref);
-          router.refresh();
+
         }
       } else {
         toast({ title: "Enregistrement impossible", description: result.error, variant: "destructive" });

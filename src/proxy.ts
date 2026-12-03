@@ -39,10 +39,12 @@ const SPACE_RULES: Record<Space, SpaceRule> = {
   etudiant: { role: "STUDENT" },
   entreprise: { role: "COMPANY", companyAdmin: true },
   tuteur: { role: "COMPANY", companyAdmin: false },
-  etablissement: { role: "UNIVERSITY", memberRole: "ADMIN_SCHOOL" },
+  etablissement: { role: "UNIVERSITY" },
   "chef-departement": { role: "UNIVERSITY", memberRole: "HEAD_OF_DEPARTMENT" },
   "maitre-memoire": { role: "UNIVERSITY", memberRole: "ACADEMIC_SUPERVISOR" },
 };
+
+
 
 /** Pages d'onboarding autorisées tant que profileCompleted === false. */
 const ONBOARDING_PATHS: Record<Space, string> = {
@@ -147,20 +149,27 @@ export default async function proxy(request: NextRequest) {
   const rule = SPACE_RULES[space];
   const roleMatches =
     payload.role === rule.role &&
-    (rule.memberRole === undefined || payload.memberRole === rule.memberRole) &&
-    (rule.companyAdmin === undefined || payload.companyAdmin === rule.companyAdmin);
+  (rule.memberRole === undefined
+    ? payload.memberRole !== "HEAD_OF_DEPARTMENT" &&
+    payload.memberRole !== "ACADEMIC_SUPERVISOR"
+    : payload.memberRole === rule.memberRole) &&
+  (rule.companyAdmin === undefined || payload.companyAdmin === rule.companyAdmin);
+
 
   // 2. Le profil n'a pas les droits pour ce dossier :
   //    - si une URL équivalente existe dans son propre dossier → y rediriger
   //      (migration transparente des anciennes URLs) ;
   //    - sinon → renvoyer à l'accueil de son espace dédié.
-  if (!roleMatches) {
-    const target = legacyPath(payload, pathname) ?? homePath(payload);
+if (!roleMatches) {
+  const target = legacyPath(payload, pathname) ?? homePath(payload);
+  if (target !== pathname) {
     const url = request.nextUrl.clone();
     url.pathname = target;
     url.search = "";
     return NextResponse.redirect(url);
   }
+}
+
 
   // 3. Onboarding obligatoire tant que le profil n'est pas complété.
   const onboardingPath = ONBOARDING_PATHS[space];

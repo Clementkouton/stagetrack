@@ -656,7 +656,7 @@ function ChefCoordinationBlock({
       if (result.ok) {
         toast({ title: "Note de concertation publiée", description: "Visible par vous et le Maître de Mémoire uniquement." });
         setNoteDraft("");
-        router.refresh();
+
       } else {
         toast({ title: "Publication impossible", description: result.error, variant: "destructive" });
       }
@@ -668,7 +668,7 @@ function ChefCoordinationBlock({
       const result = await inviteTutorToJury(detail.internId);
       if (result.ok) {
         toast({ title: "Invitation envoyée (Gmail)", description: `${detail.tutorName ?? "Le Maître de Stage"} est officiellement invité au jury.` });
-        router.refresh();
+
       } else {
         toast({ title: "Invitation impossible", description: result.error, variant: "destructive" });
       }
@@ -680,7 +680,7 @@ function ChefCoordinationBlock({
       const result = await submitPvForVisa(detail.internId);
       if (result.ok) {
         toast({ title: "PV transmis", description: "La Direction des Stages va apposer le visa institutionnel." });
-        router.refresh();
+
       } else {
         toast({ title: "Transmission impossible", description: result.error, variant: "destructive" });
       }

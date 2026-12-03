@@ -152,7 +152,7 @@ export function MemberShell({
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       window.location.assign("/auth");
-      router.refresh();
+
     }
   };
 

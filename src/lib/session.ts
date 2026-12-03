@@ -31,58 +31,119 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const payload = await verifySessionToken(token);
   if (!payload) return null;
 
-  const user = await db.user.findUnique({
-    where: { id: payload.sub },
-    select: {
-      id: true,
-      email: true,
-      fullName: true,
-      role: true,
-      profileCompleted: true,
-      avatarUrl: true,
-      isSuspended: true,
-      deletedAt: true,
-      studentProfile: { select: { id: true, matricule: true, universityId: true, departmentId: true } },
-      teamMember: {
-        select: {
-          id: true,
-          companyId: true,
-          role: true,
-          company: { select: { id: true, name: true } },
+  try {
+    const user = await db.user.findUnique({
+      where: { id: payload.sub },
+      select: {
+        id: true,
+        email: true,
+        fullName: true,
+        role: true,
+        profileCompleted: true,
+        avatarUrl: true,
+        isSuspended: true,
+        deletedAt: true,
+        studentProfile: {
+          select: { id: true, matricule: true, universityId: true, departmentId: true },
+        },
+        teamMember: {
+          select: {
+            id: true,
+            companyId: true,
+            role: true,
+            company: { select: { id: true, name: true } },
+          },
+        },
+        universityMember: {
+          select: {
+            id: true,
+            role: true,
+            title: true,
+            universityId: true,
+            departmentId: true,
+            university: { select: { id: true, name: true, acronym: true } },
+            department: { select: { id: true, name: true, code: true } },
+          },
         },
       },
-      universityMember: {
+    });
+    if (!user) return null;
+    // Compte suspendu par la supervision admin (stagetrack-admin) : la session
+    // devient immédiatement invalide — toute requête revient à un état déconnecté.
+    if (user.isSuspended) return null;
+    // Compte mis à la corbeille (soft delete stagetrack-admin) : même traitement —
+    // l'utilisateur supprimé ne doit plus accéder à aucun espace du portail.
+    if (user.deletedAt !== null) return null;
+    return {
+      id: user.id,
+      email: user.email,
+      fullName: user.fullName,
+      role: user.role as SessionRole,
+      profileCompleted: user.profileCompleted,
+      avatarUrl: user.avatarUrl,
+      studentProfile: user.studentProfile,
+      teamMember: user.teamMember,
+      universityMember: user.universityMember,
+    };
+    } catch (error) {
+    console.warn("[session] Latence Neon détectée, nouvelle tentative…", error);
+    try {
+      const retryUser = await db.user.findUnique({
+        where: { id: payload.sub },
         select: {
           id: true,
+          email: true,
+          fullName: true,
           role: true,
-          title: true,
-          universityId: true,
-          departmentId: true,
-          university: { select: { id: true, name: true, acronym: true } },
-          department: { select: { id: true, name: true, code: true } },
+          profileCompleted: true,
+          avatarUrl: true,
+          isSuspended: true,
+          deletedAt: true,
+          studentProfile: {
+            select: { id: true, matricule: true, universityId: true, departmentId: true },
+          },
+          teamMember: {
+            select: {
+              id: true,
+              companyId: true,
+              role: true,
+              company: { select: { id: true, name: true } },
+            },
+          },
+          universityMember: {
+            select: {
+              id: true,
+              role: true,
+              title: true,
+              universityId: true,
+              departmentId: true,
+              university: { select: { id: true, name: true, acronym: true } },
+              department: { select: { id: true, name: true, code: true } },
+            },
+          },
         },
-      },
-    },
-  });
-  if (!user) return null;
-  // Compte suspendu par la supervision admin (stagetrack-admin) : la session
-  // devient immédiatement invalide — toute requête revient à un état déconnecté.
-  if (user.isSuspended) return null;
-  // Compte mis à la corbeille (soft delete stagetrack-admin) : même traitement —
-  // l'utilisateur supprimé ne doit plus accéder à aucun espace du portail.
-  if (user.deletedAt !== null) return null;
-  return {
-    id: user.id,
-    email: user.email,
-    fullName: user.fullName,
-    role: user.role as SessionRole,
-    profileCompleted: user.profileCompleted,
-    avatarUrl: user.avatarUrl,
-    studentProfile: user.studentProfile,
-    teamMember: user.teamMember,
-    universityMember: user.universityMember,
-  };
+      });
+      if (!retryUser || retryUser.isSuspended || retryUser.deletedAt !== null) return null;
+      return {
+        id: retryUser.id,
+        email: retryUser.email,
+        fullName: retryUser.fullName,
+        role: retryUser.role as SessionRole,
+        profileCompleted: retryUser.profileCompleted,
+        avatarUrl: retryUser.avatarUrl,
+        studentProfile: retryUser.studentProfile,
+        teamMember: retryUser.teamMember,
+        universityMember: retryUser.universityMember,
+      };
+        } catch (retryError) {
+      console.error("[session] Échec définitif de récupération utilisateur :", retryError);
+      throw retryError; // Laisse le layout afficher EtabDbError au lieu de déconnecter
+    }
+
+  }
+
 });
+
 
 /** (Re)signe le cookie de session pour l'utilisateur donné — appelé après login ou rafraîchissement du profil. */
 export async function setSessionCookie(user: {
