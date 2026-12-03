@@ -26,7 +26,7 @@ export default async function EntrepriseLayout({ children }: { children: React.R
   // Le proxy protège déjà les routes ; ce garde-fou couvre les rechargements directs.
   const user = await getSessionUser();
   if (!user || user.role !== "COMPANY" || !user.teamMember) {
-    redirect("/auth");
+    redirect("/api/auth/logout");
   }
 
   const isAdmin = user.teamMember.role === "ADMIN_RH";

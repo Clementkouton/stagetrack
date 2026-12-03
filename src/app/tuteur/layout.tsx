@@ -25,7 +25,7 @@ export default async function TuteurLayout({ children }: { children: React.React
 
   const sessionUser = await getSessionUser();
   if (!sessionUser || sessionUser.role !== "COMPANY" || !sessionUser.teamMember) {
-    redirect("/auth");
+    redirect("/api/auth/logout");
   }
 
   const isAdmin = sessionUser.teamMember.role === "ADMIN_RH";

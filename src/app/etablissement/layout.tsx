@@ -1,3 +1,4 @@
+//src/app/etablissement/layout.tsx
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getEtablissementContext } from "@/lib/etablissement-data";
@@ -28,7 +29,7 @@ export default async function EtablissementLayout({ children }: { children: Reac
   // directs (nouveau contexte de rendu).
   const sessionUser = await getSessionUser();
   if (!sessionUser || sessionUser.role !== "UNIVERSITY" || !sessionUser.universityMember) {
-    redirect("/auth");
+    redirect("/api/auth/logout");
   }
 
   const ctx = await getEtablissementContext().catch(() => null);

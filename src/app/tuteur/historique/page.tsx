@@ -18,7 +18,7 @@ export default async function TuteurHistoriquePage({
 }) {
   const sessionUser = await getSessionUser();
   if (!sessionUser || sessionUser.role !== "COMPANY" || !sessionUser.teamMember) {
-    redirect("/auth");
+    redirect("/api/auth/logout");
   }
   const tutorId = sessionUser.teamMember.id;
 

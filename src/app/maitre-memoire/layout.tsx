@@ -26,7 +26,7 @@ export default async function MaitreMemoireLayout({ children }: { children: Reac
 
   const sessionUser = await getSessionUser();
   if (!sessionUser || sessionUser.role !== "UNIVERSITY" || !sessionUser.universityMember) {
-    redirect("/auth");
+    redirect("/api/auth/logout");
   }
 
   const ctx = await getEtablissementContext().catch(() => null);
