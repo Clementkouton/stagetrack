@@ -160,7 +160,7 @@ function RapporteurCard({ row }: { row: RapporteurRow }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
           <ScoreField label="Rédaction" value={writing} onChange={setWriting} invalid={writing.trim() !== "" && writingNum === null} />
           <ScoreField label="Méthodologie" value={method} onChange={setMethod} invalid={method.trim() !== "" && methodNum === null} />
           <ScoreField label="Résultats & discussion" value={results} onChange={setResults} invalid={results.trim() !== "" && resultsNum === null} />

@@ -89,7 +89,7 @@ export function SuiviClient({ payload }: { payload: SuiviPayload }) {
                   <Progress value={(s.currentWeek / s.totalWeeks) * 100} className="mt-1.5 h-2 bg-slate-100 [&_[data-slot=progress-indicator]]:bg-brand" />
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="grid grid-cols-1 gap-2 text-center sm:grid-cols-3">
                   <div className="rounded-xl bg-slate-50 p-2">
                     <p className={`text-[13px] font-bold ${presenceTone(s.presenceRate)}`}>{s.presenceRate} %</p>
                     <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>

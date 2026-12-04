@@ -52,7 +52,7 @@ function MatchingVisual() {
 
 function KanbanVisual() {
   return (
-    <div className="mt-5 grid grid-cols-2 gap-2">
+    <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
       {[
         { label: "Envoyée", cards: ["KKiaPay", "Orabank"], tone: "bg-brand/10 text-brand" },
         { label: "Entretien", cards: ["WaChap"], tone: "bg-gold/10 text-gold-dark" },
@@ -189,7 +189,7 @@ export function FeaturesBento() {
           badge={<SectionBadge icon={<IconSparkles size={14} />}>Tout le cycle de vie du stage</SectionBadge>}
           title={
             <>
-              Une plateforme,{" "}
+              Une plateforme, {" "}
               <span className="text-brand">chaque étape du stage</span> maîtrisée
             </>
           }
