@@ -223,8 +223,8 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
       ) : (
         <Card className="border-slate-200/80 shadow-sm print:border-none print:shadow-none">
           <CardContent className="p-0">
-            <div className="max-h-[28rem] overflow-y-auto rounded-xl print:max-h-none print:overflow-visible">
-              <Table>
+            <div className="max-h-[28rem] overflow-auto rounded-xl print:max-h-none print:overflow-visible">
+              <Table className="min-w-[640px] print:min-w-0">
                 <TableHeader className="sticky top-0 bg-slate-50">
                   <TableRow className="hover:bg-transparent">
                       <TableHead className="text-xs font-semibold text-slate-700">Étudiant</TableHead>

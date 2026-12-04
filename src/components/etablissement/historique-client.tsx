@@ -195,8 +195,8 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
             Placements, soutenances et réussite de chaque promotion — l&apos;année académique en cours est mise en avant.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="w-full overflow-x-auto">
+          <Table className="min-w-[640px]">
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Promotion</TableHead>
@@ -264,8 +264,8 @@ export function HistoriqueClient({ payload }: { payload: HistoriquePayload }) {
               </p>
             </div>
           ) : (
-            <div className="max-h-96 overflow-y-auto rounded-xl border border-slate-200/80 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-track]:bg-slate-100 [&::-webkit-scrollbar]:w-1.5">
-              <Table>
+            <div className="max-h-96 overflow-auto rounded-xl border border-slate-200/80 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300 [&::-webkit-scrollbar-track]:bg-slate-100 [&::-webkit-scrollbar]:w-1.5">
+              <Table className="min-w-[640px]">
                 <TableHeader className="sticky top-0 bg-white/95 backdrop-blur">
                   <TableRow className="hover:bg-transparent">
                       <TableHead className="text-[13.5px] font-bold uppercase tracking-wider text-slate-700">Référence</TableHead>
