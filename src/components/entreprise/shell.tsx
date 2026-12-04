@@ -1,13 +1,15 @@
 "use client";
 
 /**
- * Shell du Dashboard Entreprise (Admin RH) — sidebar Vert Sapin avec le logo
- * officiel de l'entreprise (obligatoire à l'onboarding), en-tête + Copilote IA.
+ * Shell du Dashboard Entreprise (Admin RH) — style SaaS moderne (Taskly / Metis) :
+ * sidebar Bleu Royal rétractable en mode icônes avec tooltips, tiroir mobile
+ * Sheet, logo officiel de l'entreprise (obligatoire à l'onboarding), indicateur
+ * d'activité Vert Sauge, Copilote IA RH et déconnexion.
  * Le Tuteur / Maître de Stage dispose de son propre dossier /tuteur.
  */
 import { useState, type ComponentType } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   IconBriefcase,
   IconShieldCheck,
@@ -78,72 +80,85 @@ export interface EntrepriseShellProps {
 
 export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyName, logoUrl, children }: EntrepriseShellProps & { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [aiOpen, setAiOpen] = useState(false);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  /** Déconnexion : POST /api/auth/logout puis retour bénin à /auth. */
+  const logout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      window.location.assign("/auth");
+    }
+  };
+
   const renderMenu = (items: NavItem[]) => (
     <SidebarMenu>
-      {items.map((item) => (
-        <SidebarMenuItem key={item.href}>
-          <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.label}>
-            <Link
-              href={item.href}
-              className={cn(
-                "group/menu-item",
-                isActive(item.href)
-                  ? "!bg-white/12 !text-gold font-semibold"
-                  : "text-white/85 hover:!bg-white/10 hover:!text-white",
-              )}
-            >
-              <item.icon size={18} className="shrink-0" />
-              <span>{item.label}</span>
-            </Link>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      ))}
+      {items.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <SidebarMenuItem key={item.href}>
+            {active ? (
+              <span
+                aria-hidden
+                className="absolute left-0 top-1/2 z-10 h-6 w-1.5 -translate-y-1/2 rounded-r-full bg-sage transition-all duration-200"
+              />
+            ) : null}
+            <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
+              <Link
+                href={item.href}
+                className={cn(
+                  "group/menu-item",
+                  active
+                    ? "!bg-white/[0.14] !text-sage font-semibold"
+                    : "text-white/80 hover:!bg-white/10 hover:!text-white",
+                )}
+              >
+                <item.icon size={18} className="shrink-0" />
+                <span>{item.label}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        );
+      })}
     </SidebarMenu>
   );
 
   return (
     <SidebarProvider>
-      {/* Sidebar mobile (portal Sheet) : fond de marque — règle scoppée au shell */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html:
-            'div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"]{background-color:#0B3B70;color:#fff;border:none}',
-        }}
-      />
       <Sidebar
-        collapsible="offcanvas"
+        collapsible="icon"
         className="border-none [&_[data-slot=sidebar-inner]]:border-none [&_[data-slot=sidebar-inner]]:bg-brand [&_[data-slot=sidebar-inner]]:text-white"
       >
-        <SidebarHeader className="border-b border-white/10 px-4 py-5">
-          <Link href="/" className="flex items-center gap-3" aria-label="StageTrack — retour à l'accueil">
-            {/* Logo officiel de l'entreprise (obligatoire à l'onboarding) */}
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+        {/* En-tête de marque : logo officiel de l'entreprise (masqué en mode icônes) */}
+        <SidebarHeader className="border-b border-white/10 px-3 py-5">
+          <Link href="/" className="flex items-center gap-3 px-1" aria-label="StageTrack — retour à l'accueil">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
               {logoUrl ? (
                 <img src={logoUrl} alt={`Logo ${companyName}`} className="h-full w-full object-contain" />
               ) : (
                 <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7" />
               )}
             </span>
-            <span className="flex min-w-0 flex-col">
-              <span className="mt-1 truncate text-[13.5px] font-medium text-white/60">Espace {companyName}</span>
+            <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+              <span className="truncate text-sm font-bold tracking-tight text-white">StageTrack</span>
+              <span className="truncate text-xs font-medium text-sage/90" title={`Espace ${companyName}`}>
+                Espace {companyName}
+              </span>
             </span>
           </Link>
         </SidebarHeader>
 
         <SidebarContent className="gap-0 px-2 py-3">
           <SidebarGroup className="p-0">
-            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
               Pilotage
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_MAIN)}</SidebarGroupContent>
           </SidebarGroup>
-          <SidebarGroup className="mt-4 p-0">
-            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
+          <SidebarGroup className="mt-5 p-0">
+            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
               Ressources humaines
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_SECONDARY)}</SidebarGroupContent>
@@ -154,32 +169,44 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
           <button
             type="button"
             onClick={() => setAiOpen(true)}
-            className="group flex w-full items-center gap-3 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2.5 text-left transition-colors hover:bg-gold/20"
+            title="Copilote IA RH"
+            className="group flex w-full items-center gap-3 rounded-xl border border-sage/25 bg-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.12]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold/25">
-              <IconRobotFace size={17} className="text-gold" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage/20">
+              <IconRobotFace size={17} className="text-sage" />
             </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-[13px] font-semibold text-gold">Copilote IA RH</span>
-              <span className="truncate text-[13.5px] text-white/60">Assistant Groq · toujours disponible</span>
+            <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
+              <span className="truncate text-sm font-semibold text-sage">Copilote IA RH</span>
+              <span className="truncate text-xs text-white/60">Assistant Groq · toujours disponible</span>
             </span>
-            <IconSparkles size={15} className="shrink-0 text-gold transition-transform group-hover:scale-110" />
+            <IconSparkles size={15} className="shrink-0 text-sage transition-transform group-hover:scale-110 group-data-[collapsible=icon]:hidden" />
           </button>
-          <div className={cn("flex items-center gap-3 rounded-xl px-2 py-1.5")}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/20 text-[13.5px] font-bold text-gold">
+          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2 ring-1 ring-white/10">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/25 text-sm font-bold text-sage">
               {memberName.split(" ").map((p) => p[0]).slice(0, 2).join("")}
             </span>
-            <span className="min-w-0 flex-col">
-              <span className="block truncate text-[13px] font-semibold text-white">{memberName}</span>
-              <span className="block truncate text-[13.5px] text-white/60">{memberPosition} · {companyName}</span>
+            <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
+              <span className="block truncate text-sm font-semibold text-white">{memberName}</span>
+              <span className="block truncate text-xs text-white/60">{memberPosition} · {companyName}</span>
             </span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => void logout()}
+              aria-label="Se déconnecter"
+              className="!h-8 !w-8 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
+            >
+              <IconLogout size={16} />
+            </Button>
           </div>
           <Link
             href="/"
+            title="Voir le site public"
             className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <IconWorld size={15} />
-            Voir le site public
+            <IconWorld size={16} />
+            <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
           </Link>
         </SidebarFooter>
         <SidebarRail />
@@ -187,56 +214,48 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
 
       <SidebarInset className="bg-[#F8FAFC]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger className="!h-9 !w-9 !text-ink lg:hidden" aria-label="Ouvrir le menu" />
-          <span className="hidden lg:inline-flex lg:h-9 lg:w-9" aria-hidden />
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 lg:hidden" />
+          <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink" aria-label="Ouvrir ou replier le menu" />
+          <div className="flex min-w-0 items-center gap-2">
             {isAdmin ? (
-              <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-[13.5px] font-bold text-brand sm:inline-flex">
-                <IconShieldCheck size={12} className="mr-1" />
+              <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-sm font-bold text-brand sm:inline-flex">
+                <IconShieldCheck size={14} className="mr-1" />
                 Administrateur RH — {companyName}
               </Badge>
             ) : null}
           </div>
           {/* Notifications internes (cloche in-app) */}
-          <NotificationBell />
-          {/* Déconnexion — session réelle */}
-          <Button
-            type="button"
-            onClick={() => {
-              void (async () => {
-                try {
-                  await fetch("/api/auth/logout", { method: "POST" });
-                } finally {
-                  window.location.assign("/auth");
-
-                }
-              })();
-            }}
-            variant="outline"
-            className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
-          >
-            <IconLogout size={15} />
-            <span className="hidden md:inline">Déconnexion</span>
-          </Button>
-          <Button
-            type="button"
-            onClick={() => setAiOpen(true)}
-            className="h-9 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-xs font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
-          >
-            <IconRobotFace size={16} className="text-gold" />
-            <span className="hidden sm:inline">Assistant IA RH</span>
-            <span className="sm:hidden">IA</span>
-          </Button>
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+            <NotificationBell />
+            {/* Déconnexion — session réelle */}
+            <Button
+              type="button"
+              onClick={() => void logout()}
+              variant="outline"
+              className="h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
+            >
+              <IconLogout size={16} />
+              <span className="hidden md:inline">Déconnexion</span>
+            </Button>
+            <Button
+              type="button"
+              onClick={() => setAiOpen(true)}
+              className="h-10 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
+            >
+              <IconRobotFace size={17} className="text-gold" />
+              <span className="hidden sm:inline">Assistant IA RH</span>
+              <span className="sm:hidden">IA</span>
+            </Button>
+          </div>
         </header>
 
-        <main className="min-h-[calc(100vh-4rem)] px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        {/* Contenu : min-w-0 pour ne jamais recouvrir la sidebar ni déborder */}
+        <main className="min-h-[calc(100vh-4rem)] min-w-0 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
 
         <button
           type="button"
           onClick={() => setAiOpen(true)}
           aria-label="Ouvrir le Copilote IA RH"
-          className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark sm:h-14 sm:w-14"
+          className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark"
         >
           <IconRobotFace size={24} className="text-gold" />
           <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">

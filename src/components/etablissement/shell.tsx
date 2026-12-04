@@ -1,15 +1,16 @@
 "use client";
 
 /**
- * Shell du Dashboard Établissement (Direction des Stages — Admin Université).
- * Sidebar Vert Sapin avec le logo officiel de l'établissement (obligatoire à
- * l'onboarding), menu dédié à l'administration et Copilote IA Académique.
- * Les espaces personnels Chef de Département et Maître de Mémoire disposent
- * de leurs propres dossiers (/chef-departement, /maitre-memoire).
+ * Shell du Dashboard Établissement (Direction des Stages — Admin Université) —
+ * style SaaS moderne (Taskly / Metis) : sidebar Bleu Royal rétractable en mode
+ * icônes avec tooltips, tiroir mobile Sheet, logo officiel de l'établissement
+ * dans son en-tête de marque, indicateur d'activité Vert Sauge et Copilote IA
+ * Académique. Les espaces personnels Chef de Département et Maître de Mémoire
+ * disposent de leurs propres dossiers (/chef-departement, /maitre-memoire).
  */
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   IconBuildingBank,
   IconBuildingCommunity,
@@ -89,68 +90,70 @@ export function AdminEtabShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [aiOpen, setAiOpen] = useState(false);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  const renderMenu = (items: NavItem[]) => (
-    <SidebarMenu>
-      {items.map((item) => (
-        <SidebarMenuItem key={item.href}>
-          <SidebarMenuButton asChild isActive={isActive(item.href)} tooltip={item.label}>
-            <Link
-              href={item.href}
-              className={cn(
-                "group/menu-item",
-                isActive(item.href)
-                  ? "!bg-white/12 !text-gold font-semibold"
-                  : "text-white/85 hover:!bg-white/10 hover:!text-white",
-              )}
-            >
-              <item.icon size={18} className="shrink-0" />
-              <span>{item.label}</span>
-            </Link>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      ))}
-    </SidebarMenu>
-  );
-
+  /** Déconnexion : POST /api/auth/logout puis retour bénin à /auth. */
   const logout = async () => {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       window.location.assign("/auth");
-
     }
   };
 
+  const renderMenu = (items: NavItem[]) => (
+    <SidebarMenu>
+      {items.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <SidebarMenuItem key={item.href}>
+            {active ? (
+              <span
+                aria-hidden
+                className="absolute left-0 top-1/2 z-10 h-6 w-1.5 -translate-y-1/2 rounded-r-full bg-sage transition-all duration-200"
+              />
+            ) : null}
+            <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
+              <Link
+                href={item.href}
+                className={cn(
+                  "group/menu-item",
+                  active
+                    ? "!bg-white/[0.14] !text-sage font-semibold"
+                    : "text-white/80 hover:!bg-white/10 hover:!text-white",
+                )}
+              >
+                <item.icon size={18} className="shrink-0" />
+                <span>{item.label}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        );
+      })}
+    </SidebarMenu>
+  );
+
   return (
     <SidebarProvider>
-      {/* Sidebar mobile (portal Sheet) : fond de marque — règle scopée au shell */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html:
-            'div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"]{background-color:#0B3B70;color:#fff;border:none}',
-        }}
-      />
       <Sidebar
         collapsible="icon"
         className="border-none [&_[data-slot=sidebar-inner]]:border-none [&_[data-slot=sidebar-inner]]:bg-brand [&_[data-slot=sidebar-inner]]:text-white"
       >
+        {/* En-tête de marque : logo officiel de l'établissement (masqué en mode icônes) */}
         <SidebarHeader className="border-b border-white/10 px-3 py-5">
-          <Link href="/" className="flex items-center gap-3" aria-label="StageTrack — retour à l'accueil">
-            {/* Logo officiel de l'établissement (obligatoire à l'onboarding) */}
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+          <Link href="/" className="flex items-center gap-3 px-1" aria-label="StageTrack — retour à l'accueil">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
               {logoUrl ? (
                 <img src={logoUrl} alt={`Logo ${universityAcronym}`} className="h-full w-full object-contain" />
               ) : (
                 <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7" />
               )}
             </span>
-            <span className="flex min-w-0 flex-col">
-              <span className="mt-1 truncate text-[13.5px] font-medium text-white/60">
+            <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+              <span className="truncate text-sm font-bold tracking-tight text-white">StageTrack</span>
+              <span className="truncate text-xs font-medium text-sage/90" title={universityName}>
                 Espace {universityAcronym}
               </span>
             </span>
@@ -159,19 +162,19 @@ export function AdminEtabShell({
 
         <SidebarContent className="gap-0 px-2 py-3">
           <SidebarGroup className="p-0">
-            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
+            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
               Pilotage académique
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_MAIN)}</SidebarGroupContent>
           </SidebarGroup>
-          <SidebarGroup className="mt-4 p-0">
-            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
-              Suivi & Jury
+          <SidebarGroup className="mt-5 p-0">
+            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+              Suivi &amp; Jury
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_SECONDARY)}</SidebarGroupContent>
           </SidebarGroup>
-          <SidebarGroup className="mt-4 p-0">
-            <SidebarGroupLabel className="text-[12px] font-bold uppercase tracking-widest text-white/40">
+          <SidebarGroup className="mt-5 p-0">
+            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
               Coordination &amp; Archives
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_COORDINATION)}</SidebarGroupContent>
@@ -179,34 +182,46 @@ export function AdminEtabShell({
         </SidebarContent>
 
         <SidebarFooter className="border-t border-white/10 p-3">
-          <div className="flex items-center gap-3 rounded-xl px-2 py-1.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/20 text-xs font-bold text-gold">
+          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2 ring-1 ring-white/10">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/25 text-sm font-bold text-sage">
               DS
             </span>
-            <span className="min-w-0 flex-col">
-              <span className="block truncate text-[13px] font-semibold text-white">{memberName}</span>
-              <span className="block truncate text-[13.5px] text-white/60">{memberTitle ?? "Direction des Stages"}</span>
+            <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
+              <span className="block truncate text-sm font-semibold text-white">{memberName}</span>
+              <span className="block truncate text-xs text-white/60">{memberTitle ?? "Direction des Stages"}</span>
             </span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => void logout()}
+              aria-label="Se déconnecter"
+              className="!h-8 !w-8 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
+            >
+              <IconLogout size={16} />
+            </Button>
           </div>
           <button
             type="button"
             onClick={() => setAiOpen(true)}
-            className="group flex w-full items-center gap-3 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2.5 text-left transition-colors hover:bg-gold/20"
+            title="Copilote IA Académique"
+            className="group flex w-full items-center gap-3 rounded-xl border border-sage/25 bg-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.12]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold/25">
-              <IconSparkles size={17} className="text-gold" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage/20">
+              <IconSparkles size={17} className="text-sage" />
             </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-[13px] font-semibold text-gold">Copilote IA Académique</span>
-              <span className="truncate text-[13.5px] text-white/60">Groq · visas, cohortes, jury</span>
+            <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
+              <span className="truncate text-sm font-semibold text-sage">Copilote IA Académique</span>
+              <span className="truncate text-xs text-white/60">Groq · visas, cohortes, jury</span>
             </span>
           </button>
           <Link
             href="/"
+            title="Voir le site public"
             className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <IconWorld size={15} />
-            Voir le site public
+            <IconWorld size={16} />
+            <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
           </Link>
         </SidebarFooter>
         <SidebarRail />
@@ -214,11 +229,9 @@ export function AdminEtabShell({
 
       <SidebarInset className="bg-[#F8FAFC]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger className="!h-9 !w-9 !text-ink lg:hidden" aria-label="Ouvrir le menu" />
-          <span className="hidden lg:inline-flex lg:h-9 lg:w-9" aria-hidden />
-          <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 md:hidden" />
-          <Badge className="shrink-0 gap-1.5 rounded-lg bg-brand px-2.5 py-1 text-[13.5px] font-bold text-white hover:bg-brand-dark">
-            <IconBuildingBank size={13} />
+          <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink" aria-label="Ouvrir ou replier le menu" />
+          <Badge className="shrink-0 gap-1.5 rounded-lg bg-brand px-2.5 py-1 text-sm font-bold text-white hover:bg-brand-dark">
+            <IconBuildingBank size={15} />
             <span className="hidden sm:inline">Direction des Stages — {universityAcronym}</span>
             <span className="sm:hidden">Admin École</span>
           </Badge>
@@ -228,24 +241,25 @@ export function AdminEtabShell({
               type="button"
               onClick={() => void logout()}
               variant="outline"
-              className="h-9 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
+              className="h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
             >
-              <IconLogout size={15} />
+              <IconLogout size={16} />
               <span className="hidden md:inline">Déconnexion</span>
             </Button>
             <Button
               type="button"
               onClick={() => setAiOpen(true)}
-              className="h-9 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-xs font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
+              className="h-10 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
             >
-              <IconRobotFace size={16} className="text-gold" />
+              <IconRobotFace size={17} className="text-gold" />
               <span className="hidden sm:inline">Copilote IA</span>
               <span className="sm:hidden">IA</span>
             </Button>
           </div>
         </header>
 
-        <main className="min-h-[calc(100vh-4rem)] px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+        {/* Contenu : min-w-0 pour ne jamais recouvrir la sidebar ni déborder */}
+        <main className="min-h-[calc(100vh-4rem)] min-w-0 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
 
         <button
           type="button"
@@ -274,14 +288,14 @@ export function EtabDbError({ message }: { message: string }) {
           <IconBuildingBank size={26} className="text-brand" />
         </span>
         <h1 className="mt-4 text-lg font-bold text-ink">Connexion à la base impossible</h1>
-        <p className="mt-2 text-[13px] leading-relaxed text-body">
+        <p className="mt-2 text-sm leading-relaxed text-body">
           L&apos;espace établissement nécessite la base <strong>PostgreSQL / Neon</strong>. Vérifiez que les variables
-          <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs">DATABASE_URL</code> et
-          <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-xs">DIRECT_URL</code>
-          sont définies dans votre fichier <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">.env</code>,
-          puis exécutez <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">npx prisma db push</code>.
+          <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-sm">DATABASE_URL</code> et
+          <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-sm">DIRECT_URL</code>
+          sont définies dans votre fichier <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">.env</code>,
+          puis exécutez <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">npx prisma db push</code>.
         </p>
-        <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-xs text-slate-700">{message}</p>
+        <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-sm text-slate-700">{message}</p>
       </div>
     </div>
   );
