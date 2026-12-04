@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 /**
  * Configuration Next.js StageTrack.
  * - Sortie standalone (déploiement Docker / Vercel).
+ * - Server Actions : plafond du corps de requête relevé à 12 Mo — nécessaire
+ *   car après un téléversement réussi via /api/upload (repli base64), la
+ *   data URL (logo / photo) est enregistrée via une Server Action
+ *   (ex. updateUniversitySettings). Le défaut de 1 Mo provoquait un échec
+ *   silencieux de l'enregistrement. NB : cette limite ne concerne QUE les
+ *   Server Actions ; les Route Handlers /api/* (dont /api/upload) ne sont
+ *   pas soumis à bodySizeLimit.
  * - En-têtes HTTP de sécurité sur TOUTES les routes /(.*):
  *   X-Frame-Options: DENY (clickjacking), X-Content-Type-Options: nosniff
  *   (MIME-sniffing), Referrer-Policy, Permissions-Policy (caméra, micro,
@@ -21,7 +28,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  /* Server Actions : 12 Mo pour absorber une data URL base64 (~1,35 × le
+     fichier source) issue du repli de /api/upload sans token Blob. */
+  experimental: {
+    serverActions: { bodySizeLimit: "12mb" },
+  },
   typescript: {
     // Le build échoue sur la moindre erreur TypeScript (contrôle qualité strict).
     ignoreBuildErrors: false,
