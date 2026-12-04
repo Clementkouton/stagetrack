@@ -143,7 +143,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-5">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+        <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
           {isOnboarding ? "Bienvenue — finalisez votre profil" : "Mon Profil"}
         </h1>
         <p className="mt-1 text-[13px] text-body">
@@ -374,7 +374,7 @@ export function TuteurProfilClient({ payload }: { payload: TuteurProfilePayload 
                 </div>
               ) : null}
 
-              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+              <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <Button
                   type="button"
                   variant="ghost"

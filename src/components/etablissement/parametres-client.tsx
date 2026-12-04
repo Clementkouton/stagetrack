@@ -65,7 +65,7 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      toast({ title: "Logo trop lourd", description: "10 Mo maximum — compresséz votre image.", variant: "destructive" });
+      toast({ title: "Logo trop lourd", description: "10 Mo maximum — compressez votre image.", variant: "destructive" });
       return;
     }
     setUploadingLogo(true);
@@ -204,7 +204,7 @@ export function ParametresClient({ payload }: { payload: ParametresPayload }) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
             <p className="flex items-center gap-1.5 text-[13.5px] text-slate-400">
               {saved && !hasChanges ? (
                 <>
@@ -422,7 +422,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                     <Button
                       type="button"
                       onClick={useAutoAvatar}
-                      className="h-9 gap-2 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark"
+                      className="h-9 w-full gap-2 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark sm:w-auto"
                     >
                       <IconSparkles size={15} className="text-gold" />
                       Valider l&apos;avatar automatique
@@ -579,13 +579,13 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
           ) : null}
 
           {/* Navigation */}
-          <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+          <div className="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
             <Button
               type="button"
               variant="ghost"
               onClick={() => setStep((s) => Math.max(0, s - 1))}
               disabled={step === 0 || saving}
-              className="h-9 rounded-xl text-xs font-semibold text-slate-700"
+              className="h-9 w-full rounded-xl text-xs font-semibold text-slate-700 sm:w-auto"
             >
               Retour
             </Button>
@@ -594,7 +594,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
                 type="button"
                 onClick={() => setStep((s) => Math.min(2, s + 1))}
                 disabled={!canNext}
-                className="h-9 gap-2 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark"
+                className="h-9 w-full gap-2 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark sm:w-auto"
               >
                 Étape suivante
                 <IconArrowRight size={15} />
@@ -603,7 +603,7 @@ export function MemberProfileClient({ payload }: { payload: MemberProfilePayload
               <Button
                 onClick={() => void save()}
                 disabled={saving || !canSave}
-                className="h-9 gap-2 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark"
+                className="h-9 w-full gap-2 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark sm:w-auto"
               >
                 {saving ? <IconLoader2 size={15} className="animate-spin" /> : <IconCheck size={15} />}
                 Finaliser mon profil
