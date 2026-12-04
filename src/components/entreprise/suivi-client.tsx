@@ -294,8 +294,9 @@ export function SuiviClient({
         <TabsContent value="presences">
           <Card className="border-slate-200/80 rounded-xl bg-white">
             <CardContent className="p-0">
-              <div w-full overflow-x-auto>
-                <table className="w-full text-[13px]">
+              {/* Défilement horizontal CONFINÉ au tableau : la page ne déborde jamais. */}
+              <div className="w-full overflow-x-auto">
+                <table className="w-full min-w-[640px] text-sm">
                   <thead>
                     <tr className="bg-slate-50/80 text-left">
                       <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Stagiaire</th>

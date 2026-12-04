@@ -125,8 +125,9 @@ export function DocumentsClient({
             <IconSignature size={16} className="text-brand" />
             <h2 className="text-[13px] font-bold text-ink">Conventions de stage tripartites</h2>
           </div>
-          <div w-full overflow-x-auto>
-            <table className="w-full text-[13px]">
+          {/* Défilement horizontal CONFINÉ au tableau : la page ne déborde jamais. */}
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="bg-slate-50/80 text-left">
                   <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-700">Référence</th>
