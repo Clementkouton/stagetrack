@@ -132,7 +132,8 @@ function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
           ) : null}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80 border-slate-200/80 p-2">
+      {/* Dropdown des alertes : pleine largeur bornée sur mobile (320–412 px), 320 px dès sm */}
+      <DropdownMenuContent align="end" className="w-[calc(100vw-2rem)] border-slate-200/80 p-2 sm:w-80">
         <p className="px-2 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-400">
           Notifications ({alerts.length})
         </p>
@@ -299,7 +300,9 @@ function EtudiantShellInner({
           </Link>
         </SidebarHeader>
 
-        <SidebarContent className="gap-0 px-2 py-3">
+        {/* SidebarContent : flex-1 + overflow-y-auto garantissent le défilement de TOUTES
+            les entrées du menu sur mobile (Sheet), au-dessus du SidebarFooter. */}
+        <SidebarContent className="flex-1 overflow-y-auto gap-0 px-2 py-3">
           {proMode ? (
             <SidebarGroup className="p-0">
               <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
@@ -410,8 +413,11 @@ function EtudiantShellInner({
             <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-sm text-brand lg:inline-flex">
               {proMode ? "Stage Professionnel" : `${student.level} — ${student.fieldOfStudy}`}
             </Badge>
-            {/* Notifications internes (cloche in-app) */}
-            <NotificationBell />
+            {/* Notifications internes (cloche in-app) : masquée sur mobile pour éviter la
+                double cloche — les alertes restent accessibles via <AlertsMenu /> ci-dessous. */}
+            <div className="hidden shrink-0 sm:block">
+              <NotificationBell />
+            </div>
             {/* Déconnexion — session réelle */}
             <Button
               type="button"
