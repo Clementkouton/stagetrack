@@ -303,7 +303,7 @@ export function EvaluationsClient({ interns }: { interns: EvaluableIntern[] }) {
     <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">Évaluations de fin de stage</h1>
+          <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Évaluations de fin de stage</h1>
           <p className="mt-1 text-[13px] text-body">
             {finalizedCount} évaluation(s) finalisée(s) sur {interns.length} stagiaire(s) — grille de notation sur 5 points.
           </p>

@@ -189,7 +189,7 @@ export function FeaturesBento() {
           badge={<SectionBadge icon={<IconSparkles size={14} />}>Tout le cycle de vie du stage</SectionBadge>}
           title={
             <>
-              Une plateforme, {" "}
+              Une plateforme,{" "}
               <span className="text-brand">chaque étape du stage</span> maîtrisée
             </>
           }

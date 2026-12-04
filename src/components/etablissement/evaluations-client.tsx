@@ -164,8 +164,8 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
             </div>
           </div>
 
-          <div className="max-h-96 overflow-y-auto rounded-xl border border-slate-100">
-            <Table>
+          <div className="max-h-96 overflow-auto rounded-xl border border-slate-100">
+            <Table className="min-w-[640px]">
               <TableHeader className="sticky top-0 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="text-xs font-semibold text-slate-700">Étudiant</TableHead>
@@ -254,7 +254,7 @@ export function EvaluationsClient({ payload }: { payload: EvaluationsPayload }) 
               <div className="max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs leading-relaxed text-body">
                 {attestationTarget.attestationContent}
               </div>
-              <div className="grid grid-cols-2 gap-2 text-center text-[13.5px]">
+              <div className="grid grid-cols-1 gap-2 text-center text-[13.5px] sm:grid-cols-2">
                 <div className="rounded-xl bg-slate-50 p-2.5">
                   <p className="font-bold text-ink">{attestationTarget.average}/5</p>
                   <p className="text-slate-400">Moyenne entreprise</p>
