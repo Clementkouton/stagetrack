@@ -138,7 +138,7 @@ export function HistoriqueClient({
     <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
             <IconHistory size={24} className="text-brand" />
             Historique &amp; Archives
           </h1>
@@ -174,7 +174,7 @@ export function HistoriqueClient({
       </div>
 
       {/* Indicateurs du bilan */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="rounded-xl border-slate-200/80 bg-white">
           <CardContent className="p-4">
             <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-slate-400">
@@ -292,8 +292,8 @@ export function HistoriqueClient({
             Promotions d&apos;anciens stagiaires ({filteredInterns.length})
             {vivierOnly ? " — vivier uniquement" : ""}
           </p>
-          <div className="mt-3 max-h-96 overflow-y-auto">
-            <Table>
+          <div className="mt-3 max-h-96 overflow-auto">
+            <Table className="min-w-[640px]">
               <TableHeader>
                 <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
                   <TableHead className="min-w-[180px] text-xs font-bold uppercase tracking-wide text-slate-700">Stagiaire</TableHead>

@@ -457,7 +457,7 @@ export function DocumentsClient({ data }: { data: DocumentsData }) {
                   {intern.evaluation ? (
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Évaluation finale du tuteur</p>
-                      <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {[
                           { label: "Technique", value: intern.evaluation.technique },
                           { label: "Ponctualité", value: intern.evaluation.ponctualite },
@@ -488,7 +488,7 @@ export function DocumentsClient({ data }: { data: DocumentsData }) {
 
       {/* ------------------------- Dialog de dépôt ------------------------- */}
       <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-left">Déposer un document</DialogTitle>
             <DialogDescription className="text-left">
