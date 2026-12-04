@@ -1,9 +1,10 @@
 /**
  * GET /api/pdf/attestation/[id] — Attestation officielle de fin de stage.
  * -----------------------------------------------------------------------
- * Certificat A4 : en-tête de marque (logo de l'établissement), cadre
- * doré, corps récapitulatif du stage, cachet numérique StageTrack et QR
- * Code de vérification publique (/verifier/[verificationCode]).
+ * Certificat A4 : en-tête de marque (logo de l'établissement dans une carte
+ * dédiée — zéro superposition), cadre doré, corps récapitulatif du stage
+ * avec retour à la ligne mesuré, cachet numérique StageTrack et QR Code de
+ * vérification publique (/verifier/[verificationCode]).
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
@@ -11,7 +12,7 @@ import { db } from "@/lib/db";
 import { getSessionUser } from "@/lib/session";
 import {
   BRAND, GOLD, INK, MUTED, LIGHT,
-  drawBrandHeader, drawInfoGrid, drawSectionTitle, drawFooter,
+  drawBrandHeader, drawInfoGrid, drawSectionTitle, drawWrappedText, drawFooter,
   buildQrPng, drawQrBlock, baseUrlOf, fr,
   type PdfContext,
 } from "@/lib/pdf";
@@ -114,10 +115,6 @@ export async function GET(
   const body = await doc.embedFont(StandardFonts.Helvetica);
   const ctx: PdfContext = { doc, page, bold, body };
 
-  const logoPng = intern.universityRef
-    ? null // le logo de l'université est récupéré via l'en-tête ci-dessous
-    : null;
-
   // Logo : on recharge l'université pour récupérer le logo officiel.
   let universityLogoPng: Buffer | null = null;
   if (intern.universityId) {
@@ -130,7 +127,7 @@ export async function GET(
     }
   }
 
-  await drawBrandHeader(ctx, "ATTESTATION DE FIN DE STAGE", `${intern.universityRef?.name ?? "Université"} × ${intern.company.name}`, universityLogoPng ?? logoPng);
+  await drawBrandHeader(ctx, "ATTESTATION DE FIN DE STAGE", `${intern.universityRef?.name ?? "Université"} × ${intern.company.name}`, universityLogoPng);
 
   let y = page.getHeight() - 150;
 
@@ -147,7 +144,7 @@ export async function GET(
   page.drawText(fr("CERTIFICAT OFFICIEL"), {
     x: page.getWidth() / 2 - 82, y: y - 26, size: 15, font: bold, color: BRAND,
   });
-  page.drawText(fr(`Reference : ${attestation.reference}`), {
+  page.drawText(fr(`Référence : ${attestation.reference}`), {
     x: page.getWidth() / 2 - 78, y: y - 44, size: 9, font: body, color: MUTED,
   });
   y -= 70;
@@ -157,10 +154,10 @@ export async function GET(
     y,
     [
       ["Atteste de", `${intern.name} (matricule ${intern.matricule})`],
-      ["Etablissement", `${intern.universityRef?.name ?? "-"}${intern.department ? ` - ${intern.department.name} (${intern.department.code})` : ""}`],
+      ["Établissement", `${intern.universityRef?.name ?? "-"}${intern.department ? ` - ${intern.department.name} (${intern.department.code})` : ""}`],
       ["Entreprise d'accueil", `${intern.company.name} - ${intern.company.city}`],
       ["Sujet du stage", intern.position],
-      ["Periode", `${fmtDate(intern.startDate)} au ${fmtDate(intern.endDate)}`],
+      ["Période", `${fmtDate(intern.startDate)} au ${fmtDate(intern.endDate)}`],
     ],
     { columnX: 70, labelWidth: 140 },
   );
@@ -171,21 +168,25 @@ export async function GET(
   });
   y -= 30;
 
-  y = drawSectionTitle(ctx, y, "Appreciation officielle");
-  // Contenu textuel de l'attestation (généré à la clôture du stage).
+  y = drawSectionTitle(ctx, y, "Appréciation officielle");
+  // Contenu textuel de l'attestation (généré à la clôture du stage) :
+  // retour à la ligne MESURÉ via drawWrappedText — plus de troncature
+  // arbitraire à 110 caractères ni de débordement de la ligne.
   const contentLines = attestation.content.split("\n").slice(0, 12);
   for (const line of contentLines) {
-    page.drawText(fr(line.slice(0, 110)), {
-      x: 70, y, size: 9.5, font: body, color: INK,
+    y = drawWrappedText(ctx, line, {
+      x: 70, y, size: 9.5,
+      maxWidth: page.getWidth() - 70 - 70,
+      lineHeight: 15,
+      color: INK,
     });
-    y -= 15;
   }
 
   /* Cachet numérique + QR Code */
   page.drawRectangle({ x: 70, y: 150, width: 168, height: 56, color: LIGHT, borderColor: GOLD, borderWidth: 1.2 });
-  page.drawText(fr("CACHET NUMERIQUE"), { x: 80, y: 188, size: 8.5, font: bold, color: GOLD });
+  page.drawText(fr("CACHET NUMÉRIQUE"), { x: 80, y: 188, size: 8.5, font: bold, color: GOLD });
   page.drawText(fr("StageTrack - Plateforme officielle"), { x: 80, y: 174, size: 7.5, font: body, color: BRAND });
-  page.drawText(fr(`Delivre le ${fmtDate(attestation.generatedAt)}`), { x: 80, y: 160, size: 7.5, font: body, color: BRAND });
+  page.drawText(fr(`Délivré le ${fmtDate(attestation.generatedAt)}`), { x: 80, y: 160, size: 7.5, font: body, color: BRAND });
 
   const qr = await buildQrPng(baseUrlOf(request.nextUrl.origin), verificationCode);
   await drawQrBlock(ctx, qr, page.getWidth() - 160, 200);

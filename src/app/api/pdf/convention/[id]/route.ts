@@ -1,10 +1,11 @@
 /**
  * GET /api/pdf/convention/[id] — PDF officiel de la convention de stage.
  * --------------------------------------------------------------------
- * A4 avec en-tête de marque (logo officiel de l'établissement), détails du
- * stage, circuit des 4 signatures horodatées (Étudiant → Entreprise → Visa
- * pédagogique Chef de Département → Signature Direction des Stages) et QR
- * Code pointant vers /verifier/[verificationCode].
+ * A4 avec en-tête de marque (logo officiel de l'établissement dans une carte
+ * dédiée — zéro superposition), détails du stage, circuit des 4 signatures
+ * horodatées (Étudiant → Entreprise → Visa pédagogique Chef de Département →
+ * Signature Direction des Stages) et QR Code pointant vers
+ * /verifier/[verificationCode].
  * Accès réservé aux acteurs du stage (étudiant, entreprise, université).
  */
 import { NextResponse, type NextRequest } from "next/server";
@@ -149,7 +150,7 @@ export async function GET(
       ]
     : [
         ["Le stagiaire", convention.studentName],
-        ["Etablissement", `${convention.department?.university?.name ?? convention.university} (${convention.department?.code ?? "-"})`],
+        ["Établissement", `${convention.department?.university?.name ?? convention.university} (${convention.department?.code ?? "-"})`],
         ["Entreprise d'accueil", `${convention.company.name} - ${convention.company.city}`],
         ["Secteur", convention.company.sector],
       ]);
@@ -158,26 +159,26 @@ export async function GET(
   y = drawSectionTitle(ctx, y, "2. Le stage");
   y = drawInfoGrid(ctx, y, [
     ["Sujet du stage", convention.position],
-    ["Debut", fmtDate(convention.startDate)],
+    ["Début", fmtDate(convention.startDate)],
     ["Fin", fmtDate(convention.endDate)],
-    ["Duree", `${convention.intern?.totalWeeks ?? "-"} semaines`],
+    ["Durée", `${convention.intern?.totalWeeks ?? "-"} semaines`],
   ]);
   y -= 12;
 
   y = drawSectionTitle(
     ctx,
     y,
-    bipartite ? "3. Signatures horodatees (circuit bipartite)" : "3. Circuit des signatures (4 etapes)",
+    bipartite ? "3. Signatures horodatées (circuit bipartite)" : "3. Circuit des signatures (4 étapes)",
   );
   const steps: Array<[string, string, boolean]> = bipartite
     ? [
-        ["1. L'Entreprise d'accueil", "Representant legal de la societe", convention.signedCompany],
+        ["1. L'Entreprise d'accueil", "Représentant légal de la société", convention.signedCompany],
         ["2. Le Stagiaire", "Reconnaissance des engagements", convention.signedStudent],
       ]
     : [
-        ["1. Signature de l'etudiant", "Etudiant / Representant legal", convention.signedStudent],
+        ["1. Signature de l'étudiant", "Étudiant / Représentant légal", convention.signedStudent],
         ["2. Signature de l'entreprise", "Responsable RH", convention.signedCompany],
-        ["3. Visa pedagogique", "Chef de Departement", convention.pedagogicalApproved],
+        ["3. Visa pédagogique", "Chef de Département", convention.pedagogicalApproved],
         ["4. Signature administrative finale", "Direction des Stages", convention.signedUniversity],
       ];
   for (const [label, roleLabel, done] of steps) {
@@ -198,20 +199,20 @@ export async function GET(
     page.drawText(fr(`${label} — ${roleLabel}`), {
       x: 72, y: boxTop - 9, size: 9.5, font: body, color: done ? INK : MUTED,
     });
-    page.drawText(fr(done ? "Signature apposee" : "En attente"), {
+    page.drawText(fr(done ? "Signature apposée" : "En attente"), {
       x: page.getWidth() - 160, y: boxTop - 9, size: 8.5, font: bold,
       color: done ? GOLD : MUTED,
     });
     y -= 30;
   }
   if (!bipartite && convention.pedagogicalNote) {
-    y = drawParagraph(ctx, y - 4, `Note du Chef de Departement : ${convention.pedagogicalNote}`);
+    y = drawParagraph(ctx, y - 4, `Note du Chef de Département : ${convention.pedagogicalNote}`);
   }
   if (bipartite) {
     y = drawParagraph(
       ctx,
       y - 4,
-      "Stage professionnel hors cursus universitaire : cette convention bipartite est definitive des la signature des deux parties (Entreprise et Stagiaire) — aucun visa academique n'est requis.",
+      "Stage professionnel hors cursus universitaire : cette convention bipartite est définitive dès la signature des deux parties (Entreprise et Stagiaire) — aucun visa académique n'est requis.",
     );
   }
 
@@ -219,7 +220,7 @@ export async function GET(
   const qr = await buildQrPng(baseUrlOf(request.nextUrl.origin), verificationCode);
   await drawQrBlock(ctx, qr, page.getWidth() - 150, 200);
 
-  page.drawText(fr("Ce document est authentifie par un QR Code unique."), {
+  page.drawText(fr("Ce document est authentifié par un QR Code unique."), {
     x: 40, y: 132, size: 9, font: bold, color: BRAND,
   });
   drawFooter(ctx, verificationCode, fmtDateTime(new Date()));
