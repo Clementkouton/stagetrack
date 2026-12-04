@@ -188,12 +188,11 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
         </Card>
       ) : kanbanView ? (
         /* ------------------------------ Kanban ------------------------------ */
-        <div className="w-full overflow-x-auto pb-2">
-          <div className="grid min-w-[900px] grid-cols-6 gap-3">
+        <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
             {KANBAN_COLUMNS.map((column) => {
               const columnItems = items.filter((i) => i.status === column.status);
               return (
-                <div key={column.status} className="flex min-w-0 flex-col gap-2">
+                <div key={column.status} className="flex w-[85vw] shrink-0 snap-center flex-col gap-2 sm:w-80">
                   <div className="flex items-center justify-between gap-1 rounded-xl border border-slate-200/80 bg-white px-2.5 py-2 shadow-sm">
                     <span className="flex min-w-0 items-center gap-1.5">
                       <span className={cn("h-2 w-2 shrink-0 rounded-full", column.accent)} />
@@ -232,7 +231,6 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
                 </div>
               );
             })}
-          </div>
         </div>
       ) : (
         /* ------------------------------ Liste ------------------------------ */
@@ -273,7 +271,7 @@ export function CandidaturesClient({ items, studentName }: { items: CandidatureI
 
       {/* ------------------------------ Fiche détail ------------------------------ */}
       <Dialog open={Boolean(selected)} onOpenChange={(open) => { if (!open) setSelected(null); }}>
-        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+        <DialogContent className="max-h-[90vh] sm:max-w-2xl overflow-y-auto">
           {selected ? (
             <>
               <DialogHeader>

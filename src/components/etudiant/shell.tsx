@@ -280,7 +280,7 @@ function EtudiantShellInner({
                   className="h-full w-full object-contain"
                 />
               ) : (
-                <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7" />
+                <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7 shrink-0 object-contain" />
               )}
             </span>
             <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
