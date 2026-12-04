@@ -256,7 +256,7 @@ export function StudioClient({ offers, student }: { offers: StudioOffer[]; stude
       </Card>
 
       <Tabs defaultValue="cv" className="w-full">
-        <TabsList className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-sm">
+        <TabsList className="grid h-auto w-full grid-cols-1 gap-1 rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-sm sm:grid-cols-3">
           <TabsTrigger value="cv" className="gap-1.5 rounded-lg py-2 text-xs font-semibold data-[state=active]:bg-brand data-[state=active]:text-white sm:text-[13px]">
             <IconRefresh size={14} /> Optimiseur de CV
           </TabsTrigger>
