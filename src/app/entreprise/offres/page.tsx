@@ -13,7 +13,7 @@ export default async function EntrepriseOffersPage({
   const companyId = await getEntrepriseCompanyId();
   const [offers, partnerships] = await Promise.all([
     db.offer.findMany({
-      where: { companyId },
+      where: { companyId, deletedAt: null }, // Corbeille stagetrack-admin
       orderBy: { createdAt: "desc" },
       include: {
         _count: { select: { candidatures: true } },

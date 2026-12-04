@@ -23,7 +23,7 @@ export default async function EntrepriseHistoriquePage({
 
   const [offers, interns] = await Promise.all([
     db.offer.findMany({
-      where: { companyId, ...academicYearWhere(selectedYear) },
+      where: { companyId, deletedAt: null, ...academicYearWhere(selectedYear) },
       orderBy: { createdAt: "desc" },
       include: {
         _count: { select: { candidatures: true } },
@@ -31,7 +31,7 @@ export default async function EntrepriseHistoriquePage({
       },
     }),
     db.intern.findMany({
-      where: { companyId, status: "TERMINE", ...academicYearWhere(selectedYear) },
+      where: { companyId, status: "TERMINE", ...academicYearWhere(selectedYear), deletedAt: null },
       orderBy: { endDate: "desc" },
       include: {
         evaluation: {

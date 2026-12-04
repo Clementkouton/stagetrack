@@ -46,8 +46,8 @@ export default async function TuteurLayout({ children }: { children: React.React
       where: { id: sessionUser.teamMember.id },
       select: { position: true },
     }),
-    db.company.findUnique({
-      where: { id: sessionUser.teamMember.companyId },
+    db.company.findFirst({
+      where: { id: sessionUser.teamMember.companyId, deletedAt: null },
       select: { name: true, logoUrl: true },
     }),
   ]);

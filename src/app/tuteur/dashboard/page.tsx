@@ -16,7 +16,7 @@ export default async function TuteurDashboardPage() {
 
   const [internsActifs, presencesToValidate, journalsWithoutFeedback, tasksInReview, evaluations] = await Promise.all([
     db.intern.findMany({
-      where: { ...internWhere, status: "ACTIF" },
+      where: { ...internWhere, status: "ACTIF", deletedAt: null },
       orderBy: { name: "asc" },
       select: { id: true, name: true, position: true, startDate: true, totalWeeks: true, endDate: true },
     }),

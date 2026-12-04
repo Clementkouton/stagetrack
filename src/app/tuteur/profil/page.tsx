@@ -20,8 +20,8 @@ export default async function TuteurProfilPage({
 
   const [member, company] = await Promise.all([
     db.teamMember.findUnique({ where: { id: sessionUser.teamMember.id } }),
-    db.company.findUnique({
-      where: { id: sessionUser.teamMember.companyId },
+    db.company.findFirst({
+      where: { id: sessionUser.teamMember.companyId, deletedAt: null },
       select: { name: true },
     }),
   ]);

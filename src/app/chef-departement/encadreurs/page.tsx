@@ -30,7 +30,7 @@ export default async function ChefEncadreursPage() {
   let coordination: EncadreursCoordination | null = null;
   try {
     const interns = await db.intern.findMany({
-      where: { departmentId: ctx.departmentId ?? "__none__", status: "ACTIF", studentId: { not: null } },
+      where: { departmentId: ctx.departmentId ?? "__none__", status: "ACTIF", studentId: { not: null }, deletedAt: null },
       select: {
         id: true,
         name: true,

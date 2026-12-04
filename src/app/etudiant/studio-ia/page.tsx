@@ -24,7 +24,7 @@ async function loadStudio(): Promise<{ ok: true; payload: StudioPayload } | { ok
   try {
     const student = await getSessionDemoStudent();
     const offers = await db.offer.findMany({
-      where: { status: "PUBLIEE", isFlagged: false },
+      where: { status: "PUBLIEE", isFlagged: false, deletedAt: null },
       include: { company: { select: { name: true, city: true } } },
       orderBy: { createdAt: "desc" },
     });

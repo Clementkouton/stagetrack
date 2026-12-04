@@ -27,7 +27,7 @@ export default async function EntrepriseCandidaturesPage() {
       orderBy: { createdAt: "desc" },
       include: { offer: { select: { title: true } } },
     }),
-    db.offer.findMany({ where: { companyId }, select: { id: true, title: true }, orderBy: { createdAt: "desc" } }),
+    db.offer.findMany({ where: { companyId, deletedAt: null }, select: { id: true, title: true }, orderBy: { createdAt: "desc" } }),
     db.teamMember.findMany({ where: { companyId, active: true }, select: { id: true, name: true, role: true } }),
   ]);
 

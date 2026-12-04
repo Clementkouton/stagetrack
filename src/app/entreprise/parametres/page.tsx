@@ -19,7 +19,7 @@ export default async function EntrepriseParametresPage() {
 
   const companyId = await getEntrepriseCompanyId();
   const [company, team] = await Promise.all([
-    db.company.findUnique({ where: { id: companyId } }),
+    db.company.findFirst({ where: { id: companyId, deletedAt: null } }),
     db.teamMember.findMany({ where: { companyId }, orderBy: [{ role: "asc" }, { name: "asc" }] }),
   ]);
 

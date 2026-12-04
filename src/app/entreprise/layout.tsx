@@ -44,8 +44,8 @@ export default async function EntrepriseLayout({ children }: { children: React.R
   // Isolation stricte : le Tuteur / Maître de Stage dispose du dossier /tuteur.
   if (!isAdmin) redirect("/tuteur/dashboard");
 
-  const company = await db.company.findUnique({
-    where: { id: user.teamMember.companyId },
+  const company = await db.company.findFirst({
+    where: { id: user.teamMember.companyId, deletedAt: null },
     select: { name: true, logoUrl: true },
   });
 

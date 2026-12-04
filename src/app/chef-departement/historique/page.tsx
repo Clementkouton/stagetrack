@@ -22,7 +22,7 @@ export default async function ChefHistoriquePage() {
   let archives: ArchiveRow[] = [];
   try {
     const interns = await db.intern.findMany({
-      where: { departmentId: ctx.departmentId ?? "__none__" },
+      where: { departmentId: ctx.departmentId ?? "__none__", deletedAt: null },
       include: {
         student: { select: { user: { select: { fullName: true } }, level: true, specialty: true } },
         department: { select: { code: true, name: true } },

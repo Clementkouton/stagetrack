@@ -18,7 +18,7 @@ export default async function EntrepriseDocumentsPage() {
       include: { intern: { select: { universityId: true } } },
     }),
     db.intern.findMany({
-      where: { ...internWhere, status: "TERMINE" },
+      where: { ...internWhere, status: "TERMINE", deletedAt: null },
       orderBy: { endDate: "desc" },
       include: { attestation: true },
     }),
