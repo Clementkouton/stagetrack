@@ -42,6 +42,7 @@ async function loadProfil(): Promise<{ ok: true; payload: ProfilPayload } | { ok
         include: { user: { select: { email: true, fullName: true, avatarUrl: true } } },
       }),
       db.universityProfile.findMany({
+        where: { deletedAt: null }, // Corbeille stagetrack-admin : établissements actifs uniquement
         orderBy: { acronym: "asc" },
         select: {
           id: true,

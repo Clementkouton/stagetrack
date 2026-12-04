@@ -39,7 +39,7 @@ export default async function TuteurHistoriquePage({
     params.year && (params.year === "ALL" || yearOptions.includes(params.year)) ? params.year : currentYear;
 
   const interns = await db.intern.findMany({
-    where: { tutorId, ...academicYearWhere(selectedYear) },
+    where: { tutorId, ...academicYearWhere(selectedYear), deletedAt: null },
     orderBy: [{ academicYear: "desc" }, { endDate: "desc" }],
     include: {
       evaluation: {

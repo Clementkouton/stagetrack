@@ -54,7 +54,7 @@ export default async function ChefSoutenancesPage() {
         take: 50,
       }),
       db.intern.findMany({
-        where: { departmentId: ctx.departmentId ?? "__none__" },
+        where: { departmentId: ctx.departmentId ?? "__none__", deletedAt: null },
         select: {
           id: true,
           isConfidentialThesis: true,

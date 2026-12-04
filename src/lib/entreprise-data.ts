@@ -10,6 +10,7 @@
  */
 import { db } from "@/lib/db";
 import { getCompanyScope } from "@/lib/session";
+import type { Prisma } from "@prisma/client";
 
 export interface EntrepriseCompanyRef {
   id: string;
@@ -20,27 +21,30 @@ export interface EntrepriseCompanyRef {
   website: string | null;
 }
 
-/** Société du membre connecté, sinon société de démonstration. */
+/** Société du membre connecté, sinon société de démonstration.
+ * Société mise à la corbeille (soft delete stagetrack-admin) → considérée introuvable. */
 export async function getEntrepriseCompany(): Promise<EntrepriseCompanyRef | null> {
   const scope = await getCompanyScope();
   if (scope) {
-    const company = await db.company.findUnique({ where: { id: scope.companyId } });
+    const company = await db.company.findFirst({ where: { id: scope.companyId, deletedAt: null } });
     if (company) return company;
   }
   const demo = await db.company.findUnique({ where: { name: "KKiaPay" } });
   return demo;
 }
 
-/** Filtre Prisma « stagiaires visibles » pour le membre connecté. */
-export async function getEntrepriseInternWhere(): Promise<{ companyId: string; tutorId?: string }> {
+/** Filtre Prisma « stagiaires visibles » pour le membre connecté.
+ * Corbeille (soft delete stagetrack-admin) : les stages supprimés sont
+ * masqués de tous les espaces Entreprise / Tuteur via ce filtre central. */
+export async function getEntrepriseInternWhere(): Promise<Prisma.InternWhereInput> {
   const scope = await getCompanyScope();
   if (!scope) {
     const company = await db.company.findUnique({ where: { name: "KKiaPay" }, select: { id: true } });
-    return { companyId: company?.id ?? "" };
+    return { companyId: company?.id ?? "__none__", deletedAt: null };
   }
   return scope.isAdmin
-    ? { companyId: scope.companyId }
-    : { companyId: scope.companyId, tutorId: scope.tutorId ?? undefined };
+    ? { companyId: scope.companyId, deletedAt: null }
+    : { companyId: scope.companyId, tutorId: scope.tutorId ?? undefined, deletedAt: null };
 }
 
 /** Filtre Prisma « toute donnée société » (offres, candidatures, conventions, équipe). */

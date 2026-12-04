@@ -41,7 +41,7 @@ async function loadShellData(): Promise<ShellData> {
     let professional: ProfessionalHost | null = null;
     if (!student.universityId && !student.departmentId) {
       const intern = await db.intern.findFirst({
-        where: { studentId: student.id },
+        where: { studentId: student.id, deletedAt: null },
         orderBy: { createdAt: "desc" },
         select: { company: { select: { name: true, logoUrl: true } } },
       });
