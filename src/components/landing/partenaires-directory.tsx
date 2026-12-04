@@ -355,7 +355,7 @@ function CompaniesTab({ companies }: { companies: PartnerCompanyItem[] }) {
 
       {/* Résultats paginés */}
       {paged.length > 0 ? (
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {paged.map((partner) => (
             <CompanyCard key={partner.id} partner={partner} />
           ))}
@@ -398,7 +398,7 @@ function CompaniesTab({ companies }: { companies: PartnerCompanyItem[] }) {
 /** Carte entreprise : logo, ville, secteur, badge certification, compteurs. */
 function CompanyCard({ partner }: { partner: PartnerCompanyItem }) {
   return (
-    <Card className="flex flex-col border-slate-200/80 shadow-sm transition-shadow hover:shadow-md">
+    <Card className="flex min-w-0 flex-col border-slate-200/80 shadow-sm transition-shadow hover:shadow-md">
       <CardContent className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-3">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-brand/20 bg-brand-50">
@@ -409,9 +409,10 @@ function CompanyCard({ partner }: { partner: PartnerCompanyItem }) {
             )}
           </span>
           <div className="min-w-0 flex-1">
+            {/* break-words : nom long jamais tronqué ni poussé hors écran sur mobile */}
             <Link
               href={`/entreprises/${partner.id}`}
-              className="truncate text-[13px] font-bold text-ink transition-colors hover:text-brand"
+              className="break-words text-[13px] font-bold text-ink transition-colors hover:text-brand"
             >
               {partner.name}
             </Link>
@@ -432,8 +433,9 @@ function CompanyCard({ partner }: { partner: PartnerCompanyItem }) {
             Entreprise certifiée
           </Badge>
         )}
-        <p className="line-clamp-3 text-xs leading-relaxed text-body">{partner.description}</p>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+        <p className="line-clamp-3 break-words text-xs leading-relaxed text-body">{partner.description}</p>
+        {/* flex-wrap : badge compteur et lien « Profil public » restent lisibles à 360 px */}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
           {partner.openOffers > 0 ? (
             <Badge variant="outline" className="gap-1 border-brand/25 bg-brand-50 text-[13.5px] font-bold text-brand">
               <IconBriefcase size={12} /> {partner.openOffers} offre{partner.openOffers > 1 ? "s" : ""} ouverte
@@ -590,11 +592,11 @@ function UniversitiesTab({ universities }: { universities: PartnerUniversityItem
 
       {/* Résultats paginés */}
       {paged.length > 0 ? (
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {paged.map((university) => (
             <Card
               key={university.id}
-              className="flex flex-col border-slate-200/80 shadow-sm transition-shadow hover:shadow-md"
+              className="flex min-w-0 flex-col border-slate-200/80 shadow-sm transition-shadow hover:shadow-md"
             >
               <CardContent className="flex flex-1 flex-col gap-3 p-5">
                 <div className="flex items-center gap-3">
@@ -610,7 +612,7 @@ function UniversitiesTab({ universities }: { universities: PartnerUniversityItem
                     )}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-bold text-ink">{university.name}</p>
+                    <p className="break-words text-[13px] font-bold text-ink">{university.name}</p>
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-body">
                       {university.city && (
                         <span className="flex items-center gap-1">
@@ -620,7 +622,7 @@ function UniversitiesTab({ universities }: { universities: PartnerUniversityItem
                     </p>
                   </div>
                 </div>
-                <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
                   <Badge
                     variant="outline"
                     className="gap-1 border-brand/25 bg-brand-50 text-[13.5px] font-bold text-brand"

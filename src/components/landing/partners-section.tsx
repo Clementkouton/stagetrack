@@ -29,7 +29,7 @@ function CompanyCard({ company, index }: { company: LandingCompanyItem; index: n
     >
       <Link
         href={`/entreprises/${company.id}`}
-        className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_16px_40px_-16px_rgba(11,57,60,0.25)]"
+        className="group flex h-full min-w-0 flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_16px_40px_-16px_rgba(11,57,60,0.25)]"
         aria-label={`Voir le profil public de ${company.name}`}
       >
         <div className="flex items-start gap-3.5">
@@ -52,7 +52,9 @@ function CompanyCard({ company, index }: { company: LandingCompanyItem; index: n
             </span>
           )}
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-[15px] font-bold text-ink transition-colors group-hover:text-brand">
+            {/* break-words : un nom long (« Management Sciences for Health Bénin ») passe
+                à la ligne au lieu d'être tronqué ou de pousser la carte hors écran */}
+            <h3 className="break-words text-[15px] font-bold text-ink transition-colors group-hover:text-brand">
               {company.name}
             </h3>
             <p className="mt-0.5 flex items-center gap-1 truncate text-[12.5px] font-medium text-slate-700">
@@ -66,11 +68,13 @@ function CompanyCard({ company, index }: { company: LandingCompanyItem; index: n
           />
         </div>
 
-        <p className="mt-3.5 line-clamp-2 text-pretty text-[13px] leading-relaxed text-body">
+        {/* line-clamp-3 + break-words : description bornée sur 3 lignes, jamais coupée au milieu d'un mot à droite */}
+        <p className="mt-3.5 line-clamp-3 break-words text-pretty text-[13px] leading-relaxed text-body">
           {company.description}
         </p>
 
-        <div className="mt-auto flex items-center gap-2 pt-4">
+        {/* flex-wrap : les badges compteurs ne se superposent jamais sur petit écran */}
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/10 bg-brand/10 px-2.5 py-1 text-[13.5px] font-semibold text-brand">
             <IconBriefcase size={12} />
             {company.openOffers} offre{company.openOffers > 1 ? "s" : ""} ouverte
@@ -156,7 +160,7 @@ export function PartnersSection({
 
         {/* Entreprises inscrites */}
         {companies.length > 0 ? (
-          <div className="mt-12 grid gap-5 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid min-w-0 gap-5 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             {companies.map((company, index) => (
               <CompanyCard key={company.id} company={company} index={index} />
             ))}
