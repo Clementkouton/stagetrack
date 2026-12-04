@@ -100,10 +100,6 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: #3b82f6;
-    --primary-foreground: #ffffff;
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
     --muted-foreground: oklch(0.708 0 0);
     --accent: oklch(0.269 0 0);
@@ -136,6 +132,49 @@
     }
 }
 
+/* ----------------------------------------------------------------------------
+   ÉCHELLE TYPOGRAPHIQUE CONFORTABLE (+3px) — audit lisibilité StageTrack
+   ----------------------------------------------------------------------------
+   1) Base typographique : 16px → 19px. Toutes les tailles en rem (text-xs,
+      text-sm, text-base, hauteurs, espacements) suivent proportionnellement :
+      text-xs 12px → 14,25px · text-sm 14px → 16,6px · text-base → 19px.
+   2) Tailles pixel arbitraires trop petites : remappées à l'échelle confortable
+      (les classes `text-[11px]`, `text-[12px]`, `text-[13px]`, `text-[13.5px]`
+      et `text-[14px]` — près de 1 500 occurrences dans les sidebars, en-têtes,
+      tableaux, formulaires, cartes statistiques et labels — gagnent +2 à +3px
+      SANS toucher chaque composant, et restent en rem pour suivre la base).
+   ---------------------------------------------------------------------------- */
+html {
+    font-size: 1.1875rem; /* 19px = 16px + 3px */
+}
+
+@layer utilities {
+    .text-\[11px\] {
+        font-size: 0.6842rem; /* 11px → ≈13px */
+    }
+    .text-\[12px\] {
+        font-size: 0.7368rem; /* 12px → ≈14px */
+    }
+    .text-\[13px\] {
+        font-size: 0.7895rem; /* 13px → ≈15px */
+    }
+    .text-\[13\.5px\] {
+        font-size: 0.8421rem; /* 13,5px → ≈16px */
+    }
+    .text-\[14px\] {
+        font-size: 0.8421rem; /* 14px → ≈16px */
+    }
+    /* Variantes responsive (sm:/md:) des mêmes tailles — mêmes cibles. */
+    .sm\:text-\[13px\] {
+        font-size: 0.7895rem;
+    }
+    .sm\:text-\[13\.5px\] {
+        font-size: 0.8421rem;
+    }
+    .md\:text-\[13px\] {
+        font-size: 0.7895rem;
+    }
+}
 
 /* Sidebar mobile (rendue via un portal Sheet) : fond Bleu Marine Institutionnel */
 
@@ -145,8 +184,12 @@ div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"] {
     border: none;
 }
 
+/* Anti-débordement horizontal global : aucune page ne doit scroller
+   latéralement ; seuls les conteneurs dédiés (tableaux avec
+   .overflow-x-auto) défilent. clip évite aussi de créer un conteneur de
+   scroll (contrairement à hidden sur html). */
 html,
 body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
