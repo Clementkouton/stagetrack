@@ -153,7 +153,7 @@ export function SuiviClient({
   return (
     <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink">Missions &amp; Présences</h1>
+        <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Missions &amp; Présences</h1>
         <p className="mt-1 text-[13px] text-body">
           Tâches hebdomadaires, validation des feuilles de présence et journaux de bord de vos stagiaires.
         </p>

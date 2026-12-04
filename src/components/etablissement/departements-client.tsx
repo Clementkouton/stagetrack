@@ -284,8 +284,8 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
       {/* --------------------------- Tableau --------------------------- */}
       <Card className="border-slate-200/80 shadow-sm">
         <CardContent className="p-0">
-          <div className="max-h-96 overflow-y-auto rounded-xl">
-            <Table>
+          <div className="max-h-96 overflow-auto rounded-xl">
+            <Table className="min-w-[640px]">
               <TableHeader className="sticky top-0 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="text-xs font-semibold text-slate-700">Département</TableHead>
@@ -440,7 +440,7 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                   />
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <div className="flex flex-col gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                 <p className="text-[13.5px] text-slate-400">Un mot de passe temporaire sera généré automatiquement.</p>
                 <Button
                   onClick={() => void submitCreate()}
@@ -499,14 +499,14 @@ export function DepartmentsClient({ payload }: { payload: DepartmentsPayload }) 
                     className="mt-1 h-10 rounded-xl text-[13px]"
                 />
               </div>
-              <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
-                <Button variant="outline" onClick={() => setReplaceTarget(null)} className={cn("h-9 rounded-xl border-slate-200/80 text-xs text-ink hover:bg-slate-50")}>
+              <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:justify-end">
+                <Button variant="outline" onClick={() => setReplaceTarget(null)} className={cn("h-9 w-full rounded-xl border-slate-200/80 text-xs text-ink hover:bg-slate-50 sm:w-auto")}>
                   Annuler
                 </Button>
                 <Button
                   onClick={() => void submitReplace()}
                   disabled={saving || replaceForm.headFullName.trim().length < 4 || replaceForm.headEmail.trim().length < 5}
-                  className="h-9 gap-1.5 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark"
+                  className="h-9 w-full gap-1.5 rounded-xl bg-brand text-xs font-semibold text-white hover:bg-brand-dark sm:w-auto"
                 >
                   {saving ? <IconLoader2 size={15} className="animate-spin" /> : <IconCheck size={15} />}
                   Nommer ce Chef
