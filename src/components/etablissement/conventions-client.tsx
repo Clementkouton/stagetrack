@@ -191,8 +191,8 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
 
       <Card className="border-slate-200/80 shadow-sm">
         <CardContent className="p-0">
-          <div className="max-h-[34rem] overflow-y-auto rounded-xl">
-            <Table>
+          <div className="max-h-[34rem] overflow-auto rounded-xl">
+            <Table className="min-w-[640px]">
               <TableHeader className="sticky top-0 z-10 bg-slate-50">
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="text-xs font-semibold text-slate-700">Convention</TableHead>
@@ -370,7 +370,7 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                   ))}
                 </ul>
               </div>
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+              <div className="flex flex-col gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                 <Badge variant="outline" className={cn("text-[12px]", fitResult.fallback ? "border-gold/40 bg-gold-50 text-gold-dark" : "border-brand/20 bg-brand-50 text-brand")}>
                   {fitResult.fallback ? "Mode dégradé local" : fitResult.model}
                 </Badge>
@@ -455,15 +455,15 @@ export function ConventionsClient({ payload }: { payload: ConventionsPayload }) 
                 className="mt-1 resize-none text-[13px]"
               />
             </div>
-            <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
-              <Button variant="outline" onClick={() => setVisaTarget(null)} className="h-9 rounded-xl border-slate-200/80 text-xs text-ink hover:bg-slate-50">
+            <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:justify-end">
+              <Button variant="outline" onClick={() => setVisaTarget(null)} className="h-9 w-full rounded-xl border-slate-200/80 text-xs text-ink hover:bg-slate-50 sm:w-auto">
                 Annuler
               </Button>
               <Button
                 onClick={() => void submitVisa()}
                 disabled={visaSaving || visaNote.trim().length < 10}
                 className={cn(
-                  "h-9 gap-1.5 rounded-xl text-xs font-bold text-white",
+                  "h-9 w-full gap-1.5 rounded-xl text-xs font-bold text-white sm:w-auto",
                   visaApproved ? "bg-emerald-700 hover:bg-emerald-800" : "bg-red-600 hover:bg-red-700",
                 )}
               >
