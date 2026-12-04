@@ -77,7 +77,7 @@ export default async function AuthPage() {
           href="/"
           className="relative inline-flex w-fit items-center rounded-2xl bg-white px-2 py-1 shadow-xl shadow-black/20 transition-transform duration-200 hover:scale-[1.02]"
         >
-          <img src="/logo-full.png" alt="StageTrack — Accueil" className="h-10 w-auto" />
+          <img src="/logo-full.png" alt="StageTrack — Accueil" className="h-10 w-auto shrink-0 object-contain" />
         </Link>
 
         <div className="relative">
@@ -132,7 +132,7 @@ export default async function AuthPage() {
             <img
               src="/logo-full.png"
               alt="StageTrack"
-              className="h-8 w-auto lg:hidden"
+              className="h-8 w-auto shrink-0 object-contain lg:hidden"
             />
           </div>
 

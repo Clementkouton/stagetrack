@@ -98,7 +98,7 @@ export function CompanyOffersBrowser({
               )}
             </div>
 
-            <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]">
+            <dl className="mt-3.5 grid grid-cols-1 gap-x-3 gap-y-2 text-[13px] sm:grid-cols-2">
               <div className="flex items-center gap-1.5 text-slate-700">
                 <IconMapPin size={14} className="shrink-0 text-brand/70" />
                 <dd className="truncate font-medium">{offer.city}</dd>
@@ -144,7 +144,7 @@ export function CompanyOffersBrowser({
 
       {/* Fiche détaillée */}
       <Dialog open={selected !== null} onOpenChange={(open) => (!open ? setSelected(null) : undefined)}>
-        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-2xl border-slate-200/80 p-0">
+        <DialogContent className="max-h-[90vh] sm:max-w-2xl overflow-y-auto rounded-2xl border-slate-200/80 p-0">
           {selected && (
             <>
               <DialogHeader className="space-y-0 border-b border-slate-100 bg-slate-50/70 p-6 text-left">

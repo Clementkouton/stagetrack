@@ -79,7 +79,7 @@ export function Footer() {
           {/* Colonne 1 : logo + description + réseaux sociaux */}
           <div className="space-y-5">
             <Link href="/" aria-label="StageTrack — Accueil">
-              <img src="/logo-full.png" alt="StageTrack" className="h-11 w-auto" />
+              <img src="/logo-full.png" alt="StageTrack" className="h-11 w-auto shrink-0 object-contain" />
             </Link>
             <p className="text-pretty text-[13px] leading-relaxed text-body">
               La plateforme 100 % gratuite qui connecte étudiants, entreprises
