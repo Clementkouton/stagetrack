@@ -59,9 +59,9 @@ export default async function EntrepriseDashboardPage() {
   const internWhere = await getEntrepriseInternWhere();
 
   const [offersPUBLIEE, candidaturesTotal, internsACTIF, conventionsEN_ATTENTE] = await Promise.all([
-    db.offer.count({ where: { companyId, status: "PUBLIEE" } }),
+    db.offer.count({ where: { companyId, status: "PUBLIEE", deletedAt: null } }),
     db.candidature.count({ where: { companyId } }),
-    db.intern.count({ where: { ...internWhere, status: "ACTIF" } }),
+    db.intern.count({ where: { ...internWhere, status: "ACTIF", deletedAt: null } }),
     db.convention.count({ where: { companyId, status: "EN_ATTENTE" } }),
   ]);
 
@@ -126,7 +126,7 @@ export default async function EntrepriseDashboardPage() {
     <div className="mx-auto w-full max-w-[1600px] space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">Tableau de bord</h1>
+          <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Tableau de bord</h1>
           <p className="mt-1 text-[13px] text-body">
             Bonjour {sessionUser?.fullName ?? "Marcelle"} ! Voici l&apos;activité de recrutement et de suivi de vos stagiaires.
           </p>

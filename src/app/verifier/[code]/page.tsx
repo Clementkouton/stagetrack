@@ -117,7 +117,7 @@ export default async function VerifierPage({
         </span>
         <span className="text-lg font-extrabold tracking-tight text-ink">StageTrack</span>
       </Link>
-      <h1 className="mt-6 text-center text-2xl font-extrabold tracking-tight text-ink">
+      <h1 className="mt-6 text-center text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
         Vérification d&apos;authenticité
       </h1>
       <p className="mt-1 max-w-md text-center text-[13px] text-body">
