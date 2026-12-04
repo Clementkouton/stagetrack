@@ -127,7 +127,7 @@ export async function SuiviView() {
   const internWhere = await getEntrepriseInternWhere();
   const [interns, tasks, presences, journals] = await Promise.all([
     db.intern.findMany({
-      where: { ...internWhere, status: "ACTIF" },
+      where: { ...internWhere, status: "ACTIF", deletedAt: null },
       orderBy: { name: "asc" },
       select: { id: true, name: true, position: true, startDate: true, totalWeeks: true },
     }),

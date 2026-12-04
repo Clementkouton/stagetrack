@@ -112,7 +112,7 @@ export function DocumentsClient({
   return (
     <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink">Documents &amp; Conventions</h1>
+        <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Documents &amp; Conventions</h1>
         <p className="mt-1 text-[13px] text-body">
           {enAttente} convention(s) en attente de signatures · {signees} signée(s) · attestations de fin de stage
         </p>
