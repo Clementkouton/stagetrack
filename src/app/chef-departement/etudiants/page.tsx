@@ -35,7 +35,7 @@ export default async function ChefEtudiantsPage() {
   let otherDepartments: { id: string; code: string; name: string }[] = [];
   try {
     const interns = await db.intern.findMany({
-      where: { departmentId: ctx.departmentId ?? "__none__" },
+      where: { departmentId: ctx.departmentId ?? "__none__", deletedAt: null },
       select: {
         id: true,
         thesisTitle: true,

@@ -61,7 +61,7 @@ export default async function MaitreDashboardPage() {
       </div>
 
       {/* --------------------------- KPI --------------------------- */}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => (
           <Card key={kpi.label} className={kpi.alert ? "border-gold/50 shadow-sm ring-1 ring-gold/30" : "border-slate-200/80 shadow-sm"}>
             <CardContent className="p-4 sm:p-5">

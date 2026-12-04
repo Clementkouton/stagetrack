@@ -118,8 +118,8 @@ export async function GET(
   // Logo : on recharge l'université pour récupérer le logo officiel.
   let universityLogoPng: Buffer | null = null;
   if (intern.universityId) {
-    const uni = await db.universityProfile.findUnique({
-      where: { id: intern.universityId },
+    const uni = await db.universityProfile.findFirst({
+      where: { id: intern.universityId, deletedAt: null },
       select: { logoUrl: true, name: true, acronym: true },
     });
     if (uni?.logoUrl?.startsWith("data:image/png")) {
