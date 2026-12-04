@@ -43,8 +43,8 @@ export function Hero({ stats }: { stats?: LandingStats }) {
       </div>
 
       <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8">
-        {/* Colonne texte */}
-        <div className="text-center lg:text-left">
+        {/* Colonne texte — min-w-0 : la colonne peut rétrécir sans jamais pousser la grille au-delà du viewport */}
+        <div className="min-w-0 text-center lg:text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -61,7 +61,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-            className="mt-6 text-balance text-4xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
+            className="mt-6 text-balance text-[26px] font-extrabold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl"
           >
             De la{" "}
             <span className="relative inline-block text-gold">
@@ -90,7 +90,7 @@ export function Hero({ stats }: { stats?: LandingStats }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.16, ease: EASE }}
-            className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-body sm:text-lg lg:mx-0"
+            className="mx-auto mt-6 max-w-xl text-pretty text-sm leading-relaxed text-body sm:text-base lg:mx-0"
           >
             Étudiants, décrochez et pilotez votre stage facilement. Entreprises,
             publiez vos offres et gérez vos stagiaires au quotidien depuis un
@@ -158,11 +158,12 @@ export function Hero({ stats }: { stats?: LandingStats }) {
           </motion.div>
         </div>
 
-        {/* Colonne maquette interactive */}
+        {/* Colonne maquette interactive — min-w-0 : aucune carte ne peut déborder à droite */}
         <motion.div
           initial={{ opacity: 0, y: 32, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+          className="min-w-0"
         >
           <HeroMockup />
         </motion.div>

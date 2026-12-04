@@ -26,18 +26,19 @@ function WindowChrome({ url, children }: { url: string; children: React.ReactNod
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl shadow-brand/15">
       <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/90 px-2 py-1">
-        <div className="flex gap-1.5">
+        <div className="flex shrink-0 gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
           <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
         </div>
-        <div className="flex flex-1 items-center justify-center">
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[12px] font-medium text-slate-400 ring-1 ring-slate-200/70">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            {url}
+        {/* Barre d'adresse simulée : min-w-0 + truncate pour ne jamais pousser la fenêtre hors écran */}
+        <div className="flex min-w-0 flex-1 items-center justify-center">
+          <span className="inline-flex max-w-full items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[12px] font-medium text-slate-400 ring-1 ring-slate-200/70">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+            <span className="truncate">{url}</span>
           </span>
         </div>
-        <IconDotsVertical size={14} className="text-slate-300" />
+        <IconDotsVertical size={14} className="shrink-0 text-slate-300" />
       </div>
       {children}
     </div>
@@ -185,11 +186,12 @@ function StudentKanbanMockup() {
                     <p className="truncate text-[11px] text-slate-400">{card.company}</p>
                   </div>
                 </div>
-                <div className="mt-2 flex items-center justify-between">
-                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[8.5px] font-medium text-slate-700">
+                {/* Pied de carte : flex-wrap pour que chip et délai restent visibles sur 320–412 px */}
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-1">
+                  <span className="whitespace-nowrap rounded-md bg-slate-100 px-1.5 py-0.5 text-[8.5px] font-medium text-slate-700">
                     {card.chip}
                   </span>
-                  <span className="text-[8.5px] text-slate-400">{card.meta}</span>
+                  <span className="whitespace-nowrap text-[8.5px] text-slate-400">{card.meta}</span>
                 </div>
               </div>
             ))}
