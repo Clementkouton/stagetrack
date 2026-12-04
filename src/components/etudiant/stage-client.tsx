@@ -347,7 +347,7 @@ export function StageClient({ data }: { data: StageData | null }) {
             </div>
           </div>
         </div>
-        <CardContent className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-4 sm:p-5">
+        <CardContent className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Onboarding</p>
             <p className="mt-0.5 text-[13px] font-bold text-ink">{onboardingDone}/{intern.onboarding.length} complétés</p>
@@ -455,7 +455,7 @@ export function StageClient({ data }: { data: StageData | null }) {
                 <h2 className="text-[13px] font-bold text-ink">Tâches assignées par {intern.tutorName}</h2>
                 <p className="text-xs text-body">Faites évoluer vos tâches : À faire → En cours → Validée (visée du tuteur).</p>
               </div>
-              <div w-full overflow-x-auto>
+              <div className="w-full overflow-x-auto">
                 <Table>
                   <TableHeader>
                     <TableRow className="bg-slate-50/60">
