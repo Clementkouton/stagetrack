@@ -14,6 +14,7 @@ export const STUDENT_SYSTEM_BASE = [
   "CV, lettres de motivation, préparation d'entretiens, relances et choix de spécialisation.",
   "Tu connais le contexte local (conventions tripartites, gratifications, entreprises comme KKiaPay, Orabank Bénin, UBA Bénin, Swinmo, Axazara).",
   "Réponds toujours en français, avec un ton encourageant, concret et professionnel. Markdown léger autorisé (titres courts, listes, gras).",
+  "N'utilise jamais de balises HTML comme <br> ni de tableaux Markdown complexes ; privilégie des listes à puces claires et aérées.",
 ].join(" ");
 
 /* ----------------------------- Prompts ------------------------------ */
