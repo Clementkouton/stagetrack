@@ -131,7 +131,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
       </div>
 
       {/* KPI */}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Mémorants actifs" value={String(actives.length)} icon={IconBooks} tone="bg-brand-50 text-brand" />
         <KpiCard label="Thèmes à valider" value={String(aValider.length)} icon={IconClipboardCheck} tone="bg-gold/15 text-gold-dark" />
         <KpiCard label="Bons à Soutenir délivrés" value={String(bons.length)} icon={IconCheck} tone="bg-emerald-50 text-emerald-700" />
@@ -260,7 +260,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
                     </p>
                   )}
 
-                  <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="grid grid-cols-1 gap-2 text-center sm:grid-cols-3">
                     <div className="rounded-xl bg-slate-50 p-2">
                       <p className={`text-[13px] font-bold ${presenceTone(s.presenceRate)}`}>{s.presenceRate} %</p>
                       <p className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Présence</p>
@@ -328,7 +328,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
 
       {/* Modale journaux hebdomadaires */}
       <Dialog open={journalTarget !== null} onOpenChange={(open) => !open && setJournalTarget(null)}>
-        <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto rounded-2xl border-slate-200/80">
+        <DialogContent className="max-h-[80vh] sm:max-w-2xl overflow-y-auto rounded-2xl border-slate-200/80">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-ink">
               <IconBook2 size={18} className="text-brand" />
@@ -358,7 +358,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
 
       {/* Modale évaluation finale */}
       <Dialog open={evaluationTarget !== null} onOpenChange={(open) => !open && setEvaluationTarget(null)}>
-        <DialogContent className="max-w-lg rounded-2xl border-slate-200/80">
+        <DialogContent className="sm:max-w-lg rounded-2xl border-slate-200/80">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-ink">
               <IconStar size={18} className="text-gold" />
@@ -370,7 +370,7 @@ export function EncadrementClient({ payload }: { payload: EncadrementPayload }) 
           </DialogHeader>
           {evaluationTarget?.evaluation ? (
             <div className="space-y-3">
-              <div className="grid grid-cols-4 gap-2 text-center">
+              <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
                 {(
                   [
                     ["Technique", evaluationTarget.evaluation.technique],
