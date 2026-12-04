@@ -76,7 +76,7 @@ export function ParametresClient({
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      toast({ title: "Logo trop lourd", description: "10 Mo maximum — compresséz votre image.", variant: "destructive" });
+      toast({ title: "Logo trop lourd", description: "10 Mo maximum — compressez votre image.", variant: "destructive" });
       return;
     }
     setUploadingLogo(true);
@@ -140,7 +140,7 @@ export function ParametresClient({
   return (
     <div className="mx-auto w-full max-w-[1600px] space-y-5">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-ink">Paramètres &amp; Équipe</h1>
+        <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Paramètres &amp; Équipe</h1>
         <p className="mt-1 text-[13px] text-body">
           Éditez la vitrine de votre entreprise visible par les étudiants et gérez vos tuteurs.
         </p>
