@@ -245,7 +245,7 @@ export function TuteurHistoriqueClient({
     <div className="mx-auto w-full max-w-6xl space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between print:mb-2">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
             <IconHistory size={24} className="text-brand" />
             Historique &amp; Archives
           </h1>

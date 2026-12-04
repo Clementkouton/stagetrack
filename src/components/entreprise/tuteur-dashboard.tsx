@@ -147,7 +147,7 @@ export function TuteurDashboard({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-extrabold tracking-tight text-ink">Tableau de bord Tuteur</h1>
+            <h1 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Tableau de bord Tuteur</h1>
             <Badge className="rounded-lg bg-gold px-2 py-0.5 text-[12px] font-bold text-white hover:bg-gold-dark">
               Tuteur / Maître de Stage
             </Badge>

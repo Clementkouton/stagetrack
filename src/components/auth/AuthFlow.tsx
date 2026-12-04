@@ -151,7 +151,7 @@ export function AuthFlow({
       )}
     >
       {variant === "modal" ? (
-        <img src="/logo-full.png" alt="StageTrack" className="mx-auto mb-5 h-15 w-auto" />
+        <img src="/logo-full.png" alt="StageTrack" className="mx-auto mb-5 h-15 w-auto object-contain" />
       ) : null}
 
       <AnimatePresence mode="wait" initial={false}>
