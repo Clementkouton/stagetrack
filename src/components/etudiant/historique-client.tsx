@@ -209,8 +209,9 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
           {data.interns.length === 0 ? (
             <EmptyState icon={<IconArchive size={26} className="text-slate-300" />} message="Aucun stage pour cette sélection." />
           ) : (
-            <Table>
-              <TableHeader>
+            <div className="w-full overflow-x-auto">
+              <Table className="min-w-[640px]">
+                <TableHeader>
                 <TableRow>
                   <TableHead>Année</TableHead>
                   <TableHead>Niveau</TableHead>
@@ -270,7 +271,8 @@ export function HistoriqueClient({ data, selectedYear, years }: HistoriqueClient
                   </TableRow>
                 ))}
               </TableBody>
-            </Table>
+              </Table>
+            </div>
           )}
         </CardContent>
       </Card>

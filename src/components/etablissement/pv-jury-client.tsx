@@ -233,7 +233,7 @@ function PvCard({ pv, isPending, onGrantVisa }: { pv: DefensePvRow; isPending: b
       </div>
 
       {/* PV consolidé */}
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
         <GradeCell label="Note entreprise" value={pv.companyGrade} max={20} />
         <GradeCell label="Note Rapporteur" value={pv.rapporteurScore} max={15} />
         <div className="rounded-xl border border-brand/25 bg-brand-50 px-3 py-2 text-center">
