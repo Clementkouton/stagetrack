@@ -21,7 +21,7 @@ export function MaintenanceScreen({ message }: { message: string }) {
         <img
           src="/logo-full.png"
           alt="StageTrack"
-          className="mx-auto mb-10 h-16 w-auto"
+          className="mx-auto mb-10 h-16 w-auto object-contain"
         />
 
         <div className="rounded-3xl border border-slate-200/80 bg-white p-10 shadow-xl shadow-slate-200/50">

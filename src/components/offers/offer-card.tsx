@@ -67,7 +67,7 @@ export function PublicOfferCard({
       </div>
 
       {/* Métadonnées */}
-      <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-[13px]">
+      <dl className="mt-4 grid grid-cols-1 gap-x-3 gap-y-2.5 text-[13px] sm:grid-cols-2">
         <div className="flex items-center gap-1.5 text-slate-700">
           <IconMapPin size={15} className="shrink-0 text-brand/70" />
           <dd className="truncate font-medium">{offer.city}</dd>
