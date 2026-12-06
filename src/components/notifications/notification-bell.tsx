@@ -206,24 +206,19 @@ export function NotificationBell() {
         <div
           role="dialog"
           aria-label="Notifications récentes"
-          className="absolute right-0 top-11 z-50 w-[22rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-brand/10"
+          className="absolute right-0 top-11 z-50 w-[min(19.5rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-lg"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 bg-[#0B3B70] px-4 py-3">
-            <span className="text-[13px] font-bold text-white">Notifications</span>
-            {unread > 0 && (
-              <span className="rounded-full bg-[#B8A02E] px-2 py-0.5 text-[13.5px] font-bold text-white">
-                {unread} non lue{unread > 1 ? "s" : ""}
-              </span>
-            )}
-          </div>
+          <p className="px-2 py-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+            Notifications ({unread})
+          </p>
 
           <div className="max-h-80 overflow-y-auto">
             {items.length === 0 ? (
-              <p className="px-4 py-8 text-center text-[13px] text-slate-400">
+              <p className="px-2 py-2.5 text-xs text-slate-500">
                 Aucune notification pour l&apos;instant.
               </p>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="space-y-0.5">
                 {items.map((item) => {
                   const Icon = TYPE_ICONS[item.type] ?? IconBell;
                   return (
@@ -232,42 +227,40 @@ export function NotificationBell() {
                         type="button"
                         onClick={() => void openNotification(item)}
                         className={cn(
-                          "flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50",
+                          "flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-brand-50",
                           !item.read && "bg-gold/[0.06]",
                         )}
                       >
                         <span
                           className={cn(
-                            "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                            "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md",
                             item.read
                               ? "bg-slate-100 text-slate-700"
                               : "bg-brand/10 text-brand",
                           )}
                         >
-                          <Icon size={16} />
+                          <Icon size={14} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
                             <span
                               className={cn(
-                                "truncate text-[13px]",
-                                item.read
-                                  ? "font-medium text-slate-700"
-                                  : "font-bold text-brand",
+                                "block truncate text-xs font-semibold leading-tight text-ink",
+                                !item.read && "text-brand",
                               )}
                             >
                               {item.title}
                             </span>
-                            <span className="shrink-0 text-[12px] text-slate-400">
+                            <span className="shrink-0 text-[10px] text-slate-400">
                               {item.agoLabel}
                             </span>
                           </span>
-                          <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-slate-700">
+                          <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-slate-600">
                             {item.message}
                           </span>
                         </span>
                         {!item.read && (
-                          <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#B8A02E]" />
+                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                         )}
                       </button>
                     </li>
@@ -277,23 +270,23 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50 px-2 py-1">
+          <div className="mt-1 flex items-center justify-between border-t border-slate-100 px-1.5 pt-1">
             <button
               type="button"
               onClick={() => void markAll()}
               disabled={unread === 0}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand transition-colors hover:text-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand transition-colors hover:text-brand-dark disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <IconCheck size={14} />
+              <IconCheck size={13} />
               Tout marquer comme lu
             </button>
             <button
               type="button"
               onClick={() => void reloadAll()}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 transition-colors hover:text-brand disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 transition-colors hover:text-brand disabled:opacity-40"
             >
-              <IconEyeOff size={14} className={loading ? "animate-pulse" : undefined} />
+              <IconEyeOff size={13} className={loading ? "animate-pulse" : undefined} />
               {loading ? "Actualisation…" : "Actualiser"}
             </button>
           </div>
