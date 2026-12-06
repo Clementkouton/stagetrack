@@ -13,7 +13,7 @@
  * menus académiques / recherche (offres, candidatures, Studio IA, Coach
  * Carrière) sont masqués.
  */
-import { useMemo, useState, type ComponentType, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -46,6 +46,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -225,13 +226,24 @@ function EtudiantShellInner({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const { setOpenMobile } = useSidebar();
   /** Mode « Espace Stagiaire Entreprise » (stage hors cursus universitaire). */
   const proMode = professional !== null;
+
+  /** Fermeture immédiate du tiroir mobile : navigation + clic sur un lien. */
+  const closeMobile = () => setOpenMobile(false);
+
+  // Ceinture de sécurité additionnelle : même si le clic n'a pas déclenché la
+  // fermeture (navigation programmatique, retour arrière), le tiroir se ferme
+  // dès que l'URL change.
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const renderMenu = (items: NavItem[]) => (
-    <SidebarMenu>
+    <SidebarMenu className="gap-0.5">
       {items.map((item) => {
         const active = isActive(item.href);
         return (
@@ -245,15 +257,16 @@ function EtudiantShellInner({
             <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
               <Link
                 href={item.href}
+                onClick={closeMobile}
                 className={cn(
-                  "group/menu-item",
+                  "group/menu-item !h-9 !gap-2 !px-2 !py-1.5 !text-[12px]",
                   active
                     ? "!bg-white/[0.14] !text-sage font-semibold"
                     : "text-white/80 hover:!bg-white/10 hover:!text-white",
                 )}
               >
-                <item.icon size={18} className="shrink-0" />
-                <span>{item.label}</span>
+                <item.icon size={15} className="shrink-0" />
+                <span className="truncate">{item.label}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -270,34 +283,45 @@ function EtudiantShellInner({
         collapsible="icon"
         className="border-none [&_[data-slot=sidebar-inner]]:border-none [&_[data-slot=sidebar-inner]]:bg-brand [&_[data-slot=sidebar-inner]]:text-white"
       >
-        {/* En-tête de marque (masqué en mode icônes) */}
-        <SidebarHeader className="border-b border-white/10 px-3 py-5">
-          <Link href="/" className="flex items-center gap-3 px-1" aria-label="StageTrack — retour à l'accueil">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
-              {proMode && professional.companyLogoUrl ? (
-                <img
-                  src={professional.companyLogoUrl}
-                  alt={`Logo ${professional.companyName}`}
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7 shrink-0 object-contain" />
-              )}
-            </span>
-            <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-bold tracking-tight text-white">StageTrack</span>
-              {proMode ? (
-                <span
-                  className="truncate text-xs font-medium text-sage/90"
-                  title={`Espace Stagiaire — ${professional.companyName}`}
-                >
-                  Espace Stagiaire — {professional.companyName}
-                </span>
-              ) : (
-                <span className="truncate text-xs font-medium text-sage/90">Espace étudiant</span>
-              )}
-            </span>
-          </Link>
+        {/* En-tête de marque (masqué en mode icônes) + bouton fermer (mobile) */}
+        <SidebarHeader className="border-b border-white/10 px-3 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/"
+              className="flex min-w-0 items-center gap-2.5 px-1"
+              aria-label="StageTrack — retour à l'accueil"
+              onClick={closeMobile}
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-white/20">
+                {proMode && professional.companyLogoUrl ? (
+                  <img
+                    src={professional.companyLogoUrl}
+                    alt={`Logo ${professional.companyName}`}
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <img src="/logo-icon.png" alt="Logo StageTrack" className="h-5 w-5 shrink-0 object-contain" />
+                )}
+              </span>
+              <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+                <span className="truncate text-[13px] font-bold tracking-tight text-white">StageTrack</span>
+                {proMode ? (
+                  <span
+                    className="truncate text-[11px] font-medium text-sage/90"
+                    title={`Espace Stagiaire — ${professional.companyName}`}
+                  >
+                    Espace Stagiaire — {professional.companyName}
+                  </span>
+                ) : (
+                  <span className="truncate text-[11px] font-medium text-sage/90">Espace étudiant</span>
+                )}
+              </span>
+            </Link>
+            <SidebarTrigger
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/80 hover:!bg-white/10 hover:!text-white md:hidden"
+              aria-label="Fermer le menu"
+            />
+          </div>
         </SidebarHeader>
 
         {/* SidebarContent : flex-1 + overflow-y-auto garantissent le défilement de TOUTES
@@ -305,7 +329,7 @@ function EtudiantShellInner({
         <SidebarContent className="flex-1 overflow-y-auto gap-0 px-2 py-3">
           {proMode ? (
             <SidebarGroup className="p-0">
-              <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
                 Mon espace
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_PROFESSIONAL)}</SidebarGroupContent>
@@ -313,25 +337,25 @@ function EtudiantShellInner({
           ) : (
             <>
               <SidebarGroup className="p-0">
-                <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
                   Recherche
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_RECHERCHE)}</SidebarGroupContent>
               </SidebarGroup>
-              <SidebarGroup className="mt-5 p-0">
-                <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+              <SidebarGroup className="mt-2 p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
                   Carrière
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_CARRIERE)}</SidebarGroupContent>
               </SidebarGroup>
-              <SidebarGroup className="mt-5 p-0">
-                <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+              <SidebarGroup className="mt-2 p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
                   Mon stage
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_STAGE)}</SidebarGroupContent>
               </SidebarGroup>
-              <SidebarGroup className="mt-5 p-0">
-                <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+              <SidebarGroup className="mt-2 p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
                   Compte
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_COMPTE)}</SidebarGroupContent>
@@ -340,20 +364,20 @@ function EtudiantShellInner({
           )}
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-white/10 p-3">
-          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2 ring-1 ring-white/10">
+        <SidebarFooter className="gap-1.5 border-t border-white/10 p-2">
+          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-1.5 ring-1 ring-white/10">
             <span
               className={cn(
-                "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white",
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white",
                 colorFor(student.fullName),
               )}
             >
               {initials}
             </span>
             <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="block truncate text-sm font-semibold text-white">{student.fullName}</span>
-              <span className="block truncate text-xs text-white/60">{student.matricule}</span>
-              <span className="block truncate text-xs text-white/45">
+              <span className="block truncate text-[11.5px] font-semibold text-white">{student.fullName}</span>
+              <span className="block truncate text-[10.5px] text-white/60">{student.matricule}</span>
+              <span className="block truncate text-[10.5px] text-white/45">
                 {proMode ? professional.companyName : student.schoolName}
               </span>
             </span>
@@ -363,6 +387,7 @@ function EtudiantShellInner({
               size="icon"
               aria-label="Se déconnecter"
               onClick={() => {
+                closeMobile();
                 void (async () => {
                   try {
                     await fetch("/api/auth/logout", { method: "POST" });
@@ -371,33 +396,37 @@ function EtudiantShellInner({
                   }
                 })();
               }}
-              className="!h-8 !w-8 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
             >
-              <IconLogout size={16} />
+              <IconLogout size={14} />
             </Button>
           </div>
           {!proMode ? (
             <button
               type="button"
-              onClick={() => setCoachOpen(true)}
+              onClick={() => {
+                closeMobile();
+                setCoachOpen(true);
+              }}
               title="Coach Carrière IA"
-              className="group flex w-full items-center gap-3 rounded-xl border border-sage/25 bg-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.12]"
+              className="group flex w-full items-center gap-2 rounded-xl border border-sage/25 bg-white/[0.06] px-2 py-1.5 text-left transition-colors hover:bg-white/[0.12]"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage/20">
-                <IconSparkles size={17} className="text-sage" />
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sage/20">
+                <IconSparkles size={14} className="text-sage" />
               </span>
               <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-                <span className="block truncate text-sm font-semibold text-sage">Coach Carrière IA</span>
-                <span className="block truncate text-xs text-white/60">Groq · CV, lettre, entretien</span>
+                <span className="block truncate text-[11px] font-semibold text-sage">Coach Carrière IA</span>
+                <span className="block truncate text-[10.5px] text-white/60">Groq · CV, lettre, entretien</span>
               </span>
             </button>
           ) : null}
           <Link
             href="/"
+            onClick={closeMobile}
             title="Voir le site public"
-            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <IconWorld size={16} />
+            <IconWorld size={14} />
             <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
           </Link>
         </SidebarFooter>
@@ -406,7 +435,10 @@ function EtudiantShellInner({
 
       <SidebarInset className="bg-[#F8FAFC]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink" aria-label="Ouvrir ou replier le menu" />
+          <SidebarTrigger
+            className="!h-9 !w-9 shrink-0 !text-ink md:hidden"
+            aria-label="Ouvrir ou replier le menu"
+          />
           {/* Recherche d'offres : réservée au parcours académique */}
           {!proMode ? <GlobalSearch /> : <span className="hidden min-w-0 flex-1 md:block" aria-hidden />}
           <div className="flex min-w-0 items-center justify-end gap-2 md:flex-none">
@@ -418,7 +450,8 @@ function EtudiantShellInner({
             <div className="hidden shrink-0 sm:block">
               <NotificationBell />
             </div>
-            {/* Déconnexion — session réelle */}
+            {/* Déconnexion — session réelle (masquée sur mobile : déjà accessible
+                via le bouton déconnexion du SidebarFooter) */}
             <Button
               type="button"
               onClick={() => {
@@ -431,7 +464,7 @@ function EtudiantShellInner({
                 })();
               }}
               variant="outline"
-              className="h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
+              className="hidden h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600 md:inline-flex"
             >
               <IconLogout size={16} />
               <span className="hidden md:inline">Déconnexion</span>
@@ -477,8 +510,8 @@ export function DbErrorInline({ message }: { message: string }) {
   return (
     <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
       <IconUserCircle size={28} className="mx-auto text-red-500" />
-      <p className="mt-2 text-sm font-semibold text-red-700">Impossible de charger les données</p>
-      <p className="mt-1 text-sm text-red-600">{message}</p>
+      <p className="mt-2 text-sm font-semibold leading-snug text-red-700">Impossible de charger les données</p>
+      <p className="mt-1 text-xs leading-relaxed text-red-600 sm:text-[13px]">{message}</p>
     </div>
   );
 }
