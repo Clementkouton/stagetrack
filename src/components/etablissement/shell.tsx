@@ -1,30 +1,34 @@
 "use client";
 
 /**
- * Shell du Dashboard Établissement (Direction des Stages — Admin Université) —
- * style SaaS moderne (Taskly / Metis) : sidebar Bleu Royal rétractable en mode
- * icônes avec tooltips, tiroir mobile Sheet, logo officiel de l'établissement
- * dans son en-tête de marque, indicateur d'activité Vert Sauge et Copilote IA
- * Académique. Les espaces personnels Chef de Département et Maître de Mémoire
- * disposent de leurs propres dossiers (/chef-departement, /maitre-memoire).
+ * Shell du Dashboard Étudiant — sidebar SaaS moderne rétractable (mode icônes
+ * avec tooltips sur desktop, tiroir Sheet sur mobile), identité étudiant,
+ * recherche globale, notifications et Coach Carrière IA (Groq) accessible
+ * depuis tout le dashboard.
+ *
+ * Mode « Espace Stagiaire Entreprise » (stagiaire professionnel recruté
+ * hors cursus universitaire — studentProfile.universityId === null) :
+ * la sidebar affiche l'entreprise d'accueil et se limite aux 5 entrées
+ * pertinentes (dashboard, stage, documents, historique, profil) — les
+ * menus académiques / recherche (offres, candidatures, Studio IA, Coach
+ * Carrière) sont masqués.
  */
-import { useState } from "react";
+import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  IconBuildingBank,
-  IconBuildingCommunity,
-  IconClipboardCheck,
+  IconBell,
+  IconBriefcase,
+  IconCalendarCheck,
+  IconClipboardList,
   IconFiles,
-  IconGavel,
   IconHistory,
   IconLayoutDashboard,
-  IconLogout,
-  IconReportAnalytics,
-  IconRobotFace,
-  IconSchool,
-  IconSettings,
+  IconSearch,
   IconSparkles,
+  IconLogout,
+  IconSchool,
+  IconUserCircle,
   IconWorld,
 } from "@tabler/icons-react";
 import {
@@ -42,69 +46,204 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CopiloteSheet } from "./ai-assistant";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { CoachCarriereSheet } from "./coach-ia";
+import { colorFor, initialsOf } from "@/lib/entreprise-format";
+import type { StudentAlert } from "@/lib/etudiant-data";
 import { cn } from "@/lib/utils";
 import { NotificationBell } from "@/components/notifications/notification-bell";
+
+export interface ShellStudent {
+  fullName: string;
+  matricule: string;
+  schoolName: string;
+  fieldOfStudy: string;
+  level: string;
+  email: string;
+}
+
+/** Entreprise d'accueil d'un stagiaire professionnel (mode hors université). */
+export interface ProfessionalHost {
+  companyName: string;
+  companyLogoUrl: string | null;
+}
 
 interface NavItem {
   href: string;
   label: string;
-  icon: React.ComponentType<{ size?: number | string; className?: string; stroke?: number }>;
+  icon: ComponentType<{ size?: number | string; className?: string; stroke?: number }>;
 }
 
-const NAV_MAIN: NavItem[] = [
-  { href: "/etablissement/dashboard", label: "Tableau de bord", icon: IconLayoutDashboard },
-  { href: "/etablissement/departements", label: "Départements & Chefs", icon: IconBuildingBank },
-  { href: "/etablissement/etudiants", label: "Étudiants rattachés", icon: IconSchool },
-  { href: "/etablissement/conventions", label: "Conventions & Signatures", icon: IconClipboardCheck },
+const NAV_RECHERCHE: NavItem[] = [
+  { href: "/etudiant/dashboard", label: "Tableau de bord", icon: IconLayoutDashboard },
+  { href: "/etudiant/offres", label: "Offres de stage", icon: IconBriefcase },
+  { href: "/etudiant/candidatures", label: "Mes candidatures", icon: IconClipboardList },
 ];
 
-const NAV_SECONDARY: NavItem[] = [
-  { href: "/etablissement/suivi", label: "Suivi des Stages", icon: IconFiles },
-  { href: "/etablissement/evaluations", label: "Évaluations & Jury", icon: IconReportAnalytics },
-  { href: "/etablissement/parametres", label: "Paramètres de l'établissement", icon: IconSettings },
+const NAV_CARRIERE: NavItem[] = [
+  { href: "/etudiant/studio-ia", label: "Studio Carrière IA", icon: IconSparkles },
 ];
 
-const NAV_COORDINATION: NavItem[] = [
-  { href: "/etablissement/partenariats", label: "Partenariats & Accords", icon: IconBuildingCommunity },
-  { href: "/etablissement/pv-jury", label: "Transferts & PV Jury", icon: IconGavel },
-  { href: "/etablissement/historique", label: "Historique & Archives", icon: IconHistory },
+const NAV_STAGE: NavItem[] = [
+  { href: "/etudiant/mon-stage", label: "Mon stage actif", icon: IconCalendarCheck },
+  { href: "/etudiant/documents", label: "Documents & Conventions", icon: IconFiles },
+  { href: "/etudiant/historique", label: "Historique & Archives", icon: IconHistory },
 ];
 
-export function AdminEtabShell({
-  universityName,
-  universityAcronym,
-  logoUrl,
-  memberName,
-  memberTitle,
+const NAV_COMPTE: NavItem[] = [
+  { href: "/etudiant/profil", label: "Mon profil académique", icon: IconSchool },
+];
+
+/**
+ * Navigation dédiée au Stagiaire Professionnel (entreprise d'accueil) :
+ * 5 entrées uniquement — tous les menus académiques / recherche sont retirés.
+ */
+const NAV_PROFESSIONAL: NavItem[] = [
+  { href: "/etudiant/dashboard", label: "Tableau de bord", icon: IconLayoutDashboard },
+  { href: "/etudiant/mon-stage", label: "Mon Stage", icon: IconCalendarCheck },
+  { href: "/etudiant/documents", label: "Documents & Convention", icon: IconFiles },
+  { href: "/etudiant/historique", label: "Historique & Archives", icon: IconHistory },
+  { href: "/etudiant/profil", label: "Mon Profil", icon: IconSchool },
+];
+
+function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
+  const urgentCount = alerts.filter((a) => a.severity === "urgent").length;
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Notifications (${alerts.length})`}
+          className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink transition-colors hover:bg-slate-100"
+        >
+          <IconBell size={20} />
+          {alerts.length > 0 ? (
+            <span
+              className={cn(
+                "absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold text-white",
+                urgentCount > 0 ? "bg-red-500" : "bg-gold",
+              )}
+            >
+              {alerts.length}
+            </span>
+          ) : null}
+        </button>
+      </DropdownMenuTrigger>
+      {/* Dropdown des alertes : pleine largeur bornée sur mobile (320–412 px), 320 px dès sm */}
+      <DropdownMenuContent align="end" className="w-[calc(100vw-2rem)] border-slate-200/80 p-2 sm:w-80">
+        <p className="px-2 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-400">
+          Notifications ({alerts.length})
+        </p>
+        {alerts.length === 0 ? (
+          <p className="px-2 py-3 text-sm text-body">Aucune alerte : tout est à jour, bravo !</p>
+        ) : (
+          <div className="max-h-80 space-y-1 overflow-y-auto">
+            {alerts.map((alert) => (
+              <Link
+                key={alert.id}
+                href={alert.href}
+                className="flex items-start gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-brand-50"
+              >
+                <span
+                  className={cn(
+                    "mt-1.5 h-2 w-2 shrink-0 rounded-full",
+                    alert.severity === "urgent" ? "bg-red-500" : "bg-gold",
+                  )}
+                />
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold text-ink">{alert.label}</span>
+                  <span className="block text-sm leading-snug text-body">{alert.description}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function GlobalSearch() {
+  const [query, setQuery] = useState("");
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    window.location.assign(query.trim() ? `/etudiant/offres?q=${encodeURIComponent(query.trim())}` : "/etudiant/offres");
+  };
+  return (
+    <form onSubmit={onSubmit} className="relative hidden min-w-0 flex-1 max-w-md md:block" role="search">
+      <IconSearch size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Rechercher une offre, une entreprise, une ville…"
+        aria-label="Recherche globale d'offres"
+        className="h-10 w-full rounded-xl border border-slate-200/80 bg-slate-50 pl-9 pr-3 text-sm text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-brand/40 focus:bg-white"
+      />
+    </form>
+  );
+}
+
+export function EtudiantShell({
+  student,
+  alerts,
+  professional = null,
   children,
 }: {
-  universityName: string;
-  universityAcronym: string;
-  logoUrl: string | null;
-  memberName: string;
-  memberTitle: string | null;
+  student: ShellStudent;
+  alerts: StudentAlert[];
+  /** Stagiaire professionnel (recruté hors université) : entreprise d'accueil. */
+  professional?: ProfessionalHost | null;
+  children: React.ReactNode;
+}) {
+  const [coachOpen, setCoachOpen] = useState(false);
+  return (
+    <SidebarProvider>
+      <EtudiantShellInner student={student} alerts={alerts} professional={professional} setCoachOpen={setCoachOpen}>
+        {children}
+      </EtudiantShellInner>
+      {/* Coach Carrière IA : réservé au parcours académique (masqué en mode entreprise). */}
+      {!professional ? <CoachCarriereSheet open={coachOpen} onOpenChange={setCoachOpen} /> : null}
+    </SidebarProvider>
+  );
+}
+
+function EtudiantShellInner({
+  student,
+  alerts,
+  professional,
+  setCoachOpen,
+  children,
+}: {
+  student: ShellStudent;
+  alerts: StudentAlert[];
+  professional: ProfessionalHost | null;
+  setCoachOpen: (open: boolean) => void;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [aiOpen, setAiOpen] = useState(false);
+  const { setOpenMobile } = useSidebar();
+  /** Mode « Espace Stagiaire Entreprise » (stage hors cursus universitaire). */
+  const proMode = professional !== null;
+
+  /** Fermeture immédiate du tiroir mobile : navigation + clic sur un lien. */
+  const closeMobile = () => setOpenMobile(false);
+
+  // Ceinture de sécurité additionnelle : même si le clic n'a pas déclenché la
+  // fermeture (navigation programmatique, retour arrière), le tiroir se ferme
+  // dès que l'URL change.
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  /** Déconnexion : POST /api/auth/logout puis retour bénin à /auth. */
-  const logout = async () => {
-    try {
-      await fetch("/api/auth/logout", { method: "POST" });
-    } finally {
-      window.location.assign("/auth");
-    }
-  };
-
   const renderMenu = (items: NavItem[]) => (
-    <SidebarMenu>
+    <SidebarMenu className="gap-0.5">
       {items.map((item) => {
         const active = isActive(item.href);
         return (
@@ -118,15 +257,16 @@ export function AdminEtabShell({
             <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
               <Link
                 href={item.href}
+                onClick={closeMobile}
                 className={cn(
-                  "group/menu-item",
+                  "group/menu-item !h-9 !gap-2 !px-2 !py-1.5 !text-[12px]",
                   active
                     ? "!bg-white/[0.14] !text-sage font-semibold"
                     : "text-white/80 hover:!bg-white/10 hover:!text-white",
                 )}
               >
-                <item.icon size={18} className="shrink-0" />
-                <span>{item.label}</span>
+                <item.icon size={15} className="shrink-0" />
+                <span className="truncate">{item.label}</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -135,92 +275,158 @@ export function AdminEtabShell({
     </SidebarMenu>
   );
 
+  const initials = useMemo(() => initialsOf(student.fullName), [student.fullName]);
+
   return (
-    <SidebarProvider>
+    <>
       <Sidebar
         collapsible="icon"
         className="border-none [&_[data-slot=sidebar-inner]]:border-none [&_[data-slot=sidebar-inner]]:bg-brand [&_[data-slot=sidebar-inner]]:text-white"
       >
-        {/* En-tête de marque : logo officiel de l'établissement (masqué en mode icônes) */}
-        <SidebarHeader className="border-b border-white/10 px-3 py-5">
-          <Link href="/" className="flex items-center gap-3 px-1" aria-label="StageTrack — retour à l'accueil">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
-              {logoUrl ? (
-                <img src={logoUrl} alt={`Logo ${universityAcronym}`} className="h-full w-full object-contain" />
-              ) : (
-                <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7 shrink-0 object-contain" />
-              )}
-            </span>
-            <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-bold tracking-tight text-white">StageTrack</span>
-              <span className="truncate text-xs font-medium text-sage/90" title={universityName}>
-                Espace {universityAcronym}
+        {/* En-tête de marque (masqué en mode icônes) + bouton fermer (mobile) */}
+        <SidebarHeader className="border-b border-white/10 px-3 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/"
+              className="flex min-w-0 items-center gap-2.5 px-1"
+              aria-label="StageTrack — retour à l'accueil"
+              onClick={closeMobile}
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-white/20">
+                {proMode && professional.companyLogoUrl ? (
+                  <img
+                    src={professional.companyLogoUrl}
+                    alt={`Logo ${professional.companyName}`}
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <img src="/logo-icon.png" alt="Logo StageTrack" className="h-5 w-5 shrink-0 object-contain" />
+                )}
               </span>
-            </span>
-          </Link>
+              <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+                <span className="truncate text-[13px] font-bold tracking-tight text-white">StageTrack</span>
+                {proMode ? (
+                  <span
+                    className="truncate text-[11px] font-medium text-sage/90"
+                    title={`Espace Stagiaire — ${professional.companyName}`}
+                  >
+                    Espace Stagiaire — {professional.companyName}
+                  </span>
+                ) : (
+                  <span className="truncate text-[11px] font-medium text-sage/90">Espace étudiant</span>
+                )}
+              </span>
+            </Link>
+            <SidebarTrigger
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/80 hover:!bg-white/10 hover:!text-white md:hidden"
+              aria-label="Fermer le menu"
+            />
+          </div>
         </SidebarHeader>
 
-        <SidebarContent className="gap-0 px-2 py-3">
-          <SidebarGroup className="p-0">
-            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
-              Pilotage académique
-            </SidebarGroupLabel>
-            <SidebarGroupContent>{renderMenu(NAV_MAIN)}</SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarGroup className="mt-5 p-0">
-            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
-              Suivi &amp; Jury
-            </SidebarGroupLabel>
-            <SidebarGroupContent>{renderMenu(NAV_SECONDARY)}</SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarGroup className="mt-5 p-0">
-            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
-              Coordination &amp; Archives
-            </SidebarGroupLabel>
-            <SidebarGroupContent>{renderMenu(NAV_COORDINATION)}</SidebarGroupContent>
-          </SidebarGroup>
+        {/* SidebarContent : flex-1 + overflow-y-auto garantissent le défilement de TOUTES
+            les entrées du menu sur mobile (Sheet), au-dessus du SidebarFooter. */}
+        <SidebarContent className="flex-1 overflow-y-auto gap-0 px-2 py-3">
+          {proMode ? (
+            <SidebarGroup className="p-0">
+              <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                Mon espace
+              </SidebarGroupLabel>
+              <SidebarGroupContent>{renderMenu(NAV_PROFESSIONAL)}</SidebarGroupContent>
+            </SidebarGroup>
+          ) : (
+            <>
+              <SidebarGroup className="p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                  Recherche
+                </SidebarGroupLabel>
+                <SidebarGroupContent>{renderMenu(NAV_RECHERCHE)}</SidebarGroupContent>
+              </SidebarGroup>
+              <SidebarGroup className="mt-2 p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                  Carrière
+                </SidebarGroupLabel>
+                <SidebarGroupContent>{renderMenu(NAV_CARRIERE)}</SidebarGroupContent>
+              </SidebarGroup>
+              <SidebarGroup className="mt-2 p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                  Mon stage
+                </SidebarGroupLabel>
+                <SidebarGroupContent>{renderMenu(NAV_STAGE)}</SidebarGroupContent>
+              </SidebarGroup>
+              <SidebarGroup className="mt-2 p-0">
+                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                  Compte
+                </SidebarGroupLabel>
+                <SidebarGroupContent>{renderMenu(NAV_COMPTE)}</SidebarGroupContent>
+              </SidebarGroup>
+            </>
+          )}
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-white/10 p-3">
-          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2 ring-1 ring-white/10">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/25 text-sm font-bold text-sage">
-              DS
+        <SidebarFooter className="gap-1.5 border-t border-white/10 p-2">
+          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-1.5 ring-1 ring-white/10">
+            <span
+              className={cn(
+                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white",
+                colorFor(student.fullName),
+              )}
+            >
+              {initials}
             </span>
             <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="block truncate text-sm font-semibold text-white">{memberName}</span>
-              <span className="block truncate text-xs text-white/60">{memberTitle ?? "Direction des Stages"}</span>
+              <span className="block truncate text-[11.5px] font-semibold text-white">{student.fullName}</span>
+              <span className="block truncate text-[10.5px] text-white/60">{student.matricule}</span>
+              <span className="block truncate text-[10.5px] text-white/45">
+                {proMode ? professional.companyName : student.schoolName}
+              </span>
             </span>
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => void logout()}
               aria-label="Se déconnecter"
-              className="!h-8 !w-8 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
+              onClick={() => {
+                closeMobile();
+                void (async () => {
+                  try {
+                    await fetch("/api/auth/logout", { method: "POST" });
+                  } finally {
+                    window.location.assign("/auth");
+                  }
+                })();
+              }}
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
             >
-              <IconLogout size={16} />
+              <IconLogout size={14} />
             </Button>
           </div>
-          <button
-            type="button"
-            onClick={() => setAiOpen(true)}
-            title="Copilote IA Académique"
-            className="group flex w-full items-center gap-3 rounded-xl border border-sage/25 bg-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.12]"
-          >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage/20">
-              <IconSparkles size={17} className="text-sage" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-semibold text-sage">Copilote IA Académique</span>
-              <span className="truncate text-xs text-white/60">Groq · visas, cohortes, jury</span>
-            </span>
-          </button>
+          {!proMode ? (
+            <button
+              type="button"
+              onClick={() => {
+                closeMobile();
+                setCoachOpen(true);
+              }}
+              title="Coach Carrière IA"
+              className="group flex w-full items-center gap-2 rounded-xl border border-sage/25 bg-white/[0.06] px-2 py-1.5 text-left transition-colors hover:bg-white/[0.12]"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sage/20">
+                <IconSparkles size={14} className="text-sage" />
+              </span>
+              <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
+                <span className="block truncate text-[11px] font-semibold text-sage">Coach Carrière IA</span>
+                <span className="block truncate text-[10.5px] text-white/60">Groq · CV, lettre, entretien</span>
+              </span>
+            </button>
+          ) : null}
           <Link
             href="/"
+            onClick={closeMobile}
             title="Voir le site public"
-            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <IconWorld size={16} />
+            <IconWorld size={14} />
             <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
           </Link>
         </SidebarFooter>
@@ -229,74 +435,83 @@ export function AdminEtabShell({
 
       <SidebarInset className="bg-[#F8FAFC]">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink" aria-label="Ouvrir ou replier le menu" />
-          <Badge className="shrink-0 gap-1.5 rounded-lg bg-brand px-2.5 py-1 text-sm font-bold text-white hover:bg-brand-dark">
-            <IconBuildingBank size={15} />
-            <span className="hidden sm:inline">Direction des Stages — {universityAcronym}</span>
-            <span className="sm:hidden">Admin École</span>
-          </Badge>
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
-            <NotificationBell />
+          <SidebarTrigger
+            className="!h-9 !w-9 shrink-0 !text-ink md:hidden"
+            aria-label="Ouvrir ou replier le menu"
+          />
+          {/* Recherche d'offres : réservée au parcours académique */}
+          {!proMode ? <GlobalSearch /> : <span className="hidden min-w-0 flex-1 md:block" aria-hidden />}
+          <div className="flex min-w-0 items-center justify-end gap-2 md:flex-none">
+            <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-sm text-brand lg:inline-flex">
+              {proMode ? "Stage Professionnel" : `${student.level} — ${student.fieldOfStudy}`}
+            </Badge>
+            {/* Notifications internes (cloche in-app) : masquée sur mobile pour éviter la
+                double cloche — les alertes restent accessibles via <AlertsMenu /> ci-dessous. */}
+            <div className="hidden shrink-0 sm:block">
+              <NotificationBell />
+            </div>
+            {/* Déconnexion — session réelle (masquée sur mobile : déjà accessible
+                via le bouton déconnexion du SidebarFooter) */}
             <Button
               type="button"
-              onClick={() => void logout()}
+              onClick={() => {
+                void (async () => {
+                  try {
+                    await fetch("/api/auth/logout", { method: "POST" });
+                  } finally {
+                    window.location.assign("/auth");
+                  }
+                })();
+              }}
               variant="outline"
-              className="h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
+              className="hidden h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600 md:inline-flex"
             >
               <IconLogout size={16} />
               <span className="hidden md:inline">Déconnexion</span>
             </Button>
-            <Button
-              type="button"
-              onClick={() => setAiOpen(true)}
-              className="h-10 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
-            >
-              <IconRobotFace size={17} className="text-gold" />
-              <span className="hidden sm:inline">Copilote IA</span>
-              <span className="sm:hidden">IA</span>
-            </Button>
+            <AlertsMenu alerts={alerts} />
+            {!proMode ? (
+              <Button
+                type="button"
+                onClick={() => setCoachOpen(true)}
+                className="h-10 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
+              >
+                <IconSparkles size={17} className="text-gold" />
+                <span className="hidden sm:inline">Coach Carrière IA</span>
+                <span className="sm:hidden">IA</span>
+              </Button>
+            ) : null}
           </div>
         </header>
 
         {/* Contenu : min-w-0 pour ne jamais recouvrir la sidebar ni déborder */}
         <main className="min-h-[calc(100vh-4rem)] min-w-0 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
 
-        <button
-          type="button"
-          onClick={() => setAiOpen(true)}
-          aria-label="Ouvrir le Copilote IA Académique"
-          className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark"
-        >
-          <IconRobotFace size={24} className="text-gold" />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">
-            IA
-          </span>
-        </button>
+        {!proMode ? (
+          <button
+            type="button"
+            onClick={() => setCoachOpen(true)}
+            aria-label="Ouvrir le Coach Carrière IA"
+            className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 transition-transform hover:scale-105 hover:bg-brand-dark"
+          >
+            <IconSparkles size={24} className="text-gold" />
+            <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-brand">
+              IA
+            </span>
+          </button>
+        ) : null}
       </SidebarInset>
-
-      <CopiloteSheet open={aiOpen} onOpenChange={setAiOpen} />
-    </SidebarProvider>
+    </>
   );
 }
 
-/** Bandeau d'erreur de connexion (utilisé par le layout si la base est inaccessible). */
-export function EtabDbError({ message }: { message: string }) {
+/** Bandeau d'erreur de connexion mobile-friendly (utilisé par les modules si besoin). */
+export function DbErrorInline({ message }: { message: string }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-sm">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50">
-          <IconBuildingBank size={26} className="text-brand" />
-        </span>
-        <h1 className="mt-4 text-lg font-bold text-ink">Connexion à la base impossible</h1>
-        <p className="mt-2 text-sm leading-relaxed text-body">
-          L&apos;espace établissement nécessite la base <strong>PostgreSQL / Neon</strong>. Vérifiez que les variables
-          <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-sm">DATABASE_URL</code> et
-          <code className="mx-1 rounded bg-slate-100 px-1.5 py-0.5 text-sm">DIRECT_URL</code>
-          sont définies dans votre fichier <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">.env</code>,
-          puis exécutez <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">npx prisma db push</code>.
-        </p>
-        <p className="mt-4 rounded-lg bg-slate-50 p-3 text-left text-sm text-slate-700">{message}</p>
-      </div>
+    <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
+      <IconUserCircle size={28} className="mx-auto text-red-500" />
+      <p className="mt-2 text-sm font-semibold leading-snug text-red-700">Impossible de charger les données</p>
+      <p className="mt-1 text-xs leading-relaxed text-red-600 sm:text-[13px]">{message}</p>
     </div>
   );
 }
