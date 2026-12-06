@@ -12,7 +12,7 @@
  *  - contenu principal `min-w-0` + `overflow-x-clip` : jamais de chevauchement
  *    avec la sidebar ni de débordement horizontal de la page.
  */
-import { useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -50,6 +50,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -130,7 +131,25 @@ export interface MemberShellProps {
   children: React.ReactNode;
 }
 
-export function MemberShell({
+/**
+ * Wrapper : fournit le SidebarProvider + l'état du Copilote IA, puis délègue à
+ * l'Inner (nécessaire car useSidebar() n'est disponible que DANS le provider).
+ */
+export function MemberShell(props: MemberShellProps) {
+  const [aiOpen, setAiOpen] = useState(false);
+  return (
+    <SidebarProvider>
+      <MemberShellInner {...props} setAiOpen={setAiOpen} />
+      {props.assistant === "academique" ? (
+        <CopiloteSheet open={aiOpen} onOpenChange={setAiOpen} />
+      ) : (
+        <AiAssistantSheet open={aiOpen} onOpenChange={setAiOpen} />
+      )}
+    </SidebarProvider>
+  );
+}
+
+function MemberShellInner({
   assistant,
   logoUrl,
   entityName,
@@ -142,10 +161,19 @@ export function MemberShell({
   userName,
   userTitle,
   userInitials,
+  setAiOpen,
   children,
-}: MemberShellProps) {
+}: MemberShellProps & { setAiOpen: (open: boolean) => void }) {
   const pathname = usePathname();
-  const [aiOpen, setAiOpen] = useState(false);
+  const { setOpenMobile } = useSidebar();
+
+  /** Fermeture immédiate du tiroir mobile au clic sur un lien ou bouton. */
+  const closeMobile = () => setOpenMobile(false);
+
+  // Ceinture de sécurité : le tiroir se ferme dès que l'URL change.
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
 
   /** Icône du badge doré — résolue côté client à partir de la clé textuelle. */
   const BadgeIcon = MEMBER_ICONS[badgeIcon] ?? MEMBER_ICONS.dashboard;
@@ -162,43 +190,50 @@ export function MemberShell({
   };
 
   return (
-    <SidebarProvider>
+    <>
       <Sidebar
         collapsible="icon"
         className="border-none [&_[data-slot=sidebar-inner]]:border-none [&_[data-slot=sidebar-inner]]:bg-brand [&_[data-slot=sidebar-inner]]:text-white"
       >
-        {/* En-tête de marque : logo officiel + entité (masqués en mode icônes) */}
-        <SidebarHeader className="border-b border-white/10 px-3 py-5">
-          <Link
-            href="/"
-            className="flex items-center gap-3 px-1"
-            aria-label="StageTrack — retour à l'accueil"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
-              {logoUrl ? (
-                <img src={logoUrl} alt={`Logo ${entityName}`} className="h-full w-full object-contain" />
-              ) : (
-                <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7 shrink-0 object-contain" />
-              )}
-            </span>
-            <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-bold tracking-tight text-white">StageTrack</span>
-              <span className="truncate text-xs font-medium text-sage/90" title={entityName}>
-                {entityName}
+        {/* En-tête de marque : logo officiel + entité + bouton fermer (mobile) */}
+        <SidebarHeader className="border-b border-white/10 px-3 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/"
+              className="flex min-w-0 items-center gap-2.5 px-1"
+              aria-label="StageTrack — retour à l'accueil"
+              onClick={closeMobile}
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-white/20">
+                {logoUrl ? (
+                  <img src={logoUrl} alt={`Logo ${entityName}`} className="h-full w-full object-contain" />
+                ) : (
+                  <img src="/logo-icon.png" alt="Logo StageTrack" className="h-5 w-5 shrink-0 object-contain" />
+                )}
               </span>
-            </span>
-          </Link>
+              <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+                <span className="truncate text-[13px] font-bold tracking-tight text-white">StageTrack</span>
+                <span className="truncate text-[11px] font-medium text-sage/90" title={entityName}>
+                  {entityName}
+                </span>
+              </span>
+            </Link>
+            <SidebarTrigger
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/80 hover:!bg-white/10 hover:!text-white md:hidden"
+              aria-label="Fermer le menu"
+            />
+          </div>
         </SidebarHeader>
 
         {/* Navigation : groupes étiquetés, indicateur d'activité Vert Sauge */}
         <SidebarContent className="gap-0 px-2 py-3">
           {navGroups.map((group, index) => (
-            <SidebarGroup key={group.label} className={cn("p-0", index > 0 && "mt-5")}>
-              <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+            <SidebarGroup key={group.label} className={cn("p-0", index > 0 && "mt-2")}>
+              <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
                 {group.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>
-                <SidebarMenu>
+                <SidebarMenu className="gap-0.5">
                   {group.items.map((item) => {
                     const ItemIcon = MEMBER_ICONS[item.icon] ?? MEMBER_ICONS.dashboard;
                     const active = isActive(item.href);
@@ -213,15 +248,16 @@ export function MemberShell({
                         <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
                           <Link
                             href={item.href}
+                            onClick={closeMobile}
                             className={cn(
-                              "group/menu-item",
+                              "group/menu-item !h-9 !gap-2 !px-2 !py-1.5 !text-[12px]",
                               active
                                 ? "!bg-white/[0.14] !text-sage font-semibold"
                                 : "text-white/80 hover:!bg-white/10 hover:!text-white",
                             )}
                           >
-                            <ItemIcon size={18} className="shrink-0" />
-                            <span>{item.label}</span>
+                            <ItemIcon size={15} className="shrink-0" />
+                            <span className="truncate">{item.label}</span>
                           </Link>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
@@ -234,50 +270,57 @@ export function MemberShell({
         </SidebarContent>
 
         {/* Pied : Copilote IA, carte utilisateur + déconnexion, site public */}
-        <SidebarFooter className="border-t border-white/10 p-3">
+        <SidebarFooter className="gap-1.5 border-t border-white/10 p-2">
           <button
             type="button"
-            onClick={() => setAiOpen(true)}
+            onClick={() => {
+              closeMobile();
+              setAiOpen(true);
+            }}
             title={assistant === "academique" ? "Copilote IA Académique" : "Copilote IA du Tuteur"}
-            className="group flex w-full items-center gap-3 rounded-xl border border-sage/25 bg-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.12]"
+            className="group flex w-full items-center gap-2 rounded-xl border border-sage/25 bg-white/[0.06] px-2 py-1.5 text-left transition-colors hover:bg-white/[0.12]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage/20">
-              <IconSparkles size={17} className="text-sage" />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sage/20">
+              <IconSparkles size={14} className="text-sage" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-semibold text-sage">
+              <span className="truncate text-[11px] font-semibold text-sage">
                 {assistant === "academique" ? "Copilote IA Académique" : "Copilote IA du Tuteur"}
               </span>
-              <span className="truncate text-xs text-white/60">
+              <span className="truncate text-[10.5px] text-white/60">
                 {assistant === "academique" ? "Groq · visas, mémoires, cohortes" : "Groq · tâches, appréciations"}
               </span>
             </span>
           </button>
-          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2 ring-1 ring-white/10">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/25 text-sm font-bold text-sage">
+          <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-1.5 ring-1 ring-white/10">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sage/25 text-[10px] font-bold text-sage">
               {userInitials}
             </span>
             <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="block truncate text-sm font-semibold text-white">{userName}</span>
-              <span className="block truncate text-xs text-white/60">{userTitle ?? entitySubtitle}</span>
+              <span className="block truncate text-[11.5px] font-semibold text-white">{userName}</span>
+              <span className="block truncate text-[10.5px] text-white/60">{userTitle ?? entitySubtitle}</span>
             </span>
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => void logout()}
+              onClick={() => {
+                closeMobile();
+                void logout();
+              }}
               aria-label="Se déconnecter"
-              className="!h-8 !w-8 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
             >
-              <IconLogout size={16} />
+              <IconLogout size={14} />
             </Button>
           </div>
           <Link
             href="/"
+            onClick={closeMobile}
             title="Voir le site public"
-            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <IconWorld size={16} />
+            <IconWorld size={14} />
             <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
           </Link>
         </SidebarFooter>
@@ -287,19 +330,24 @@ export function MemberShell({
       <SidebarInset className="bg-[#F8FAFC]">
         {/* Topbar : tiroir mobile, badge de rôle, notifications, IA, déconnexion */}
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink" aria-label="Ouvrir ou replier le menu" />
-          <Badge className="shrink-0 gap-1.5 rounded-lg bg-gold px-2.5 py-1 text-sm font-bold text-white hover:bg-gold-dark">
+          <SidebarTrigger
+            className="!h-9 !w-9 shrink-0 !text-ink md:hidden"
+            aria-label="Ouvrir ou replier le menu"
+          />
+          <Badge className="shrink-0 gap-1.5 rounded-lg bg-gold px-2.5 py-1 text-[11px] font-bold text-white hover:bg-gold-dark sm:text-sm">
             <BadgeIcon size={15} />
             <span className="hidden sm:inline">{badgeLabel}</span>
             <span className="sm:hidden">{badgeLabelShort}</span>
           </Badge>
           <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
             <NotificationBell />
+            {/* Déconnexion — masquée sur mobile : déjà accessible via le
+                bouton déconnexion du SidebarFooter */}
             <Button
               type="button"
               onClick={() => void logout()}
               variant="outline"
-              className="h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
+              className="hidden h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600 sm:text-sm md:inline-flex"
             >
               <IconLogout size={16} />
               <span className="hidden md:inline">Déconnexion</span>
@@ -307,7 +355,7 @@ export function MemberShell({
             <Button
               type="button"
               onClick={() => setAiOpen(true)}
-              className="h-10 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4"
+              className="h-10 shrink-0 gap-1.5 rounded-xl bg-brand px-3 text-xs font-semibold text-white shadow-sm hover:bg-brand-dark sm:px-4 sm:text-sm"
             >
               <IconRobotFace size={17} className="text-gold" />
               <span className="hidden sm:inline">Copilote IA</span>
@@ -331,12 +379,6 @@ export function MemberShell({
           </span>
         </button>
       </SidebarInset>
-
-      {assistant === "academique" ? (
-        <CopiloteSheet open={aiOpen} onOpenChange={setAiOpen} />
-      ) : (
-        <AiAssistantSheet open={aiOpen} onOpenChange={setAiOpen} />
-      )}
-    </SidebarProvider>
+    </>
   );
 }
