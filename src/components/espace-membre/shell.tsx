@@ -212,8 +212,8 @@ function MemberShellInner({
                 )}
               </span>
               <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-                <span className="truncate text-[13px] font-bold tracking-tight text-white">StageTrack</span>
-                <span className="truncate text-[11px] font-medium text-sage/90" title={entityName}>
+                <span className="truncate text-sm font-bold leading-none text-white">StageTrack</span>
+                <span className="mt-1 truncate text-[11.5px] font-medium text-white/70" title={entityName}>
                   {entityName}
                 </span>
               </span>
@@ -229,7 +229,7 @@ function MemberShellInner({
         <SidebarContent className="gap-0 px-2 py-3">
           {navGroups.map((group, index) => (
             <SidebarGroup key={group.label} className={cn("p-0", index > 0 && "mt-2")}>
-              <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
                 {group.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>
@@ -245,18 +245,23 @@ function MemberShellInner({
                             className="absolute left-0 top-1/2 z-10 h-6 w-1.5 -translate-y-1/2 rounded-r-full bg-sage transition-all duration-200"
                           />
                         ) : null}
-                        <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={active}
+                          tooltip={item.label}
+                          className="h-auto gap-2.5 px-2.5 py-1.5 text-[13px] [&>svg]:size-4"
+                        >
                           <Link
                             href={item.href}
                             onClick={closeMobile}
                             className={cn(
-                              "group/menu-item !h-9 !gap-2 !px-2 !py-1.5 !text-[12px]",
+                              "group/menu-item",
                               active
                                 ? "!bg-white/[0.14] !text-sage font-semibold"
                                 : "text-white/80 hover:!bg-white/10 hover:!text-white",
                             )}
                           >
-                            <ItemIcon size={15} className="shrink-0" />
+                            <ItemIcon size={16} className="shrink-0" />
                             <span className="truncate">{item.label}</span>
                           </Link>
                         </SidebarMenuButton>
@@ -284,10 +289,10 @@ function MemberShellInner({
               <IconSparkles size={14} className="text-sage" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-[11px] font-semibold text-sage">
+              <span className="truncate text-xs font-semibold text-gold">
                 {assistant === "academique" ? "Copilote IA Académique" : "Copilote IA du Tuteur"}
               </span>
-              <span className="truncate text-[10.5px] text-white/60">
+              <span className="truncate text-[11px] text-white/60">
                 {assistant === "academique" ? "Groq · visas, mémoires, cohortes" : "Groq · tâches, appréciations"}
               </span>
             </span>
@@ -297,8 +302,8 @@ function MemberShellInner({
               {userInitials}
             </span>
             <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="block truncate text-[11.5px] font-semibold text-white">{userName}</span>
-              <span className="block truncate text-[10.5px] text-white/60">{userTitle ?? entitySubtitle}</span>
+              <span className="block truncate text-xs font-semibold text-white">{userName}</span>
+              <span className="block truncate text-[11px] text-white/65">{userTitle ?? entitySubtitle}</span>
             </span>
             <Button
               type="button"
@@ -318,7 +323,7 @@ function MemberShellInner({
             href="/"
             onClick={closeMobile}
             title="Voir le site public"
-            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11.5px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
             <IconWorld size={14} />
             <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
@@ -329,17 +334,20 @@ function MemberShellInner({
 
       <SidebarInset className="bg-[#F8FAFC]">
         {/* Topbar : tiroir mobile, badge de rôle, notifications, IA, déconnexion */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger
-            className="!h-9 !w-9 shrink-0 !text-ink md:hidden"
-            aria-label="Ouvrir ou replier le menu"
-          />
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate-200/80 bg-white/95 px-3 backdrop-blur sm:h-16 sm:gap-3 sm:px-6">
+          {/* Bloc gauche : tiroir mobile + logo compact (mobile uniquement) */}
+          <div className="flex shrink-0 items-center gap-2">
+            <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink md:hidden" aria-label="Ouvrir ou replier le menu" />
+            <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 md:hidden" />
+          </div>
+          {/* Bloc central : badge de rôle (desktop) */}
           <Badge className="shrink-0 gap-1.5 rounded-lg bg-gold px-2.5 py-1 text-[11px] font-bold text-white hover:bg-gold-dark sm:text-sm">
             <BadgeIcon size={15} />
             <span className="hidden sm:inline">{badgeLabel}</span>
             <span className="sm:hidden">{badgeLabelShort}</span>
           </Badge>
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          {/* Bloc droit : notifications et IA toujours collées à droite */}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <NotificationBell />
             {/* Déconnexion — masquée sur mobile : déjà accessible via le
                 bouton déconnexion du SidebarFooter */}
