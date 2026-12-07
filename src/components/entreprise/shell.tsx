@@ -41,6 +41,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -80,6 +81,8 @@ export interface EntrepriseShellProps {
 
 export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyName, logoUrl, children }: EntrepriseShellProps & { children: React.ReactNode }) {
   const pathname = usePathname();
+  /** Ferme le tiroir mobile au clic sur un lien (double sécurité avec la fermeture automatique par route). */
+  const { setOpenMobile } = useSidebar();
   const [aiOpen, setAiOpen] = useState(false);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -94,7 +97,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
   };
 
   const renderMenu = (items: NavItem[]) => (
-    <SidebarMenu>
+    <SidebarMenu className="gap-0.5">
       {items.map((item) => {
         const active = isActive(item.href);
         return (
@@ -105,9 +108,15 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
                 className="absolute left-0 top-1/2 z-10 h-6 w-1.5 -translate-y-1/2 rounded-r-full bg-sage transition-all duration-200"
               />
             ) : null}
-            <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
+            <SidebarMenuButton
+              asChild
+              isActive={active}
+              tooltip={item.label}
+              className="h-auto gap-2.5 px-2.5 py-1.5 text-[13px] [&>svg]:size-4"
+            >
               <Link
                 href={item.href}
+                onClick={() => setOpenMobile(false)}
                 className={cn(
                   "group/menu-item",
                   active
@@ -115,7 +124,7 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
                     : "text-white/80 hover:!bg-white/10 hover:!text-white",
                 )}
               >
-                <item.icon size={18} className="shrink-0" />
+                <item.icon size={16} className="shrink-0" />
                 <span>{item.label}</span>
               </Link>
             </SidebarMenuButton>
@@ -133,61 +142,73 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
       >
         {/* En-tête de marque : logo officiel de l'entreprise (masqué en mode icônes) */}
         <SidebarHeader className="border-b border-white/10 px-3 py-5">
-          <Link href="/" className="flex items-center gap-3 px-1" aria-label="StageTrack — retour à l'accueil">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
-              {logoUrl ? (
-                <img src={logoUrl} alt={`Logo ${companyName}`} className="h-full w-full object-contain" />
-              ) : (
-                <img src="/logo-icon.png" alt="Logo StageTrack" className="h-7 w-7 shrink-0 object-contain" />
-              )}
-            </span>
-            <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-bold tracking-tight text-white">StageTrack</span>
-              <span className="truncate text-xs font-medium text-sage/90" title={`Espace ${companyName}`}>
-                Espace {companyName}
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href="/"
+              onClick={() => setOpenMobile(false)}
+              className="flex min-w-0 items-center gap-2.5 px-1"
+              aria-label="StageTrack — retour à l'accueil"
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-white/20">
+                {logoUrl ? (
+                  <img src={logoUrl} alt={`Logo ${companyName}`} className="h-full w-full object-contain" />
+                ) : (
+                  <img src="/logo-icon.png" alt="Logo StageTrack" className="h-6 w-6 shrink-0 object-contain" />
+                )}
               </span>
-            </span>
-          </Link>
+              <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+                <span className="truncate text-sm font-bold leading-none text-white">StageTrack</span>
+                <span className="mt-1 truncate text-[11.5px] font-medium text-white/70" title={`Espace ${companyName}`}>
+                  Espace {companyName}
+                </span>
+              </span>
+            </Link>
+            {/* Fermeture explicite du tiroir mobile (masquée sur desktop) */}
+            <SidebarTrigger
+              className="!h-7 !w-7 shrink-0 !text-white/80 hover:!bg-white/10 hover:!text-white md:hidden"
+              aria-label="Fermer le menu"
+            />
+          </div>
         </SidebarHeader>
 
         <SidebarContent className="gap-0 px-2 py-3">
           <SidebarGroup className="p-0">
-            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+            <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
               Pilotage
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_MAIN)}</SidebarGroupContent>
           </SidebarGroup>
-          <SidebarGroup className="mt-5 p-0">
-            <SidebarGroupLabel className="text-white/45 group-data-[collapsible=icon]:hidden">
+          <SidebarGroup className="mt-2 p-0">
+            <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
               Ressources humaines
             </SidebarGroupLabel>
             <SidebarGroupContent>{renderMenu(NAV_SECONDARY)}</SidebarGroupContent>
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-white/10 p-3">
+        <SidebarFooter className="gap-1.5 border-t border-white/10 p-2">
           <button
             type="button"
             onClick={() => setAiOpen(true)}
             title="Copilote IA RH"
-            className="group flex w-full items-center gap-3 rounded-xl border border-sage/25 bg-white/[0.06] px-3 py-2.5 text-left transition-colors hover:bg-white/[0.12]"
+            className="group flex w-full items-center gap-2 rounded-xl border border-sage/25 bg-white/[0.06] px-2 py-1.5 text-left transition-colors hover:bg-white/[0.12]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sage/20">
-              <IconRobotFace size={17} className="text-sage" />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sage/20">
+              <IconRobotFace size={14} className="text-sage" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="truncate text-sm font-semibold text-sage">Copilote IA RH</span>
-              <span className="truncate text-xs text-white/60">Assistant Groq · toujours disponible</span>
+              <span className="truncate text-xs font-semibold text-gold">Copilote IA RH</span>
+              <span className="truncate text-[11px] text-white/60">Assistant Groq · toujours disponible</span>
             </span>
-            <IconSparkles size={15} className="shrink-0 text-sage transition-transform group-hover:scale-110 group-data-[collapsible=icon]:hidden" />
+            <IconSparkles size={14} className="shrink-0 text-sage transition-transform group-hover:scale-110 group-data-[collapsible=icon]:hidden" />
           </button>
           <div className="flex items-center gap-2 rounded-xl bg-white/[0.06] p-2 ring-1 ring-white/10">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage/25 text-sm font-bold text-sage">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sage/25 text-[10px] font-bold text-sage">
               {memberName.split(" ").map((p) => p[0]).slice(0, 2).join("")}
             </span>
             <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="block truncate text-sm font-semibold text-white">{memberName}</span>
-              <span className="block truncate text-xs text-white/60">{memberPosition} · {companyName}</span>
+              <span className="block truncate text-xs font-semibold text-white">{memberName}</span>
+              <span className="block truncate text-[11px] text-white/65">{memberPosition} · {companyName}</span>
             </span>
             <Button
               type="button"
@@ -195,17 +216,18 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
               size="icon"
               onClick={() => void logout()}
               aria-label="Se déconnecter"
-              className="!h-8 !w-8 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
+              className="!h-7 !w-7 shrink-0 !rounded-lg !text-white/70 hover:!bg-red-500/20 hover:!text-red-300 group-data-[collapsible=icon]:hidden"
             >
-              <IconLogout size={16} />
+              <IconLogout size={14} />
             </Button>
           </div>
           <Link
             href="/"
+            onClick={() => setOpenMobile(false)}
             title="Voir le site public"
-            className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11.5px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
-            <IconWorld size={16} />
+            <IconWorld size={14} />
             <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
           </Link>
         </SidebarFooter>
@@ -213,8 +235,13 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
       </Sidebar>
 
       <SidebarInset className="bg-[#F8FAFC]">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink" aria-label="Ouvrir ou replier le menu" />
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate-200/80 bg-white/95 px-3 backdrop-blur sm:h-16 sm:gap-3 sm:px-6">
+          {/* Bloc gauche : tiroir mobile + logo compact (mobile uniquement) */}
+          <div className="flex shrink-0 items-center gap-2">
+            <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink md:hidden" aria-label="Ouvrir le menu" />
+            <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 md:hidden" />
+          </div>
+          {/* Bloc central : badge Administrateur RH (desktop) */}
           <div className="flex min-w-0 items-center gap-2">
             {isAdmin ? (
               <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-sm font-bold text-brand sm:inline-flex">
@@ -223,15 +250,15 @@ export function EntrepriseShell({ isAdmin, memberName, memberPosition, companyNa
               </Badge>
             ) : null}
           </div>
-          {/* Notifications internes (cloche in-app) */}
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+          {/* Bloc droit : notifications et IA toujours collées à droite */}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <NotificationBell />
             {/* Déconnexion — session réelle */}
             <Button
               type="button"
               onClick={() => void logout()}
               variant="outline"
-              className="h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600"
+              className="hidden h-10 shrink-0 gap-1.5 rounded-xl border-slate-200/80 bg-white px-2.5 text-sm font-semibold text-slate-800 hover:bg-red-50 hover:text-red-600 md:inline-flex"
             >
               <IconLogout size={16} />
               <span className="hidden md:inline">Déconnexion</span>
