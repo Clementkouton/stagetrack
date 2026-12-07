@@ -112,6 +112,8 @@ const NAV_PROFESSIONAL: NavItem[] = [
 
 function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
   const urgentCount = alerts.filter((a) => a.severity === "urgent").length;
+  /** Ferme le tiroir mobile à la navigation depuis une alerte. */
+  const { setOpenMobile } = useSidebar();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -133,30 +135,35 @@ function AlertsMenu({ alerts }: { alerts: StudentAlert[] }) {
           ) : null}
         </button>
       </DropdownMenuTrigger>
-      {/* Dropdown des alertes : pleine largeur bornée sur mobile (320–412 px), 320 px dès sm */}
-      <DropdownMenuContent align="end" className="w-[calc(100vw-2rem)] border-slate-200/80 p-2 sm:w-80">
-        <p className="px-2 py-1.5 text-xs font-bold uppercase tracking-wide text-slate-400">
+      {/* Dropdown des alertes : compact, largeur bornée sur mobile (19.5rem max) */}
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="w-[min(19.5rem,calc(100vw-1.5rem))] rounded-xl border-slate-200/80 p-1.5 shadow-lg"
+      >
+        <p className="px-2 py-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
           Notifications ({alerts.length})
         </p>
         {alerts.length === 0 ? (
-          <p className="px-2 py-3 text-sm text-body">Aucune alerte : tout est à jour, bravo !</p>
+          <p className="px-2 py-2.5 text-xs text-slate-500">Aucune alerte : tout est à jour, bravo !</p>
         ) : (
-          <div className="max-h-80 space-y-1 overflow-y-auto">
+          <div className="max-h-80 space-y-0.5 overflow-y-auto">
             {alerts.map((alert) => (
               <Link
                 key={alert.id}
                 href={alert.href}
-                className="flex items-start gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-brand-50"
+                onClick={() => setOpenMobile(false)}
+                className="flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors hover:bg-brand-50"
               >
                 <span
                   className={cn(
-                    "mt-1.5 h-2 w-2 shrink-0 rounded-full",
+                    "mt-1 h-1.5 w-1.5 shrink-0 rounded-full",
                     alert.severity === "urgent" ? "bg-red-500" : "bg-gold",
                   )}
                 />
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-ink">{alert.label}</span>
-                  <span className="block text-sm leading-snug text-body">{alert.description}</span>
+                  <span className="block truncate text-xs font-semibold leading-tight text-ink">{alert.label}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-snug text-slate-600">{alert.description}</span>
                 </span>
               </Link>
             ))}
@@ -226,6 +233,7 @@ function EtudiantShellInner({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  /** Ferme le tiroir mobile au clic sur un lien (double sécurité avec la fermeture automatique par route). */
   const { setOpenMobile } = useSidebar();
   /** Mode « Espace Stagiaire Entreprise » (stage hors cursus universitaire). */
   const proMode = professional !== null;
@@ -254,18 +262,23 @@ function EtudiantShellInner({
                 className="absolute left-0 top-1/2 z-10 h-6 w-1.5 -translate-y-1/2 rounded-r-full bg-sage transition-all duration-200"
               />
             ) : null}
-            <SidebarMenuButton asChild isActive={active} tooltip={item.label}>
+            <SidebarMenuButton
+              asChild
+              isActive={active}
+              tooltip={item.label}
+              className="h-auto gap-2.5 px-2.5 py-1.5 text-[13px] [&>svg]:size-4"
+            >
               <Link
                 href={item.href}
                 onClick={closeMobile}
                 className={cn(
-                  "group/menu-item !h-9 !gap-2 !px-2 !py-1.5 !text-[12px]",
+                  "group/menu-item",
                   active
                     ? "!bg-white/[0.14] !text-sage font-semibold"
                     : "text-white/80 hover:!bg-white/10 hover:!text-white",
                 )}
               >
-                <item.icon size={15} className="shrink-0" />
+                <item.icon size={16} className="shrink-0" />
                 <span className="truncate">{item.label}</span>
               </Link>
             </SidebarMenuButton>
@@ -304,16 +317,16 @@ function EtudiantShellInner({
                 )}
               </span>
               <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-                <span className="truncate text-[13px] font-bold tracking-tight text-white">StageTrack</span>
+                <span className="truncate text-sm font-bold leading-none text-white">StageTrack</span>
                 {proMode ? (
                   <span
-                    className="truncate text-[11px] font-medium text-sage/90"
+                    className="mt-1 truncate text-[11.5px] font-medium text-white/70"
                     title={`Espace Stagiaire — ${professional.companyName}`}
                   >
                     Espace Stagiaire — {professional.companyName}
                   </span>
                 ) : (
-                  <span className="truncate text-[11px] font-medium text-sage/90">Espace étudiant</span>
+                  <span className="mt-1 truncate text-[11.5px] font-medium text-white/70">Espace étudiant</span>
                 )}
               </span>
             </Link>
@@ -329,7 +342,7 @@ function EtudiantShellInner({
         <SidebarContent className="flex-1 overflow-y-auto gap-0 px-2 py-3">
           {proMode ? (
             <SidebarGroup className="p-0">
-              <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+              <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
                 Mon espace
               </SidebarGroupLabel>
               <SidebarGroupContent>{renderMenu(NAV_PROFESSIONAL)}</SidebarGroupContent>
@@ -337,25 +350,25 @@ function EtudiantShellInner({
           ) : (
             <>
               <SidebarGroup className="p-0">
-                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
                   Recherche
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_RECHERCHE)}</SidebarGroupContent>
               </SidebarGroup>
               <SidebarGroup className="mt-2 p-0">
-                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
                   Carrière
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_CARRIERE)}</SidebarGroupContent>
               </SidebarGroup>
               <SidebarGroup className="mt-2 p-0">
-                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
                   Mon stage
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_STAGE)}</SidebarGroupContent>
               </SidebarGroup>
               <SidebarGroup className="mt-2 p-0">
-                <SidebarGroupLabel className="h-6 px-2 text-[10px] font-bold uppercase tracking-wider text-white/45 group-data-[collapsible=icon]:hidden">
+                <SidebarGroupLabel className="h-6 px-2 text-[10.5px] font-bold uppercase tracking-wider text-white/50 group-data-[collapsible=icon]:hidden">
                   Compte
                 </SidebarGroupLabel>
                 <SidebarGroupContent>{renderMenu(NAV_COMPTE)}</SidebarGroupContent>
@@ -375,9 +388,9 @@ function EtudiantShellInner({
               {initials}
             </span>
             <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-              <span className="block truncate text-[11.5px] font-semibold text-white">{student.fullName}</span>
-              <span className="block truncate text-[10.5px] text-white/60">{student.matricule}</span>
-              <span className="block truncate text-[10.5px] text-white/45">
+              <span className="block truncate text-xs font-semibold text-white">{student.fullName}</span>
+              <span className="block truncate text-[11px] text-white/65">{student.matricule}</span>
+              <span className="block truncate text-[11px] text-white/65">
                 {proMode ? professional.companyName : student.schoolName}
               </span>
             </span>
@@ -415,8 +428,8 @@ function EtudiantShellInner({
                 <IconSparkles size={14} className="text-sage" />
               </span>
               <span className="min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
-                <span className="block truncate text-[11px] font-semibold text-sage">Coach Carrière IA</span>
-                <span className="block truncate text-[10.5px] text-white/60">Groq · CV, lettre, entretien</span>
+                <span className="block truncate text-xs font-semibold text-gold">Coach Carrière IA</span>
+                <span className="block truncate text-[11px] text-white/60">Groq · CV, lettre, entretien</span>
               </span>
             </button>
           ) : null}
@@ -424,7 +437,7 @@ function EtudiantShellInner({
             href="/"
             onClick={closeMobile}
             title="Voir le site public"
-            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="mt-0.5 flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11.5px] font-medium text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
             <IconWorld size={14} />
             <span className="group-data-[collapsible=icon]:hidden">Voir le site public</span>
@@ -434,14 +447,16 @@ function EtudiantShellInner({
       </Sidebar>
 
       <SidebarInset className="bg-[#F8FAFC]">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur sm:px-6">
-          <SidebarTrigger
-            className="!h-9 !w-9 shrink-0 !text-ink md:hidden"
-            aria-label="Ouvrir ou replier le menu"
-          />
-          {/* Recherche d'offres : réservée au parcours académique */}
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-slate-200/80 bg-white/95 px-3 backdrop-blur sm:h-16 sm:gap-3 sm:px-6">
+          {/* Bloc gauche : tiroir mobile + logo compact (mobile uniquement) */}
+          <div className="flex shrink-0 items-center gap-2">
+            <SidebarTrigger className="!h-9 !w-9 shrink-0 !text-ink md:hidden" aria-label="Ouvrir ou replier le menu" />
+            <img src="/logo-full.png" alt="StageTrack" className="h-4 w-auto shrink-0 md:hidden" />
+          </div>
+          {/* Bloc central : recherche d'offres (desktop, parcours académique) */}
           {!proMode ? <GlobalSearch /> : <span className="hidden min-w-0 flex-1 md:block" aria-hidden />}
-          <div className="flex min-w-0 items-center justify-end gap-2 md:flex-none">
+          {/* Bloc droit : notifications et IA toujours collées à droite */}
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Badge variant="outline" className="hidden shrink-0 border-brand/20 bg-brand-50 text-sm text-brand lg:inline-flex">
               {proMode ? "Stage Professionnel" : `${student.level} — ${student.fieldOfStudy}`}
             </Badge>
